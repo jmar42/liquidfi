@@ -9,12 +9,17 @@ self.addEventListener('push', (e) => {
   if (tag.startsWith('px-')) o.actions = [{ action: 'pxoff', title: 'Turn off price alerts' }];   /* v2.48a: price alerts can be turned off right from the alert */
   e.waitUntil(self.registration.showNotification(title, o));
 });
-/* tapping an alert opens what it's about: the open app gets the alert's tag as a message, a new window gets it as #n=<tag> */
+/* tapping an alert opens what it's about. v2.48o (Jeff: "it just went to the app home when I clicked on it"): Android can reload a
+   background tab when it comes to the front, and a message sent to it was lost. Now the tag is also left in a small note ("lf-note"
+   cache, one entry, no wallet data) that the app reads when it opens, unlocks or comes back to the front, then deletes. */
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const tag = e.action === 'pxoff' ? 'pxoff' : String(e.notification.tag || ''), scope = self.registration.scope;
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((L) => {
-    for (const c of L) if (c.url.startsWith(scope) && 'focus' in c) { try { c.postMessage({ liquidfiGo: tag }); } catch (x) {} return c.focus(); }
+  const note = tag ? caches.open('lf-note').then((c) => c.put('/__note', new Response(JSON.stringify({ tag, t: Date.now() })))).catch(() => {}) : Promise.resolve();
+  e.waitUntil(note.then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true })).then((L) => {
+    L = L.filter((c) => c.url.startsWith(scope) && 'focus' in c);
+    const c = L.find((x) => x.visibilityState === 'visible') || L.find((x) => x.focused) || L[0];
+    if (c) { try { c.postMessage({ liquidfiGo: tag }); } catch (x) {} return c.focus(); }
     return self.clients.openWindow(scope + (tag ? '#n=' + encodeURIComponent(tag) : ''));
   }));
 });
