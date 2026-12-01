@@ -265,7 +265,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.48u</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.48v</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -683,7 +683,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.48u</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.48v</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -715,7 +715,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.48u · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.48v · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -15146,7 +15146,7 @@ function xtQuote() { const b = XT.bids[0], a = XT.asks[0], L0 = XT.sales[0]; qLi
 function xtPaintSales() {
   xtQuote(); const el = $('#xtLast'); if (!el) return;
   const H3 = (t, r) => `<span class="mu" style="font-family:inherit;font-size:12px;${r ? 'text-align:right' : ''}">${t}</span>`;
-  el.innerHTML = H3('Time (PT)') + H3('Price', 1) + H3('XRP', 1) + (XT.sales.length ? XT.sales.map((t) => `<span class="mu">${t.t ? new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false }) : ''}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${t.px.toFixed(5)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('')
+  el.innerHTML = H3('Time (PT)') + H3('Price', 1) + H3('XRP', 1) + (XT.sales.length ? XT.sales.slice(0, 5).map((t) => `<span class="mu">${t.t ? new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false }) : ''}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${t.px.toFixed(5)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('')
     : `<span class="mu">${XT.salesAt ? `No XRP/${xtC().tok} trades in the latest ${xtC().tok} activity.` : 'loading…'}</span><span></span><span></span>`);
 }
 const xtPair = () => { const c = xtC(); return { currency: c.cur, issuer: c.iss }; };
@@ -15276,7 +15276,7 @@ function xwStart() {
 }
 function xtPaint() {
   xtQuote(); const el = $('#xtBook'); if (!el) return;
-  const n = 7, rows = [`<span class="mu s2" style="font-family:inherit;font-weight:600">Bids</span><span class="mu s2" style="text-align:right;font-weight:600">Asks</span>`];
+  const n = 5, rows = [`<span class="mu s2" style="font-family:inherit;font-weight:600">Bids</span><span class="mu s2" style="text-align:right;font-weight:600">Asks</span>`];
   for (let i = 0; i < n; i++) { const b = XT.bids[i], a = XT.asks[i]; rows.push(`<span class="buy">${b ? b[0].toFixed(5) : ''}</span><span class="buy sz">${b ? szFmt(b[1]) : ''}</span><span class="sell ap">${a ? a[0].toFixed(5) : ''}</span><span class="sell sz">${a ? szFmt(a[1]) : ''}</span>`); }
   el.innerHTML = rows.join('');
   const b = XT.bids[0], a = XT.asks[0];
@@ -16188,7 +16188,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.48u';
+const APP_VER = 'v2.48v';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16805,7 +16805,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 function cxRef() { let b = 0, a = Infinity; for (const M of [CX.cbB, CX.krB]) for (const k of M.keys()) if (k > b) b = k; for (const M of [CX.cbA, CX.krA]) for (const k of M.keys()) if (k < a) a = k; return { bid: b || 0, ask: isFinite(a) ? a : 0, mid: b && isFinite(a) ? (a + b) / 2 : (SOLPX.sol || 0) }; }
 const cxLv = (M, bid) => [...M.entries()].map(([px, sz]) => ({ px, sz })).sort((a, b) => (bid ? b.px - a.px : a.px - b.px));
 function stPaint() {
-  stQuote(); const el = $('#stBook'); if (!el) return; const v = ST.bkv || 'cex', N = 10;
+  stQuote(); const el = $('#stBook'); if (!el) return; const v = ST.bkv || 'cex', N = 5;   /* v2.48v (Jeff): 5 deep, book and sales both showing */
   $$('#stBk button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
   $('#stPairL').textContent = `Order book · ${ST_BKV[v]} · SOL / ${['cex', 'cbs', 'krk'].includes(v) && ST.q === 'USDC' ? 'USD' : ST.q}`;
   const H = (t, r) => `<span class="mu" style="font-family:inherit;font-size:11.5px;${r ? 'text-align:right' : ''}">${t}</span>`;
@@ -16848,7 +16848,7 @@ function stQuote() {   /* best Solana bid / ask (the venues your order goes to),
 function stPaintSales() {
   stQuote(); const el = $('#stLast'); if (!el) return; $('#stLastSrc').textContent = 'CBS · KRK live';
   const H3 = (t, r) => `<span class="mu" style="font-family:inherit;font-size:12px;${r ? 'text-align:right' : ''}">${t}</span>`;
-  const SL = [...CX.prints].sort((a, b) => b.t - a.t).slice(0, 20);
+  const SL = [...CX.prints].sort((a, b) => b.t - a.t).slice(0, 5);
   el.innerHTML = H3('Time (PT)') + H3('Venue') + H3('Price', 1) + H3('SOL', 1) + (SL.length ? SL.map((t) => `<span class="mu">${new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false })}</span><span style="font-family:inherit;font-size:13px;white-space:nowrap" title="${esc(t.v || '')}">${esc(mmId(t.v))}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${t.px.toFixed(3)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('')
     : `<span class="mu" style="grid-column:1/-1">${ST.salesAt ? 'No trades yet.' : ST.salesErr ? (ST.q === 'USDT' ? 'No busy SOL/USDT pools publish trades right now. Most SOL trades are against USDC.' : "Can't load sales right now. Trying again shortly.") : 'loading…'}</span>`);
 }
@@ -16992,7 +16992,7 @@ function chPaint() {
   for (let i = s; i < e; i++) { const v = VA[i]; if (v == null) { on = false; continue; } const yy = Math.max(vT, vY(v)); if (on) x.lineTo(X(i), yy); else { x.moveTo(X(i), yy); on = true; } } x.stroke();
   /* v2.44b (Jeff: "The 5 min style is what the weekly should look like. The others need to be candle sticks"): candles on 5m-1D; weekly = high-low bar + close tick */
   x.save(); x.beginPath(); x.rect(0, 0, pW, pH); x.clip();
-  if (CH.sty === 'l') {   /* v2.48u (Jeff: "Line vs candles?"): a close-price line with a soft fill, colored by the move over what's on screen */
+  if (CH.sty === 'l') {   /* v2.48v (Jeff: "Line vs candles?"): a close-price line with a soft fill, colored by the move over what's on screen */
     const c0 = B[s] ? B[s].c : 0, cl = B[e - 1] && B[e - 1].c >= c0 ? CH_UP : CH_DN, g = x.createLinearGradient(0, 0, 0, pH);
     g.addColorStop(0, cl + '55'); g.addColorStop(1, cl + '00'); x.beginPath();
     for (let i = s; i < e; i++) { const yy = Y(B[i].c); if (i === s) x.moveTo(X(i), yy); else x.lineTo(X(i), yy); }
@@ -17008,7 +17008,7 @@ function chPaint() {
   for (const m of MS) { x.strokeStyle = m.c; x.lineWidth = 1.2; x.beginPath(); on = false;
     for (let i = s; i < e; i++) { const v = m.v[i]; if (v == null) { on = false; continue; } if (on) x.lineTo(X(i), Y(v)); else { x.moveTo(X(i), Y(v)); on = true; } } x.stroke(); }
   x.restore();
-  /* v2.48u (Jeff: TradingView-style: the alert sits on the chart): your price targets for this coin as dashed amber lines + axis tags */
+  /* v2.48v (Jeff: TradingView-style: the alert sits on the chart): your price targets for this coin as dashed amber lines + axis tags */
   { const [cb, cq] = String(CH.pid || '').split('-'), T = cq === 'USD' && S.push && S.push.on ? pxCfg().tg.filter((t) => t.c === cb) : [];
     for (const t of T) { if (t.p > hi || t.p < lo) continue; const y = Math.round(Y(t.p)) + 0.5;
       x.save(); x.setLineDash([5, 4]); x.strokeStyle = '#F5B544'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, y); x.lineTo(pW, y); x.stroke(); x.restore();
@@ -21038,7 +21038,7 @@ async function drawBots(reload = true) {
   }
 }
 
-/* ---------- v2.48u Home coin list (Jeff: "Lets finish Home"; the Nov 22 mockup) ----------
+/* ---------- v2.48v Home coin list (Jeff: "Lets finish Home"; the Nov 22 mockup) ----------
    Every coin across all wallets (the same wallets as the total): value, today's change for coins that move, and which networks hold it.
    Tap a coin: which wallets hold it. Coins | Wallets switch (remembered). Look-alike tokens from unknown issuers are never merged
    with the real coin: they sit in "Other tokens". Pools, lending and Manifest orders show as one line so the list adds up to the total. */
@@ -21393,9 +21393,9 @@ function paintActOpen() {
       ${(more ? R.rows.slice(0, 6) : R.rows).map((r) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)"><span class="tag" style="width:44px;text-align:center;color:#0B0E13;background:var(${r.tag === 'BUY' || (r.tag === 'STOP' && r.side === 'buy') ? '--buy' : '--sell'})">${r.tag}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span class="mono" style="font-weight:600;font-size:14.5px">${esc(r.t)}</span><span class="mu" style="font-size:12.5px">${esc(r.s)}</span></div></div>`).join('')}
       ${more ? `<button class="b-out sm" data-act="actOpenAll" data-addr="${esc(a)}" style="margin:6px 0 10px">Show all ${n}</button>` : ''}</div>`; }).join('');
 }
-/* v2.48u (Jeff: "It shows 4 fills. But it doesnt show the 4 fills in there"): a line with several fills lists each one: time, amount,
+/* v2.48v (Jeff: "It shows 4 fills. But it doesnt show the 4 fills in there"): a line with several fills lists each one: time, amount,
    price, and (Stellar) a link to that trade. Up to 12, then "+ N more". */
-/* v2.48u (Jeff's XLM → USDC test swap read "at 8.1146 XLM", i.e. XLM per USDC): a swap's price is the moving coin priced in dollars
+/* v2.48v (Jeff's XLM → USDC test swap read "at 8.1146 XLM", i.e. XLM per USDC): a swap's price is the moving coin priced in dollars
    (0.12324 USDC), or in XLM when no dollar coin is in it; never "dollars per dollar" upside down */
 function swapPx(r) {
   const usd = (c) => /^(USDC|USDT|PYUSD|RLUSD|USDG|USD)$/.test(c), a = r.quote, b = r.asset, A = r.qamt, B = r.qty;   /* paid A of a, got B of b */
@@ -21428,7 +21428,7 @@ function fillFor(r, addr) {
 }
 async function actLoad(more) {
   if (ACT.busy && ACT.loadNet === S.net && Date.now() - (ACT.busyAt || 0) < 30000) return; ACT.busy = true; ACT.busyAt = Date.now(); $('#aMore').textContent = 'Loading…';
-  const gen = ACT.gen = (ACT.gen || 0) + 1, net0 = S.net; ACT.loadNet = net0;   /* v2.48u: a newer load takes over; an older one stops writing */
+  const gen = ACT.gen = (ACT.gen || 0) + 1, net0 = S.net; ACT.loadNet = net0;   /* v2.48v: a newer load takes over; an older one stops writing */
   /* v2.45o (Jeff: "limit how many it opens. It slows down"): first load reads 30 trades a wallet (XRP: up to 2 pages of 100) and
      shows each wallet as soon as it arrives instead of waiting for all of them; 50 lines on screen, Load more adds 50 */
   const L = allAccts(), N = more ? 50 : 30;
@@ -21544,7 +21544,7 @@ function actTabShow() {
 }
 function drawAct() {
   if ($('#aTab')) { $$('#aTab button').forEach((b) => b.classList.toggle('on', b.dataset.v === ACT.tab)); setTimeout(actTabShow, 0); }
-  /* v2.48u (Jeff: after unlocking from a fill alert, Pegr showed "No buys or sells yet"): opening Activity while it was already loading
+  /* v2.48v (Jeff: after unlocking from a fill alert, Pegr showed "No buys or sells yet"): opening Activity while it was already loading
      wiped what had loaded, and the new load didn't start (one was running), so the list finished empty. Now a running load is left alone. */
   if (ACT.busy && ACT.loadNet === S.net && Date.now() - (ACT.busyAt || 0) < 30000) { paintAct(); return; }
   if (!ACT.at || ACT.net !== S.net || Date.now() - ACT.at > 60000) { ACT.at = 0; ACT.recs = {}; ACT.next = {}; ACT.xr = {}; ACT.xnext = {}; ACT.sr = {}; paintAct(); actLoad(false); } else paintAct();
@@ -21586,7 +21586,7 @@ function paintAct() {
   }
   for (let i = rows.length - 1; i >= 0; i--) if (rows[i].merged) rows.splice(i, 1);
   rows.sort((x, y) => y.t - x.t);
-  /* v2.48u (Jeff: "now we have a bunch of ... each fill ... Right now its just putting a bunch of clutter in the activity section"): a bot
+  /* v2.48v (Jeff: "now we have a bunch of ... each fill ... Right now its just putting a bunch of clutter in the activity section"): a bot
      that re-posts its order after each partial fill makes a new order every time, so "one line per order" still gave one line per fill.
      Fills of one wallet, same side and pair, each within 3 minutes of the next, are one line now (the server's alert groups the same way).
      Each fill keeps its own time, amount, price and link inside the line. */
@@ -21633,7 +21633,7 @@ function paintAct() {
   $('#aMore').style.display = ACT.tab !== 'open' && !ACT.busy && (ACT.extra || L.some((a) => ACT.next[a.addr]) || XL.some((w) => ACT.xnext[w.addr])) ? '' : 'none';
 }
 
-function actOpenGo() {   /* v2.48u: open + show the line a fill alert was about (tries while the wallet's trades load, up to 30 s) */
+function actOpenGo() {   /* v2.48v: open + show the line a fill alert was about (tries while the wallet's trades load, up to 30 s) */
   if (!ACT.openK || cur !== 'act') return; if (Date.now() - (ACT.openAt || 0) > 30000) { ACT.openK = null; return; }
   const d = [...document.querySelectorAll('#aList details.actrow')].find((x) => { const p = String(x.dataset.k || '').split('|'); return (p[1] === ACT.openK || String(x.dataset.oids || '').split(',').includes(ACT.openK)) && (!ACT.fil || p[0] === ACT.fil); });
   if (!d) return; ACT.openK = null; d.open = true; d.classList.add('actflash'); setTimeout(() => d.classList.remove('actflash'), 2600);
@@ -22090,7 +22090,7 @@ function drawTradeBook() {
   $('#tBook').innerHTML = rows.join('');
   { const L0 = (M.tr || []).length ? tick(M.tr.slice(0, 6))[0] : null; qLine('#tQuote', M.bids[0] && M.bids[0][0], M.asks[0] && M.asks[0][0], L0 && L0.px, L0 && L0.buy, pxF); }
   const H3 = (t, r) => `<span class="mu" style="font-family:inherit;font-size:12px;${r ? 'text-align:right' : ''}">${t}</span>`;
-  $('#tLast').innerHTML = H3('Time (PT)') + H3('Price', 1) + H3(esc(nB), 1) + (M.tr.length ? tick(M.tr.slice(0, 6)).map((t) => `<span class="mu">${new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false })}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${pxF(t.px)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('') : '<span class="mu">waiting…</span><span></span><span></span>');
+  $('#tLast').innerHTML = H3('Time (PT)') + H3('Price', 1) + H3(esc(nB), 1) + (M.tr.length ? tick(M.tr.slice(0, 6)).slice(0, 5).map((t) => `<span class="mu">${new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false })}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${pxF(t.px)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('') : '<span class="mu">waiting…</span><span></span><span></span>');
   if (T.mode === 'lim' && !$('#tPx').value) { const b = T.side === 'buy' ? M.bids[0] : M.asks[0]; if (b) { $('#tPx').value = b[0].toFixed(7); tradeEst(); } }
   tradeEst();
 }
@@ -22975,7 +22975,7 @@ async function trCheck() {
 }
 
 
-/* v2.48u: a coin's icon: the network logos for XLM / XRP / SOL (Jeff's files), a colored letter for others */
+/* v2.48v: a coin's icon: the network logos for XLM / XRP / SOL (Jeff's files), a colored letter for others */
 const CIC_C = { USDC: '#2775CA', EURC: '#2775CA', RLUSD: '#0B2E6E', USDT: '#26A17B', PYUSD: '#0070E0', USDG: '#1E3A5F', JitoSOL: '#2EC28E', JupUSD: '#C7F284' };
 function cic(code) { const c = String(code || '').replace(/[^\w$]/g, ''), net = c === 'XLM' ? 'st' : c === 'XRP' ? 'xr' : c === 'SOL' ? 'so' : c === 'USDC' ? 'usdc' : c === 'EURC' ? 'eurc' : c === 'PYUSD' ? 'pyusd' : '';
   return net ? `<span class="wic cic ${net}" aria-hidden="true"></span>` : `<span class="wic cic" aria-hidden="true" style="background:${CIC_C[c] || '#3A4352'};color:#fff;font-size:11px">${esc(c.slice(0, 1) || '?')}</span>`; }
@@ -23170,7 +23170,7 @@ async function sandbox() {
   } catch (e) { st('Create practice bots'); toast('Practice setup failed at "' + step + '": ' + niceErr(e), 8000); }
 }
 
-/* ---------- v2.48u Trade screens, new look (Jeff: "Yea. Do the Trade too"; the Nov 30 mockup) ----------
+/* ---------- v2.48v Trade screens, new look (Jeff: "Yea. Do the Trade too"; the Nov 30 mockup) ----------
    Same three screens (Stellar, XRP, Solana) and the same order code underneath; only the layout changes:
    - a big price on top (last sale, today's change, bid / ask / spread), fed by the same quote line as before;
    - Book | Sales tabs instead of two stacked cards;
@@ -23195,7 +23195,7 @@ function tktInit() {
     move.forEach((x) => box.appendChild(x));
     box.insertAdjacentHTML('beforebegin', `<div class="tbar" id="tbar-${k}"><button class="tb" data-tko="${k}|buy">Buy</button><button class="ts2" data-tko="${k}|sell">Sell</button></div>`);
     const bk = $(c.book) && $(c.book).closest('.card'), sl = $(c.sales) && $(c.sales).closest('.card');
-    if (bk && sl) bk.insertAdjacentHTML('beforebegin', `<div class="r" id="tbs-${k}"><div class="seg hseg"><button data-tbs="${k}|book">Book</button><button data-tbs="${k}|sales">Sales</button></div></div>`);
+    /* v2.48v (Jeff: "A user still wants to see them both at the same time ... book 5 deep and last sales 5 deep"): no Book | Sales switch */
   }
   tktTabs();
 }
@@ -23239,7 +23239,7 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- events ---------- */
-document.addEventListener('click', (e) => {   /* v2.48u Home coin list */
+document.addEventListener('click', (e) => {   /* v2.48v Home coin list */
   const hv = e.target.closest('[data-hv]'); if (hv) { S.hv = hv.dataset.hv; saveS(); return homeView(); }
   const hc = e.target.closest('[data-hcoin]'); if (hc) return homeCoinSheet(hc.dataset.hcoin);
   const hw = e.target.closest('[data-hwal]'); if (hw) return homeWalGo(hw.dataset.hwal);
@@ -23649,7 +23649,7 @@ function noteGo(tag) {
   if (tag === 'pxoff') { const P = pxCfg(); P.on = false; saveS(); pxSync().catch(() => {}); go('mkt'); return toast('Big-move alerts off. Turn them back on with the bell in Markets.', 7000); }
   if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
   const i = tag.indexOf('-'), kind = tag.slice(0, i), rest = tag.slice(i + 1);
-  /* v2.48u (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
+  /* v2.48v (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
      <kind>-<wallet 12>-<order id or time>. An order id opens that exact line in Activity (o<offer> Stellar, s<sequence> XRP). */
   const id = kind === 'fill' || kind === 'dep' ? rest.split('-')[0] : rest, sub = kind === 'fill' ? rest.split('-')[1] || '' : '';
   const act = (tab) => { ACT.tab = tab; ACT.openK = /^o\d+$/.test(sub) ? sub : /^s\d+$/.test(sub) ? 'ox' + sub.slice(1) : null; ACT.openAt = Date.now(); go('act'); setTimeout(actOpenGo, 400); };
@@ -23667,7 +23667,7 @@ function noteGo(tag) {
   } catch (e) {}
 }
 function noteHash() { const m = /[#&]n=([^&]+)/.exec(location.hash || ''); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} noteGo(decodeURIComponent(m[1])); }
-/* v2.48u: the alert's tag also waits in a note the service worker leaves (see sw.js): read on open, unlock and coming back to the front */
+/* v2.48v: the alert's tag also waits in a note the service worker leaves (see sw.js): read on open, unlock and coming back to the front */
 async function notePending(drop) {
   try { if (!('caches' in window)) return; const c = await caches.open('lf-note'), r = await c.match('/__note'); if (!r) return; const j = await r.json(); await c.delete('/__note');
     if (!drop && j && j.tag && Date.now() - (+j.t || 0) < 600000) noteGo(String(j.tag)); } catch (e) {}
@@ -23740,7 +23740,7 @@ const PX_MKT = ['XLM', 'XRP', 'SOL'];   /* v2.48d (Jeff: "we only want assets tr
 const pxWatchC = () => watch().map((w) => w.b).filter((b) => PX_MKT.includes(b));
 const pxMoveCoins = () => PX_MKT.slice();   /* v2.48e (Jeff: "It shouldn't matter if they hold coins or not"): the same coins for everyone */
 const pxCoinsAll = () => PX_MKT.slice();
-/* v2.48u (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
+/* v2.48v (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
    Same rule as trading them: not for US persons (US time zone refused, others confirm once). */
 const pxStocks = () => Object.entries(SOL_MINTS.mainnet).filter(([, v]) => v.stock).map(([m, v]) => ({ m, c: v.c, n: v.stock }));
 const pxStockTz = () => { try { return US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return false; } };
@@ -23796,7 +23796,7 @@ async function pxAdd() {
   const ok = await pxSync(); toast(!ok ? 'Saved. It starts once the server is reachable (needs stop server 3.7).' : PXS.bad.includes(c) ? `There's no ${sk ? 'Jupiter' : 'Coinbase'} price for ${c}, so this alert can't fire.` : `✓ You'll get an alert when ${c} goes ${dir} ${pxFmt(p)}.`, 6000); pxSheet(sk ? sk.m : c); pxBar(); chPaint();
 }
 
-/* v2.48u (Jeff: "when the alert hits, it goes to the chart but also, the alert is on top of the chart so the user can delete or re-edit it"):
+/* v2.48v (Jeff: "when the alert hits, it goes to the chart but also, the alert is on top of the chart so the user can delete or re-edit it"):
    on Level 2, a card above the chart: the alert that just fired (from the notification) and this coin's price targets, each with Edit and Delete. */
 function pxBar() {
   const el = $('#lPx'), w = L2.sym; if (!el || !w) return;
