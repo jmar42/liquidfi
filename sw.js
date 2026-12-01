@@ -1,10 +1,11 @@
 /* Liquidfi service worker: ONLY shows alerts. It has no fetch handler, so it never caches or changes what the app loads. */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+/* v2.48q: room for an order's fill list (one line per fill; expand the alert to read them) */
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  const title = String(d.t || 'Liquidfi').slice(0, 80), body = String(d.b || 'A stop order changed. Open Liquidfi to see it.').slice(0, 240), tag = String(d.tag || 'liquidfi');
+  const title = String(d.t || 'Liquidfi').slice(0, 80), body = String(d.b || 'A stop order changed. Open Liquidfi to see it.').slice(0, 600), tag = String(d.tag || 'liquidfi');
   const o = { body, tag, renotify: true, icon: 'icon-192.png', badge: 'badge-96.png' };
   if (tag.startsWith('px-')) o.actions = [{ action: 'pxoff', title: 'Turn off price alerts' }];   /* v2.48a: price alerts can be turned off right from the alert */
   e.waitUntil(self.registration.showNotification(title, o));
