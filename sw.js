@@ -6,7 +6,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) {}
   const title = String(d.t || 'Liquidfi').slice(0, 80), body = String(d.b || 'A stop order changed. Open Liquidfi to see it.').slice(0, 600), tag = String(d.tag || 'liquidfi');
-  const o = { body, tag, renotify: true, icon: 'icon-192.png', badge: 'badge-96.png' };
+  const o = { body, tag, renotify: !d.q, silent: !!d.q, icon: 'icon-192.png', badge: 'badge-96.png' };   /* v2.48t: q = an update of an alert already shown (more fills of the same group): replace it quietly */
   if (tag.startsWith('px-')) o.actions = [{ action: 'pxoff', title: 'Turn off price alerts' }];   /* v2.48a: price alerts can be turned off right from the alert */
   e.waitUntil(self.registration.showNotification(title, o));
 });
