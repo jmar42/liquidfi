@@ -92,6 +92,7 @@ details.actrow.actflash{background:#F5B5441f;border-radius:10px;transition:backg
 .ushd{display:flex;align-items:center;justify-content:space-between;gap:8px}.ushd h2{margin:0}
 .uschip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--s2);border:1px solid var(--bd2);font-size:12.5px;color:var(--mu)}.uschip .wic{width:16px;height:16px}.uschip.amb{color:var(--amb);border-color:#5A4520}
 .uswal{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--s2);border:1px solid var(--bd2)}.uswal .wic{width:30px;height:30px}
+.uswal.ussm{padding:7px 10px;border-radius:12px;background:var(--s1)}.uswal.ussm .wic{width:24px;height:24px}.uswal.ussm b{font-size:14px}
 .uswn{display:flex;flex-direction:column;flex:1;min-width:0}.uswn b{font-size:15.5px}.uswn .mu{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usbox{background:var(--s2);border:1px solid var(--bd2);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .usln{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}.usln>.mu:first-child{font-size:14px}.usrow{display:flex;align-items:center;gap:10px}#sheetIn .usbox input.usamt{border:0!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;box-shadow:none!important;outline:none!important;border-radius:0!important;width:auto}.usamt{flex:1;min-width:0;font-size:30px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -280,7 +281,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49d</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49e</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -698,7 +699,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49d</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49e</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -731,7 +732,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.49d · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.49e · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16211,7 +16212,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.49d';
+const APP_VER = 'v2.49e';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16828,7 +16829,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 function cxRef() { let b = 0, a = Infinity; for (const M of [CX.cbB, CX.krB]) for (const k of M.keys()) if (k > b) b = k; for (const M of [CX.cbA, CX.krA]) for (const k of M.keys()) if (k < a) a = k; return { bid: b || 0, ask: isFinite(a) ? a : 0, mid: b && isFinite(a) ? (a + b) / 2 : (SOLPX.sol || 0) }; }
 const cxLv = (M, bid) => [...M.entries()].map(([px, sz]) => ({ px, sz })).sort((a, b) => (bid ? b.px - a.px : a.px - b.px));
 function stPaint() {
-  stQuote(); const el = $('#stBook'); if (!el) return; const v = ST.bkv || 'cex', N = tDeep();   /* v2.49d (Jeff): 5 deep, book and sales both showing; More → 10 */
+  stQuote(); const el = $('#stBook'); if (!el) return; const v = ST.bkv || 'cex', N = tDeep();   /* v2.49e (Jeff): 5 deep, book and sales both showing; More → 10 */
   $$('#stBk button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
   $('#stPairL').textContent = `Order book · ${ST_BKV[v]} · SOL / ${['cex', 'cbs', 'krk'].includes(v) && ST.q === 'USDC' ? 'USD' : ST.q}`;
   const H = (t, r) => `<span class="mu" style="font-family:inherit;font-size:11.5px;${r ? 'text-align:right' : ''}">${t}</span>`;
@@ -17015,7 +17016,7 @@ function chPaint() {
   for (let i = s; i < e; i++) { const v = VA[i]; if (v == null) { on = false; continue; } const yy = Math.max(vT, vY(v)); if (on) x.lineTo(X(i), yy); else { x.moveTo(X(i), yy); on = true; } } x.stroke();
   /* v2.44b (Jeff: "The 5 min style is what the weekly should look like. The others need to be candle sticks"): candles on 5m-1D; weekly = high-low bar + close tick */
   x.save(); x.beginPath(); x.rect(0, 0, pW, pH); x.clip();
-  if (CH.sty === 'l') {   /* v2.49d (Jeff: "Line vs candles?"): a close-price line with a soft fill, colored by the move over what's on screen */
+  if (CH.sty === 'l') {   /* v2.49e (Jeff: "Line vs candles?"): a close-price line with a soft fill, colored by the move over what's on screen */
     const c0 = B[s] ? B[s].c : 0, cl = B[e - 1] && B[e - 1].c >= c0 ? CH_UP : CH_DN, g = x.createLinearGradient(0, 0, 0, pH);
     g.addColorStop(0, cl + '55'); g.addColorStop(1, cl + '00'); x.beginPath();
     for (let i = s; i < e; i++) { const yy = Y(B[i].c); if (i === s) x.moveTo(X(i), yy); else x.lineTo(X(i), yy); }
@@ -17031,7 +17032,7 @@ function chPaint() {
   for (const m of MS) { x.strokeStyle = m.c; x.lineWidth = 1.2; x.beginPath(); on = false;
     for (let i = s; i < e; i++) { const v = m.v[i]; if (v == null) { on = false; continue; } if (on) x.lineTo(X(i), Y(v)); else { x.moveTo(X(i), Y(v)); on = true; } } x.stroke(); }
   x.restore();
-  /* v2.49d (Jeff: TradingView-style: the alert sits on the chart): your price targets for this coin as dashed amber lines + axis tags */
+  /* v2.49e (Jeff: TradingView-style: the alert sits on the chart): your price targets for this coin as dashed amber lines + axis tags */
   { const [cb, cq] = String(CH.pid || '').split('-'), T = cq === 'USD' && S.push && S.push.on ? pxCfg().tg.filter((t) => t.c === cb) : [];
     for (const t of T) { if (t.p > hi || t.p < lo) continue; const y = Math.round(Y(t.p)) + 0.5;
       x.save(); x.setLineDash([5, 4]); x.strokeStyle = '#F5B544'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, y); x.lineTo(pW, y); x.stroke(); x.restore();
@@ -18385,7 +18386,7 @@ async function swapReview() {
 const XS = {
   base: 'https://1click.chaindefuser.com', bps: 50, slip: 100,   // fee the user pays (bps) · price can move 1% before it is sent back
   fee: 'liquidfi-fees.near',   // NEAR account that collects the Liquidfi fee inside NEAR Intents (Meteor wallet, Jeff holds the phrase; empty = swaps off)
-  from: { XRP: true, XLM: true, 'USDC.XLM': true, SOL: true, SUSDC: true },   /* v2.49d (Jeff: "yes build it"): out of Stellar on. NEAR's Stellar deposits all go to ONE shared address; the memo is what says whose
+  from: { XRP: true, XLM: true, 'USDC.XLM': true, SOL: true, SUSDC: true },   /* v2.49e (Jeff: "yes build it"): out of Stellar on. NEAR's Stellar deposits all go to ONE shared address; the memo is what says whose
      swap it is, so the app writes it itself (never typed), checks it with NEAR before sending, and checks the signed transaction carries exactly that memo */   /* v2.42w: Solana SOL and USDC (Jeff: "Yes build it") · out of Stellar stays off: NEAR Intents isn't quoting Stellar deposits */
   oc: '5880ad2b362620fadf759cbceb1cd5737ce8c6ed7fb8e9942881e6731f9247dd',   // 1Click's own fee account: the only other fee line a quote may have   // XLM → XRP stays off until a real Stellar deposit (its memo type) is checked: 1Click isn't quoting Stellar deposits now anyway
   coins: { SOL: { id: 'nep141:sol.omft.near', chain: 'sol', dp: 9 }, SUSDC: { id: 'nep141:sol-5ce3bf3a31af18be40ba30f721101b4341690186.omft.near', chain: 'sol', dp: 6, tok: 'USDC', mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' }, XRP: { id: 'nep141:xrp.omft.near', chain: 'xrp', dp: 6 }, 'USDC.XLM': { id: 'nep245:v2_1.omni.hot.tg:1100_111bzQBB65GxAPAVoxqmMcgYo5oS3txhqs1Uh1cgahKQUeTUq1TJu', chain: 'stellar', dp: 7, tok: 'USDC', iss: 'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN' }, XLM: { id: 'nep245:v2_1.omni.hot.tg:1100_111bzQBB5v7AhLyPMDwS8uJgQV24KaAPXtwyVWu2KXbbfQU6NXRCz', chain: 'stellar', dp: 7 } },
@@ -18406,7 +18407,7 @@ const xsRecs = () => { const N = NS(); if (!Array.isArray(N.xsw)) N.xsw = []; re
 const xsDep = (a, h) => {   // the swap a payment to a NEAR Intents deposit address belongs to
   if (!a) return null; const L = xsRecs().filter((r) => r.dep && r.dep.addr === a); if (!L.length) return null;
   if (h) { const m = L.find((r) => r.dep.tx && r.dep.tx.toLowerCase() === String(h).toLowerCase()); if (m) return m; }
-  return L.some((r) => r.dep.memo) ? null : L[0];   /* v2.49d: Stellar deposits share ONE address (the memo picks the swap): match the transaction, never just the address */
+  return L.some((r) => r.dep.memo) ? null : L[0];   /* v2.49e: Stellar deposits share ONE address (the memo picks the swap): match the transaction, never just the address */
 };
 const xsOutTx = (h) => h && xsRecs().find((r) => (r.outTx || []).includes(String(h).toUpperCase()) || (r.outTx || []).includes(String(h).toLowerCase()));
 function xsWallets() {
@@ -18427,7 +18428,7 @@ async function xsAvail(w) {
     if (w.ck === 'SOL') return Math.max(0, d.sol - SOL_KEEP - 0.0025);   // network fee + opening the deposit address's account if needed
     const t = d.toks.find((x) => x.mint === XS.coins.SUSDC.mint); return t ? t.amt : 0; }
   if (w.chain === 'stellar') { const a = await refreshAcct(w.addr).catch(() => null); await stopsKnown(w.addr); if (!a) return null;
-    if (w.ck === 'USDC.XLM') return Math.max(0, swapAvail(a, 'USDC:' + XS.coins['USDC.XLM'].iss));   /* v2.49d: Stellar USDC (what stops and open orders don't hold) */
+    if (w.ck === 'USDC.XLM') return Math.max(0, swapAvail(a, 'USDC:' + XS.coins['USDC.XLM'].iss));   /* v2.49e: Stellar USDC (what stops and open orders don't hold) */
     return Math.max(0, spendable(a, true) - 0.01); }   // 0.01 XLM left for the network fee
   const d = await xrLoad(w.addr).catch(() => null); await xrServer().catch(() => null);
   return d && d.a ? Math.max(0, xrSpend(d) - xstHold(w.addr).xrp - 0.001) : null;   // a little left for the network fee
@@ -18532,7 +18533,7 @@ function usPayCoins(w) {   // → [{ k, a (available or null) }]
 }
 const usXsId = (c, a, k) => (c === 'st' ? (k === 'XLM' ? a : k === 'USDC:' + XS.coins['USDC.XLM'].iss ? a + '#usdc' : null) : c === 'xr' ? (k === 'XRP' ? a : null) : k === 'SOL' ? a : k === usSolUsdc() ? a + '#usdc' : null);   // the NEAR Intents wallet id, if this coin can cross
 function usGets(p) {   // → { st, xr, so, stk: [{ v, txt }], nq: [coins NEAR isn't quoting] } — only what this wallet can really swap into
-  /* v2.49d (Jeff: "Make sure whatever wallet is used, that the assets can be swapped with it unless it's a cross chain asset" · "just dont have it
+  /* v2.49e (Jeff: "Make sure whatever wallet is used, that the assets can be swapped with it unless it's a cross chain asset" · "just dont have it
      in the drop down menu as an option if it's not quoting"): same network = coins the paying wallet can swap into, into that same wallet;
      other networks = only the NEAR Intents pairs the app supports, and only while NEAR is quoting them. Nothing greyed out. */
   const W = usWal(), out = { st: [], xr: [], so: [], nq: [] }, pw = W.find((w) => w.c === p.c && w.a === p.a) || {};
@@ -18585,7 +18586,7 @@ function uSwap(c, a) {   /* open Swap on this wallet */
   usPaint(); const again = () => { if (US.view === 'main' && $('#uAmt') && $('#uSum')) usPaint($('#uAmt').value); else if (US.view !== 'main' && $('.usli, #uFind')) usPaint(); };
   usLoadAll().then(again); usRoutesLoad().then((ch) => { if (ch) again(); });
 }
-/* v2.49d Swap, new look (Jeff: "lets work on the Swap design make it better" · the Dec 2 mockup · "wheres the users wallet?"):
+/* v2.49e Swap, new look (Jeff: "lets work on the Swap design make it better" · the Dec 2 mockup · "wheres the users wallet?"):
    a wallet bar on top, You pay / You get cards with a big amount and a coin button, 25 / 50 / 75 / Max, $ values, a live rate line with
    Details, and coin lists (search, network tabs) instead of dropdowns. Underneath it is the same One Swap: US.pay / US.get, usQuote, usGo. */
 const usIco = (c, k) => { const n = usCoinName(c, k), own = (n === 'XLM' && c === 'st') || (n === 'XRP' && c === 'xr') || (n === 'SOL' && c === 'so');
@@ -18621,10 +18622,10 @@ function usPaintMain(p, W) {
       <div class="usrow"><input id="uAmt" class="usamt" inputmode="decimal" placeholder="0" autocomplete="off"><button class="uspill" data-act="uView" data-v="pay">${usIco(p.c, p.k)}<b>${esc(pn)}</b><span class="mu">▾</span></button></div>
       <div class="usln"><span class="mu mono" id="uPayUsd" style="font-size:13px"></span><span class="uspc"><button data-upct="25">25%</button><button data-upct="50">50%</button><button data-upct="75">75%</button><button data-upct="100">Max</button></span></div></div>
     <div class="usflip"><button data-act="uFlip" aria-label="Swap direction">⇅</button></div>
-    <div class="usbox"><div class="usln"><span class="mu">You get</span>${g && g.c !== p.c && gw ? `<span class="uschip">${usNetIco(g.c)}${esc(gw.n)} · ${usNet(g.c)}</span>` : ''}</div>
+    <div class="usbox"><div class="usln"><span class="mu">You get</span></div>${g && g.c !== p.c && gw ? `<button class="uswal ussm" data-act="uView" data-v="to">${usNetIco(g.c)}<span class="uswn"><b>To ${esc(gw.n)}</b><span class="mu">${usNet(g.c)} · ${short(g.a)}</span></span><span class="mu">▾</span></button>` : ''}
       <div class="usrow"><span class="usamt mono" id="uOut">–</span><button class="uspill" data-act="uView" data-v="get">${g ? usIco(g.c, g.k) + `<b>${esc(gn)}</b>` : '<b>Pick a coin</b>'}<span class="mu">▾</span></button></div>
       <div class="usln"><span class="mu mono" id="uGetUsd" style="font-size:13px"></span><span class="mu" style="font-size:13px">${gh != null ? `Balance <span class="mono">${m2(gh)}</span>` : ''}</span></div></div>
-    <div class="usrate"><span id="uRate" class="mono"></span><button data-act="uDet" class="mu">${S.usDet === false ? 'Details ▾' : 'Details ▴'}</button></div>
+    <div class="usrate"><span id="uRate" class="mono" style="min-width:0"></span><button data-act="uDet" class="mu">${S.usDet === false ? 'Details ▾' : 'Details ▴'}</button></div>
     <div class="card csum" id="uSum" style="${S.usDet === false ? 'display:none' : ''}"></div>
     <button class="b-acc big" data-act="uGo" id="uGo">Review swap</button>${xsRecs().length ? '<button class="b-out" data-act="uHist">Recent swaps between networks</button>' : ''}`);
   $('#uAmt').value = US.amt || ''; US.amt = '';
@@ -18644,6 +18645,12 @@ function usPaintList(v, p, G, W) {
     const w = W.find((x) => x.c === p.c && x.a === p.a); const C = w ? usPayCoins(w) : [];
     const L = C.map((x) => row(`${p.c}|${p.a}|${x.k}`, usIco(p.c, x.k), usCoinName(p.c, x.k) + usIss(p.c, x.k), `${usNet(p.c)} · ${w.n}`, x.a != null ? m2(x.a) : null, x.a != null ? usUsd(p.c, x.k, x.a) : '', `${p.c}|${p.a}|${x.k}` === US.pay)).join('');
     return sheet(`<div class="ushd">${back}<h2 style="flex:1">You pay</h2></div><div class="mu" style="font-size:13.5px">Coins in ${esc(w ? w.n : '')} · ${usNet(p.c)}</div>${L || '<div class="mu">Nothing to swap in this wallet yet.</div>'}<button class="b-out sm" data-act="uView" data-v="wal">Another wallet ›</button>`);
+  }
+  if (v === 'to') {   /* v2.49e (Jeff: "where's the Sol wallet? ... I have 3 Sol wallets"): which wallet on the other network gets it */
+    const g = US.get ? usSplit(US.get) : null; if (!g) { US.view = 'get'; return usPaint(); }
+    const L = (G[g.c] || []).filter((x) => usSplit(x.v).k === g.k).map((x) => { const t = usSplit(x.v), w = W.find((y) => y.c === t.c && y.a === t.a) || {}, h = usHave(t.c, t.a, t.k);
+      return row(x.v, usNetIco(t.c), w.n || short(t.a), short(t.a), h != null ? `${m2(h)} ${usCoinName(t.c, t.k)}` : null, '', x.v === US.get); }).join('');
+    return sheet(`<div class="ushd">${back}<h2 style="flex:1">${esc(usCoinName(g.c, g.k))} goes to</h2></div><div class="mu" style="font-size:13.5px">Your ${usNet(g.c)} wallets</div>${L || '<div class="mu">No wallet on this network can get it.</div>'}`);
   }
   /* You get: search + network tabs; same network first, then the other networks NEAR Intents is quoting */
   const tab = US.tab || 'all', q = String(US.find || '').trim().toLowerCase();
@@ -18683,7 +18690,7 @@ function usSum(R, q, note) {
   { const p = usSplit(US.pay), amt = $('#uAmt') ? +String($('#uAmt').value).replace(/,/g, '') : 0, o = q && q.out != null ? q.out : null;
     if ($('#uOut')) $('#uOut').textContent = o != null ? m2(o) : '–';
     if ($('#uGetUsd')) $('#uGetUsd').textContent = o != null && g ? usUsd(g.c, g.k, o) : '';
-    if ($('#uRate')) $('#uRate').innerHTML = !R ? '' : R.x ? '<span class="uschip amb">⇄ Between networks · NEAR Intents</span>' : o != null && amt > 0 ? `1 ${esc(usCoinName(p.c, p.k))} = ${esc(String(+(o / amt).toPrecision(5)))} ${esc(tn)}` : ''; }
+    if ($('#uRate')) $('#uRate').innerHTML = !R ? '' : R.x ? '<span class="uschip amb" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">⇄ NEAR Intents · between networks</span>' : o != null && amt > 0 ? `1 ${esc(usCoinName(p.c, p.k))} = ${esc(String(+(o / amt).toPrecision(5)))} ${esc(tn)}` : ''; }
   $('#uSum').innerHTML = R ? [['Route', esc(R.name)], ['At least', q && q.min != null ? `${m2(q.min)} ${esc(tn)}` : '–'], ['Liquidfi fee', esc(R.fee)], ['Network fee', R.nfee], ['Time', R.time]].map(([k, v]) => `<div><span class="mu">${k}</span><span>${v}</span></div>`).join('')
     + (note ? `<div><span class="${note.cls || 'amb'}" style="text-align:left">${esc(note.t)}</span></div>` : '')
     + (g && usStk(g.k) ? `<div><span class="mu" style="text-align:left;font-size:12.5px">${esc(tn)} is an xStock (Backed): a token tracking ${esc(usStk(g.k))}, not the share. Not offered to US persons. Trades 24/7; the price can move away from the market when it's closed.</span></div>` : '') : '<div><span class="mu">Pick what to get.</span></div>';
@@ -18865,7 +18872,7 @@ async function xsReview() {
     else { const d = await xrLoad(tw.addr).catch(() => null); if (!d || !d.a) return toast(`${tw.name} isn't activated on the XRP Ledger yet. Send it at least 1 XRP first.`, 7000); }
     const b = xsBody(fw, tw, amt, false), j = await xsAsk(b);
     const q = j.quote || {}; if (!q.depositAddress) throw new Error('NEAR Intents gave no deposit address. Nothing was sent.');
-    if (fw.chain === 'stellar' && !(typeof q.depositMemo === 'string' && /^[0-9A-Za-z_-]{1,28}$/.test(q.depositMemo))) throw new Error('NEAR Intents gave no usable Stellar memo. Nothing was sent.');   /* v2.49d: a short plain memo (today a number like 266528872), sent as a text memo: what most deposits to that address use, and NEAR credits them */
+    if (fw.chain === 'stellar' && !(typeof q.depositMemo === 'string' && /^[0-9A-Za-z_-]{1,28}$/.test(q.depositMemo))) throw new Error('NEAR Intents gave no usable Stellar memo. Nothing was sent.');   /* v2.49e: a short plain memo (today a number like 266528872), sent as a text memo: what most deposits to that address use, and NEAR credits them */
     if (fw.chain === 'xrp' && q.depositMemo && !/^\d{1,10}$/.test(q.depositMemo)) throw new Error('NEAR Intents gave an XRP tag this wallet can\'t use. Nothing was sent.');
     if (fw.chain === 'xrp' && !xrpl.isValidClassicAddress(q.depositAddress)) throw new Error('NEAR Intents gave a deposit address that isn\'t an XRP Ledger address. Nothing was sent.');
     if (fw.chain === 'stellar' && !SDK.StrKey.isValidEd25519PublicKey(q.depositAddress)) throw new Error('NEAR Intents gave a deposit address that isn\'t a Stellar address. Nothing was sent.');
@@ -18927,7 +18934,7 @@ async function xsRun(fw, tw, amt, b, v, drops, at, solOpen) {
       if (!v.depositMemo) throw new Error('No memo for NEAR Intents. Nothing was sent.');
       const asset = fw.ck === 'USDC.XLM' ? new SDK.Asset('USDC', XS.coins['USDC.XLM'].iss) : SDK.Asset.native();
       const tx = await buildTx(fw.addr, [SDK.Operation.payment({ destination: v.depositAddress, asset, amount: xsDec(b.amount, 7) })], SDK.Memo.text(v.depositMemo));
-      xsStCheck(tx, fw, v, b);   /* v2.49d: the signed transaction must be exactly: one payment, to NEAR's address, this coin and amount, this memo */
+      xsStCheck(tx, fw, v, b);   /* v2.49e: the signed transaction must be exactly: one payment, to NEAR's address, this coin and amount, this memo */
       tx.sign(kp); rec.dep.tx = tx.hash().toString('hex'); saveS();   // known before it goes out: if the answer is lost we still follow it
       tPendSet(p, 'Sent…', 'amb', 'waiting for the ledger');
       const r = await submit(tx); rec.dep.tx = r.hash || rec.dep.tx; xsMark(rec, 'sent');
@@ -19962,7 +19969,7 @@ function stmtMake(rows, year, pick) {
       if (buy) { x.bq += qty; x.ba += amt; x.bu += +r.usd || 0; x.nb++; } else { x.sq += qty; x.sa += amt; x.su += +r.usd || 0; x.ns++; }
     }
   }
-  /* v2.49d: network fees on their own (placing, changing and cancelling orders; a bot re-prices every few seconds) = one row per wallet per day.
+  /* v2.49e: network fees on their own (placing, changing and cancelling orders; a bot re-prices every few seconds) = one row per wallet per day.
      The tax-software file (liquidfi-taxes) still has each transaction, since tax tools match on the hash. */
   const usdS = (u) => (u >= 0.01 || u === 0 ? u.toFixed(2) : String(+u.toPrecision(2))), FD = {}, isNf = (r) => r.label === 'cost' && r.desc === 'Network fee';
   for (const r of rows) if (isNf(r) && !used.has(r)) { const day = new Date(r.t).toISOString().slice(0, 10), cur = r.sc || 'XLM', k = r.w + '|' + day + '|' + cur;
@@ -21197,7 +21204,7 @@ async function drawBots(reload = true) {
   }
 }
 
-/* ---------- v2.49d Home coin list (Jeff: "Lets finish Home"; the Nov 22 mockup) ----------
+/* ---------- v2.49e Home coin list (Jeff: "Lets finish Home"; the Nov 22 mockup) ----------
    Every coin across all wallets (the same wallets as the total): value, today's change for coins that move, and which networks hold it.
    Tap a coin: which wallets hold it. Coins | Wallets switch (remembered). Look-alike tokens from unknown issuers are never merged
    with the real coin: they sit in "Other tokens". Pools, lending and Manifest orders show as one line so the list adds up to the total. */
@@ -21552,9 +21559,9 @@ function paintActOpen() {
       ${(more ? R.rows.slice(0, 6) : R.rows).map((r) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)"><span class="tag" style="width:44px;text-align:center;color:#0B0E13;background:var(${r.tag === 'BUY' || (r.tag === 'STOP' && r.side === 'buy') ? '--buy' : '--sell'})">${r.tag}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span class="mono" style="font-weight:600;font-size:14.5px">${esc(r.t)}</span><span class="mu" style="font-size:12.5px">${esc(r.s)}</span></div></div>`).join('')}
       ${more ? `<button class="b-out sm" data-act="actOpenAll" data-addr="${esc(a)}" style="margin:6px 0 10px">Show all ${n}</button>` : ''}</div>`; }).join('');
 }
-/* v2.49d (Jeff: "It shows 4 fills. But it doesnt show the 4 fills in there"): a line with several fills lists each one: time, amount,
+/* v2.49e (Jeff: "It shows 4 fills. But it doesnt show the 4 fills in there"): a line with several fills lists each one: time, amount,
    price, and (Stellar) a link to that trade. Up to 12, then "+ N more". */
-/* v2.49d (Jeff's XLM → USDC test swap read "at 8.1146 XLM", i.e. XLM per USDC): a swap's price is the moving coin priced in dollars
+/* v2.49e (Jeff's XLM → USDC test swap read "at 8.1146 XLM", i.e. XLM per USDC): a swap's price is the moving coin priced in dollars
    (0.12324 USDC), or in XLM when no dollar coin is in it; never "dollars per dollar" upside down */
 function swapPx(r) {
   const usd = (c) => /^(USDC|USDT|PYUSD|RLUSD|USDG|USD)$/.test(c), a = r.quote, b = r.asset, A = r.qamt, B = r.qty;   /* paid A of a, got B of b */
@@ -21587,7 +21594,7 @@ function fillFor(r, addr) {
 }
 async function actLoad(more) {
   if (ACT.busy && ACT.loadNet === S.net && Date.now() - (ACT.busyAt || 0) < 30000) return; ACT.busy = true; ACT.busyAt = Date.now(); $('#aMore').textContent = 'Loading…';
-  const gen = ACT.gen = (ACT.gen || 0) + 1, net0 = S.net; ACT.loadNet = net0;   /* v2.49d: a newer load takes over; an older one stops writing */
+  const gen = ACT.gen = (ACT.gen || 0) + 1, net0 = S.net; ACT.loadNet = net0;   /* v2.49e: a newer load takes over; an older one stops writing */
   /* v2.45o (Jeff: "limit how many it opens. It slows down"): first load reads 30 trades a wallet (XRP: up to 2 pages of 100) and
      shows each wallet as soon as it arrives instead of waiting for all of them; 50 lines on screen, Load more adds 50 */
   const L = allAccts(), N = more ? 50 : 30;
@@ -21651,12 +21658,12 @@ async function actLoad(more) {
    - Liquidfi fee: the 0.25% payment to the fee wallet in the same transaction (Liquidfi trades only; bots pay none).
    - Exchange fee: the Stellar order book charges none; an AMM pool keeps 0.3%, already in the price. */
 const ACTFEE = {};
-/* v2.49d (Jeff: "you have network fee 0.00. But these blockchains do have transaction fees"):
+/* v2.49e (Jeff: "you have network fee 0.00. But these blockchains do have transaction fees"):
    fees are tiny (0.00001 XLM, 0.000012 XRP, 0.000005 SOL), so they're shown in full, never rounded to 0.00.
    A resting order filled by someone else: that fill's transaction was the other trader's and they paid its fee;
    you paid your own small fee when you placed (or changed) the order, so it doesn't say "none". */
 const feeAmt = (v) => { v = Math.abs(+v || 0); return v >= 1 ? fx(v, 2) : v > 0 && v < 1e-6 ? v.toFixed(9).replace(/0+$/, '') : String(+v.toPrecision(3)); };
-/* v2.49d (Jeff: "It says other trader paid, but every transaction pays..."): right, so for a resting order the fee shown is the one
+/* v2.49e (Jeff: "It says other trader paid, but every transaction pays..."): right, so for a resting order the fee shown is the one
    YOUR transactions paid to place (and change) that order, looked up when the line is opened. The fill itself happened inside
    the other trader's transaction, which paid its own fee; that transaction cost you nothing extra.
    Stellar: the account's operations before the fill, the order found by its id (new orders: read from the transaction result).
@@ -21665,7 +21672,7 @@ const feeAmt = (v) => { v = Math.abs(+v || 0); return v >= 1 ? fx(v, 2) : v > 0 
 const FEE_REST = ['paid when placed', 'Your own transaction placed this order and paid its network fee. The fill happened inside the other trader’s transaction, which paid its own fee.'];
 const ACTPF = {};   /* addr|order ids → { fee, ntx, n, found, of } */
 const feeRow3 = (k, v, n) => `<div><span style="display:flex;flex-direction:column"><span>${k}</span>${n ? `<span class="mu" style="font-size:12px">${n}</span>` : ''}</span><span class="mono">${v}</span></div>`;
-function actPlaceFeeHtml(P, coin) {   /* v2.49d (Jeff: "All we need is Network Fee ... just a quick summary"): the number only, no explanation */
+function actPlaceFeeHtml(P, coin) {   /* v2.49e (Jeff: "All we need is Network Fee ... just a quick summary"): the number only, no explanation */
   if (!P || !P.found) return feeRow3('Network fee', FEE_REST[0]);
   return feeRow3('Network fee', `${P.placed != null && P.placed < P.found ? 'at least ' : ''}${feeAmt(P.fee)} ${coin}`);
 }
@@ -21771,7 +21778,7 @@ function actTabShow() {
 }
 function drawAct() {
   if ($('#aTab')) { $$('#aTab button').forEach((b) => b.classList.toggle('on', b.dataset.v === ACT.tab)); setTimeout(actTabShow, 0); }
-  /* v2.49d (Jeff: after unlocking from a fill alert, Pegr showed "No buys or sells yet"): opening Activity while it was already loading
+  /* v2.49e (Jeff: after unlocking from a fill alert, Pegr showed "No buys or sells yet"): opening Activity while it was already loading
      wiped what had loaded, and the new load didn't start (one was running), so the list finished empty. Now a running load is left alone. */
   if (ACT.busy && ACT.loadNet === S.net && Date.now() - (ACT.busyAt || 0) < 30000) { paintAct(); return; }
   if (!ACT.at || ACT.net !== S.net || Date.now() - ACT.at > 60000) { ACT.at = 0; ACT.recs = {}; ACT.next = {}; ACT.xr = {}; ACT.xnext = {}; ACT.sr = {}; paintAct(); actLoad(false); } else paintAct();
@@ -21813,7 +21820,7 @@ function paintAct() {
   }
   for (let i = rows.length - 1; i >= 0; i--) if (rows[i].merged) rows.splice(i, 1);
   rows.sort((x, y) => y.t - x.t);
-  /* v2.49d (Jeff: "now we have a bunch of ... each fill ... Right now its just putting a bunch of clutter in the activity section"): a bot
+  /* v2.49e (Jeff: "now we have a bunch of ... each fill ... Right now its just putting a bunch of clutter in the activity section"): a bot
      that re-posts its order after each partial fill makes a new order every time, so "one line per order" still gave one line per fill.
      Fills of one wallet, same side and pair, each within 3 minutes of the next, are one line now (the server's alert groups the same way).
      Each fill keeps its own time, amount, price and link inside the line. */
@@ -21861,7 +21868,7 @@ function paintAct() {
   $('#aMore').style.display = ACT.tab !== 'open' && !ACT.busy && (ACT.extra || L.some((a) => ACT.next[a.addr]) || XL.some((w) => ACT.xnext[w.addr])) ? '' : 'none';
 }
 
-function actOpenGo() {   /* v2.49d: open + show the line a fill alert was about (tries while the wallet's trades load, up to 30 s) */
+function actOpenGo() {   /* v2.49e: open + show the line a fill alert was about (tries while the wallet's trades load, up to 30 s) */
   if (!ACT.openK || cur !== 'act') return; if (Date.now() - (ACT.openAt || 0) > 30000) { ACT.openK = null; return; }
   const d = [...document.querySelectorAll('#aList details.actrow')].find((x) => { const p = String(x.dataset.k || '').split('|'); return (p[1] === ACT.openK || String(x.dataset.oids || '').split(',').includes(ACT.openK)) && (!ACT.fil || p[0] === ACT.fil); });
   if (!d) return; ACT.openK = null; d.open = true; d.classList.add('actflash'); setTimeout(() => d.classList.remove('actflash'), 2600);
@@ -22986,7 +22993,7 @@ function orderCard(o) {
     <div class="r" style="font-size:13.5px"><span class="mu">${filled == null ? 'Checking fills…' : filled > 0 ? `Filled <b class="mono" style="color:var(--tx)">${qAmt(filled)}</b> of ${qAmt(total)} ${esc(i.b)} (${pct.toFixed(0)}%)` : `Nothing filled yet · ${qAmt(i.left)} ${esc(i.b)} open`}</span><span class="mono mu">#${esc(o.id)}</span></div>
     <div class="g2"><button class="b-out sm" data-edit="${o.id}">Edit</button><button class="b-out sm" data-cancel="${o.id}">Cancel</button></div></div>`;
 }
-/* v2.49d (Jeff: "In the edit view for an order we should also have 25, 50, 75, Max for the amount ... Also, we need to add Available in there too"):
+/* v2.49e (Jeff: "In the edit view for an order we should also have 25, 50, 75, Max for the amount ... Also, we need to add Available in there too"):
    every Edit order sheet (Stellar, XRP, RLUSD / USDC, Solana Manifest) shows what's available and 25 / 50 / 75 / Max buttons.
    Available counts what this order already holds where the network locks it (Stellar, Manifest), since the edit replaces it.
    For a buy the amount is worked out from the price in the sheet, so change the price first, then tap a %. */
@@ -23153,7 +23160,7 @@ async function sendReview() {
   const memoS = $('#sMemo').value.trim();
   await stopsKnown(from);
   { const sa = ACC[from]; if (sa && stopHold(sa, key) > 1e-7 && amt > swapAvail(sa, key) + 1e-7) return toast(`This wallet has ${fx(swapAvail(sa, key))} ${key === 'XLM' ? 'XLM' : kName(key)} free to send.${holdNote(sa, key)} Cancel or change a stop to use it.`, 8000); }
-  if (xsMemoAddr(to.addr)) return toast('That is a NEAR Intents swap address. Use Swap: it adds the swap\'s own memo for you. Coins sent here by hand can be lost.', 9000);   /* v2.49d */
+  if (xsMemoAddr(to.addr)) return toast('That is a NEAR Intents swap address. Use Swap: it adds the swap\'s own memo for you. Coins sent here by hand can be lost.', 9000);   /* v2.49e */
   let dest = null; try { dest = await acct(to.addr); } catch (e) {}
   if (dest && dest.data && dest.data['config.memo_required'] === 'MQ==' && !memoS) return toast('This receiver requires a memo.');
   let op;
@@ -23226,7 +23233,7 @@ async function trCheck() {
 }
 
 
-/* v2.49d: a coin's icon: the network logos for XLM / XRP / SOL (Jeff's files), a colored letter for others */
+/* v2.49e: a coin's icon: the network logos for XLM / XRP / SOL (Jeff's files), a colored letter for others */
 const CIC_C = { USDC: '#2775CA', EURC: '#2775CA', RLUSD: '#0B2E6E', USDT: '#26A17B', PYUSD: '#0070E0', USDG: '#1E3A5F', JitoSOL: '#2EC28E', JupUSD: '#C7F284' };
 function cic(code) { const c = String(code || '').replace(/[^\w$]/g, ''), net = c === 'XLM' ? 'st' : c === 'XRP' ? 'xr' : c === 'SOL' ? 'so' : c === 'USDC' ? 'usdc' : c === 'EURC' ? 'eurc' : c === 'PYUSD' ? 'pyusd' : '';
   return net ? `<span class="wic cic ${net}" aria-hidden="true"></span>` : `<span class="wic cic" aria-hidden="true" style="background:${CIC_C[c] || '#3A4352'};color:#fff;font-size:11px">${esc(c.slice(0, 1) || '?')}</span>`; }
@@ -23421,7 +23428,7 @@ async function sandbox() {
   } catch (e) { st('Create practice bots'); toast('Practice setup failed at "' + step + '": ' + niceErr(e), 8000); }
 }
 
-/* ---------- v2.49d Trade screens, new look (Jeff: "Yea. Do the Trade too"; the Nov 30 mockup) ----------
+/* ---------- v2.49e Trade screens, new look (Jeff: "Yea. Do the Trade too"; the Nov 30 mockup) ----------
    Same three screens (Stellar, XRP, Solana) and the same order code underneath; only the layout changes:
    - a big price on top (last sale, today's change, bid / ask / spread), fed by the same quote line as before;
    - Book | Sales tabs instead of two stacked cards;
@@ -23446,8 +23453,8 @@ function tktInit() {
     move.forEach((x) => box.appendChild(x));
     box.insertAdjacentHTML('beforebegin', `<div class="tbar" id="tbar-${k}"><button class="tb" data-tko="${k}|buy">Buy</button><button class="ts2" data-tko="${k}|sell">Sell</button></div>`);
     const bk = $(c.book) && $(c.book).closest('.card'), sl = $(c.sales) && $(c.sales).closest('.card');
-    /* v2.49d (Jeff: "A user still wants to see them both at the same time ... book 5 deep and last sales 5 deep"): no Book | Sales switch.
-       v2.49d (Jeff: "put a more below last sales to expand for 10 for book and 10 for last sales") */
+    /* v2.49e (Jeff: "A user still wants to see them both at the same time ... book 5 deep and last sales 5 deep"): no Book | Sales switch.
+       v2.49e (Jeff: "put a more below last sales to expand for 10 for book and 10 for last sales") */
     if (sl) sl.insertAdjacentHTML('afterend', `<button class="b-out sm" data-deep="1" style="min-height:34px;font-size:13.5px">${S.deep ? 'Less ▴' : 'More ▾ · 10 deep'}</button>`);
   }
   tktTabs();
@@ -23499,7 +23506,7 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- events ---------- */
-document.addEventListener('click', (e) => {   /* v2.49d Home coin list */
+document.addEventListener('click', (e) => {   /* v2.49e Home coin list */
   const hv = e.target.closest('[data-hv]'); if (hv) { S.hv = hv.dataset.hv; saveS(); return homeView(); }
   const hc = e.target.closest('[data-hcoin]'); if (hc) return homeCoinSheet(hc.dataset.hcoin);
   const hw = e.target.closest('[data-hwal]'); if (hw) return homeWalGo(hw.dataset.hwal);
@@ -23912,7 +23919,7 @@ function noteGo(tag) {
   if (tag === 'pxoff') { const P = pxCfg(); P.on = false; saveS(); pxSync().catch(() => {}); go('mkt'); return toast('Big-move alerts off. Turn them back on with the bell in Markets.', 7000); }
   if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
   const i = tag.indexOf('-'), kind = tag.slice(0, i), rest = tag.slice(i + 1);
-  /* v2.49d (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
+  /* v2.49e (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
      <kind>-<wallet 12>-<order id or time>. An order id opens that exact line in Activity (o<offer> Stellar, s<sequence> XRP). */
   const id = kind === 'fill' || kind === 'dep' ? rest.split('-')[0] : rest, sub = kind === 'fill' ? rest.split('-')[1] || '' : '';
   const act = (tab) => { ACT.tab = tab; ACT.openK = /^o\d+$/.test(sub) ? sub : /^s\d+$/.test(sub) ? 'ox' + sub.slice(1) : null; ACT.openAt = Date.now(); go('act'); setTimeout(actOpenGo, 400); };
@@ -23930,7 +23937,7 @@ function noteGo(tag) {
   } catch (e) {}
 }
 function noteHash() { const m = /[#&]n=([^&]+)/.exec(location.hash || ''); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} noteGo(decodeURIComponent(m[1])); }
-/* v2.49d: the alert's tag also waits in a note the service worker leaves (see sw.js): read on open, unlock and coming back to the front */
+/* v2.49e: the alert's tag also waits in a note the service worker leaves (see sw.js): read on open, unlock and coming back to the front */
 async function notePending(drop) {
   try { if (!('caches' in window)) return; const c = await caches.open('lf-note'), r = await c.match('/__note'); if (!r) return; const j = await r.json(); await c.delete('/__note');
     if (!drop && j && j.tag && Date.now() - (+j.t || 0) < 600000) noteGo(String(j.tag)); } catch (e) {}
@@ -23976,7 +23983,7 @@ function pushWallets() {   /* own wallets that can get fill alerts: [{c, a, n, o
   return [...OWN().map((o) => ({ c: 'xlm', a: o.addr, n: o.name, on: d(o.addr, o.type !== 'trading') })), ...xrList().filter((w) => w.own).map((w) => ({ c: 'xrp', a: w.addr, n: w.name, on: d(w.addr, true) })),
     ...(solNet() === 'mainnet' ? solList().map((w) => ({ c: 'sol', a: w.addr, n: w.name, on: d(w.addr, true) })) : [])];   /* v2.42g: Manifest order fills (stop server 3.0) */
 }
-/* v2.49d (Jeff: "in the future what do we do if they are up then they are down?" → "yes do it"): the stop server (3.9) checks every
+/* v2.49e (Jeff: "in the future what do we do if they are up then they are down?" → "yes do it"): the stop server (3.9) checks every
    NEAR Intents route between networks every 15 minutes and alerts the phones that turned this on, once per change. Off by default. */
 async function pushRoutes(on) {
   if (!S.push || !S.push.on) throw new Error('Turn on notifications first.');
@@ -24011,7 +24018,7 @@ const PX_MKT = ['XLM', 'XRP', 'SOL'];   /* v2.48d (Jeff: "we only want assets tr
 const pxWatchC = () => watch().map((w) => w.b).filter((b) => PX_MKT.includes(b));
 const pxMoveCoins = () => PX_MKT.slice();   /* v2.48e (Jeff: "It shouldn't matter if they hold coins or not"): the same coins for everyone */
 const pxCoinsAll = () => PX_MKT.slice();
-/* v2.49d (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
+/* v2.49e (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
    Same rule as trading them: not for US persons (US time zone refused, others confirm once). */
 const pxStocks = () => Object.entries(SOL_MINTS.mainnet).filter(([, v]) => v.stock).map(([m, v]) => ({ m, c: v.c, n: v.stock }));
 const pxStockTz = () => { try { return US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return false; } };
@@ -24067,7 +24074,7 @@ async function pxAdd() {
   const ok = await pxSync(); toast(!ok ? 'Saved. It starts once the server is reachable (needs stop server 3.7).' : PXS.bad.includes(c) ? `There's no ${sk ? 'Jupiter' : 'Coinbase'} price for ${c}, so this alert can't fire.` : `✓ You'll get an alert when ${c} goes ${dir} ${pxFmt(p)}.`, 6000); pxSheet(sk ? sk.m : c); pxBar(); chPaint();
 }
 
-/* v2.49d (Jeff: "when the alert hits, it goes to the chart but also, the alert is on top of the chart so the user can delete or re-edit it"):
+/* v2.49e (Jeff: "when the alert hits, it goes to the chart but also, the alert is on top of the chart so the user can delete or re-edit it"):
    on Level 2, a card above the chart: the alert that just fired (from the notification) and this coin's price targets, each with Edit and Delete. */
 function pxBar() {
   const el = $('#lPx'), w = L2.sym; if (!el || !w) return;
