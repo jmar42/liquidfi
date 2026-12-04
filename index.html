@@ -281,7 +281,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49i</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49j</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -699,7 +699,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49i</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49j</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -732,7 +732,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.49i · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.49j · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16212,7 +16212,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.49i';
+const APP_VER = 'v2.49j';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -18629,7 +18629,9 @@ function usPaint(amtKeep) {
   const vals = W.flatMap((w) => usPayCoins(w).map((x) => `${w.c}|${w.a}|${x.k}`));
   if (!vals.includes(US.pay)) { const p0 = usSplit(US.pay || vals[0]); US.pay = vals.find((v) => usSplit(v).a === p0.a) || vals[0]; }
   const p = usSplit(US.pay), G = usGets(p), gv = [...G.st, ...G.xr, ...G.so, ...(G.stk || [])];
-  if (!gv.some((x) => x.v === US.get)) { const first = (p.c === 'st' ? G.st.find((x) => kName(usSplit(x.v).k) === (p.k === 'XLM' ? 'USDC' : 'XLM')) : p.c === 'so' ? G.so.find((x) => usSplit(x.v).k === (p.k === 'SOL' ? usSolUsdc() : 'SOL')) : null) || gv.find((x) => usSplit(x.v).c === p.c) || gv[0]; US.get = first ? first.v : null; }
+  if (!gv.some((x) => x.v === US.get)) { const first = (p.c === 'st' ? G.st.find((x) => kName(usSplit(x.v).k) === (p.k === 'XLM' ? 'USDC' : 'XLM')) : p.c === 'so' ? G.so.find((x) => usSplit(x.v).k === (p.k === 'SOL' ? usSolUsdc() : 'SOL')) : null) || gv.find((x) => usSplit(x.v).c === p.c) || gv[0];
+    const fg = first && usSplit(first.v), mem = fg && fg.c !== p.c && (S.usTo || {})[fg.c], pref = mem && gv.find((x) => { const t = usSplit(x.v); return t.c === fg.c && t.k === fg.k && t.a === mem; });   /* v2.49j: another network starts on the wallet you last picked there */
+    US.get = (pref || first) ? (pref || first).v : null; }
   if (amtKeep != null && amtKeep !== '') US.amt = amtKeep;
   const v = US.view || 'main';
   { const fw = xsW(usXsId(p.c, p.a, p.k)); if (fw && !USR.probing[fw.ck]) usProbe(fw).then((ch) => { if (!ch || !$('#sheet').classList.contains('on')) return;
@@ -18681,9 +18683,18 @@ function usPaintList(v, p, G, W) {
   const tab = US.tab || 'all', q = String(US.find || '').trim().toLowerCase();
   const mk = (x) => { const g = usSplit(x.v), w = W.find((y) => y.c === g.c && y.a === g.a), name = usCoinName(g.c, g.k) + usIss(g.c, g.k), h = usHave(g.c, g.a, g.k);
     return { x, g, name, sub: g.c === p.c ? `${usNet(g.c)} · ${w ? w.n : ''}` : `${usNet(g.c)} · ${w ? w.n : ''} · about 1 min`, h }; };
-  const ok = (r) => (tab === 'all' || r.g.c === tab) && (!q || (r.name + ' ' + r.sub + ' ' + (usStk(r.g.k) || '')).toLowerCase().includes(q));
-  const same = [...(G[p.c] || [])].map(mk).filter(ok), other = ['st', 'xr', 'so'].filter((c) => c !== p.c).flatMap((c) => G[c].map(mk)).filter(ok), stk = (G.stk || []).map(mk).filter(ok);
-  const R = (r) => row(r.x.v, usIco(r.g.c, r.g.k), r.name, r.sub, r.h != null && r.h > 0 ? m2(r.h) : null, r.h > 0 ? usUsd(r.g.c, r.g.k, r.h) : '', r.x.v === US.get);
+  const ok = (r) => (tab === 'all' || r.g.c === tab) && (!q || (r.name + ' ' + r.sub + ' ' + (r.wn || '') + ' ' + (usStk(r.g.k) || '')).toLowerCase().includes(q));   /* wallet names still find a coin listed once */
+  /* v2.49j (Jeff: "It has lots of wallets. Should it coins and wallets in 1 view? Is this common?" · "not everyone is gonna have a bot wallet"):
+     like other wallet apps, each coin on another network is listed ONCE (with what you hold of it across your wallets); which wallet gets it
+     is the "To …" button on the swap screen. It starts on the wallet you last sent that network's coins to, else your first wallet there. */
+  const cur = US.get ? usSplit(US.get) : null;
+  const other = ['st', 'xr', 'so'].filter((c) => c !== p.c).flatMap((c) => { const by = new Map();
+    for (const x of G[c]) { const t = usSplit(x.v); if (!by.has(t.k)) by.set(t.k, []); by.get(t.k).push(x); }
+    return [...by.entries()].map(([k, L]) => { const pickA = cur && cur.c === c && cur.k === k ? cur.a : ((S.usTo || {})[c]);
+      const x = L.find((y) => usSplit(y.v).a === pickA) || L[0], r = mk(x), tot = L.reduce((t, y) => { const h = usHave(c, usSplit(y.v).a, k); return t + (h > 0 ? h : 0); }, 0);
+      return { ...r, h: tot, n: L.length, wn: L.map((y) => { const w = W.find((z) => z.c === c && z.a === usSplit(y.v).a); return w ? w.n : ''; }).join(' '), sub: `${usNet(c)} · ~1 min${L.length > 1 ? ` · ${L.length} wallets` : ''}`, on: !!(cur && cur.c === c && cur.k === k) }; }); }).filter(ok);
+  const same = [...(G[p.c] || [])].map(mk).filter(ok), stk = (G.stk || []).map(mk).filter(ok);
+  const R = (r) => row(r.x.v, usIco(r.g.c, r.g.k), r.name, r.sub, r.h != null && r.h > 0 ? m2(r.h) : null, r.h > 0 ? usUsd(r.g.c, r.g.k, r.h) : '', r.on != null ? r.on : r.x.v === US.get);
   const tabs = [['all', 'All'], ['st', 'Stellar'], ['xr', 'XRP Ledger'], ['so', 'Solana']].map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-act="uTab" data-v="${k}">${n}</button>`).join('');
   const nq = (G.nq || []).length && !q ? `<div class="amb" style="font-size:14px;font-weight:600;padding:8px 2px">Not quoting ${esc(G.nq.join(', '))} right now.</div>` : '';
   sheet(`<div class="ushd">${back}<h2 style="flex:1">You get</h2></div>
@@ -18701,6 +18712,7 @@ function usPickV(v) {
     if (`${c}|${a}|${keep}` !== US.pay) { US.pay = `${c}|${a}|${keep}`; US.get = null; US.amt = ''; }
     US.view = 'main'; return usPaint(); }
   if (US.view === 'pay') { if (v !== US.pay) { US.pay = v; US.get = null; US.amt = ''; } US.view = 'main'; return usPaint(); }
+  if (US.view === 'to') { const t = usSplit(v); S.usTo = { ...(S.usTo || {}), [t.c]: t.a }; saveS(); }   /* remembered: the next swap to that network starts on this wallet */
   US.get = v; US.view = 'main'; US.find = ''; usPaint();
 }
 async function usPct(pct) {
