@@ -22,6 +22,12 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,
 body.gr{--buy:#3FB87F;--sell:#FF8A80}
 .mbub{display:block;margin-top:6px;padding:6px 10px;border-left:3px solid var(--blu);background:var(--s2);border-radius:8px;color:var(--tx);font-size:15px;line-height:1.35;overflow-wrap:anywhere;font-weight:500}.mbub .ml{display:block;font-size:12px;color:var(--mu);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}.mbub.pv{border-left-color:var(--grn)}.mbub.nr{border-left-color:var(--bd2);color:var(--mu)}
 .ebtn{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:64px;padding:12px 16px;font-size:17px}.ebtn>span:first-child{display:flex;flex-direction:column;gap:2px}.ebs{font-size:13.5px;font-weight:400}
+.erows{padding:2px 14px;gap:0}.erow{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--bd)}.erow:first-child{border-top:0}
+.enm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.enm b{font-size:15.5px}.enm>span{font-size:12.5px}.ert{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}.ert span{font-size:12.5px}
+.erow .wic,.eidle .wic{margin-right:0;top:0;flex:none}.epair{position:relative;width:40px;height:32px;flex:none}.epair .wic{position:absolute;width:24px;height:24px;margin:0;top:0;left:0}.epair .wic+.wic{left:14px;top:9px;box-shadow:0 0 0 2px var(--s1)}
+.etag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}.etag.lo{background:#12382a;color:var(--grn)}.etag.md{background:#3a2e12;color:var(--amb)}
+.eidle{gap:10px;border-style:dashed}.eopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:13.5px;padding:6px}
+.eadv{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#16294a,#0f1a2e);border:1px solid #2b4a7a}.eadv .enm b{font-size:17px}.eadv .enm>span:nth-child(2){font-size:14px;color:#9cc0ff}.eadvlogo{width:64px;height:64px;object-fit:contain;flex:none}.eadv{padding:16px 14px}
 .etot{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer}.elbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700;margin:2px 0 -4px}.echips{display:flex;gap:6px;flex-wrap:wrap}.echips button{min-height:32px;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu)}.echips button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.ekv{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:3px 0}.ekv>span:first-child{color:var(--mu)}.etr{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--bd)}
 .mu{color:var(--mu)}.grn{color:var(--grn)}.red{color:var(--redt)}.amb{color:var(--amb)}.blu{color:var(--blu)}
 #app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
@@ -281,7 +287,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49k</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49m</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -639,17 +645,18 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 </section>
 
 <section class="scr" id="s-earn">
-  <div class="top" id="eTopHome"><div><h1>Earn</h1><span class="mu" style="font-size:13px">Pools on Stellar and the XRP Ledger · lending on Solana</span></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
+  <div class="top" id="eTopHome"><div><h1>Earn</h1><span class="mu" style="font-size:13px">Interest from lending and fees from pools. Your coins stay in your own wallets.</span></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
   <div class="top" id="eTopChain" style="display:none"><div class="l"><button class="ico back" data-act="earnHome" aria-label="Back">‹</button><h2 id="eChainT">Stellar pools</h2></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
   <div id="eHome" style="display:flex;flex-direction:column;gap:12px">
     <div class="card etot" id="eTotAll" data-act="earnSum" data-ch="all" style="flex-direction:column;align-items:stretch;gap:4px"></div>
-    <button class="b-out ebtn" id="eGoSt" data-act="earnView" data-v="st"><span><b>Stellar pools</b><span class="mu ebs" id="eSubSt">XLM, EURC and PYUSD with USDC</span></span><span class="mu">›</span></button>
-    <button class="b-out ebtn" id="eGoXr" data-act="earnView" data-v="xr"><span><b>XRP Ledger pools</b><span class="mu ebs" id="eSubXr">XRP with RLUSD or USDC</span></span><span class="mu">›</span></button>
+    <div id="eMine" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div id="eIdle" style="display:flex;flex-direction:column;gap:10px"></div>
+    <button class="b-light big" data-act="earnView" data-v="all">See all ways to earn ›</button>
     <button class="b-out ebtn" id="eGoBl" data-act="earnView" data-v="bl"><span><b>Lend on Stellar</b><span class="mu ebs" id="eSubBl">Interest on USDC or EURC · Blend</span></span><span class="mu">›</span></button>
-    <button class="b-out ebtn" id="eGoSo" data-act="earnSol"><span><b>Lend on Solana</b><span class="mu ebs" id="eSubSo">Interest on USDC, USDT, EURC… · Jupiter Lend</span></span><span class="mu">›</span></button>
-    <button class="b-out ebtn" id="eGoAdv" data-act="advForm" data-src="Earn"><span><b>Customized Portfolios</b><span class="mu ebs">Talk to our Wealth Advisors</span></span><span class="mu">›</span></button>
-    <div class="mu" style="font-size:13.5px;line-height:1.45">Add to a pool and earn a share of the fees traders pay it. The pool shares stay in your own wallet, and you can withdraw any time. No Liquidfi fee on pools. Lending on Solana: Liquidfi's fee is 0.25% once, when you put money in, paid in SOL.</div>
+    <button class="eadv" data-act="advForm" data-src="Earn"><img class="eadvlogo" alt="Liquidfi"><span class="enm"><b>Customized Portfolios</b><span>Talk to our Wealth Advisors</span><span class="mu" style="font-size:11.5px">Through Treveri Capital LLC, a California registered investment adviser</span></span><span style="font-size:22px">›</span></button>
+    <div class="mu" style="font-size:13px;line-height:1.45">Pools pay you a share of the fees traders pay them; lending pays interest from borrowers. What you put in stays in your own wallet, and you can take it out any time. No Liquidfi fee on pools. Lending on Solana: Liquidfi's fee is 0.25% once, when you put money in, paid in SOL.</div>
   </div>
+  <div id="eAll" style="display:none;flex-direction:column;gap:10px"></div>
   <div id="eSt" style="display:none;flex-direction:column;gap:12px">
     <label id="eWalW">Stellar wallet<select id="eWal"></select></label>
     <div id="ePend" style="display:none;flex-direction:column;gap:8px"></div>
@@ -699,7 +706,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49k</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49m</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -732,7 +739,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.49k · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.49m · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16212,7 +16219,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.49k';
+const APP_VER = 'v2.49m';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17954,7 +17961,7 @@ function jlSheet(kind, jm) {
   const dep = kind === 'dep', max = dep ? wal : have;
   sheet(`<h2>${dep ? 'Earn' : 'Withdraw'} ${esc(sym)}</h2><div class="mu" style="font-size:14px">Jupiter Lend · now ${jlApy(t).toFixed(2)}% a year, changes all the time</div>
     <label class="fld"><span>Amount (${m2(max)} ${esc(sym)} ${dep ? 'in the wallet' : 'earning'})</span><input id="jlAmt" inputmode="decimal" placeholder="0.00"></label>
-    <button class="b-out sm" data-act="jlMax" data-v="${max}" style="width:auto">Max</button>
+    <div class="r"><span></span><span class="uspc"><button data-act="jlPct" data-p="25">25%</button><button data-act="jlPct" data-p="50">50%</button><button data-act="jlPct" data-p="75">75%</button><button data-act="jlMax" data-v="${max}">Max</button></span></div>
     ${dep && SOL_FEE.owner ? `<div class="mu" style="font-size:13.5px">Liquidfi fee: ${(SOL_FEE.bps / 100).toFixed(2)}% of the deposit, paid in SOL. Withdrawing is free.</div>` : ''}
     <button class="b-light big" data-act="jlGo" data-k="${kind}" data-m="${esc(jm)}">Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
 }
@@ -19220,11 +19227,11 @@ const pctY = (v) => (v == null ? '–' : (v * 100 < 0.1 && v > 0 ? '<0.1' : (v *
    wallets have lent (Jupiter Lend) and the best rate now; tapping opens the wallet right at its Earn section (Back returns to Earn). */
 const EARNSOL = {}; let EARN_PAINT = null;
 async function earnSolSum() {
-  const el = $('#eSubSo'); if (!el) return; const W = solList(); if (solNet() !== 'mainnet') { el.textContent = 'Solana lending runs on Mainnet'; return; }
+  const el = $('#eSubSo') || {}; const W = solList(); if (solNet() !== 'mainnet') { el.textContent = 'Solana lending runs on Mainnet'; return; }   /* v2.49l: the home button is gone; still sums Solana lending for the total */
   try {
     const T = await jlTokens(), best = Math.max(0, ...T.filter((t) => JL_SHOW.includes(t.asset && t.asset.symbol)).map(jlApy));
     let tot = 0, n = 0;
-    for (const w of W) { try { const P = await jlPositions(w.addr); let v = 0;
+    for (const w of W) { try { const P = await jlPositions(w.addr); if (Array.isArray(P)) JLPOS[w.addr] = P; let v = 0;
       for (const p of P || []) { const t = T.find((x) => x.address === (p.token && (p.token.address || p.token.id))); if (t && +p.underlyingAssets > 0) v += +p.underlyingAssets / 10 ** t.decimals * (+(t.asset || {}).price || 0); }
       EARNSOL[w.addr] = v; if (v > 0.005) { tot += v; n++; } } catch (e) {} }
     if (cur !== 'earn') return;
@@ -19263,16 +19270,90 @@ function earnSol() {
 }
 let SOLBACK = 'bots';
 
+/* ---------- v2.49l Earn home (Jeff: "lets make Earn better"): what you're earning in, idle coins with one-tap options, one list of every way to earn ---------- */
+const EALL = { type: 'all', net: 'all', small: false };
+const ERISK_TAG = { stable: ['Dollar coins', 'lo'], eur: ['Euro rate', 'md'], vol: ['Price moves', 'md'], lend: ['Dollar coin', 'lo'], lendeur: ['Euro rate', 'md'] };
+const eBig = (v) => (v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : '$' + fx(v, 0));
+const eTag = (r) => { const t = ERISK_TAG[r]; return t ? `<span class="etag ${t[1]}">${t[0]}</span>` : ''; };
+const ePair = (c, a, b) => `<span class="epair">${cic(usCoinName(c, a))}${cic(usCoinName(c, b))}</span>`;
+/* every way to earn Liquidfi offers now, with its live rate: [{ ch, id, name, sub, apr, tvl, risk, kind, ico, act }] */
+function earnWays() {
+  const out = [];
+  for (const p of earnPools()) { const c = POOLC[p.id] || {}; if (!c.at || c.none) continue;
+    out.push({ ch: 'st', id: p.id, name: p.name, sub: `Stellar pool · ${eBig(c.tvl)}`, apr: c.apr, tvl: c.tvl, risk: p.risk, kind: 'pool', ico: ePair('st', p.a, p.b), act: `data-act="earnPool" data-ch="st" data-k="${p.id}"` }); }
+  for (const xp of xrPools()) { const A = XAM(xp.key); if (!A.at || A.none) continue;
+    out.push({ ch: 'xr', id: xp.key, name: xp.name, sub: `XRP Ledger pool · ${eBig(A.tvl)}`, apr: A.apr, tvl: A.tvl, risk: 'vol', kind: 'pool', ico: ePair('xr', 'XRP', xp.key), act: `data-act="earnPool" data-ch="xr" data-k="${xp.key}"` }); }
+  if (solNet() === 'mainnet') for (const t of JLT || []) { const sym = t.asset && t.asset.symbol; if (!JL_SHOW.includes(sym)) continue;
+    out.push({ ch: 'so', id: t.address, name: 'Lend ' + sym, sub: 'Solana · Jupiter Lend', apr: jlApy(t) / 100, tvl: Infinity, risk: sym === 'EURC' ? 'lendeur' : 'lend', kind: 'lend', ico: usIco('so', t.assetAddress), act: `data-act="earnSol"` }); }
+  return out;
+}
+/* coin value in dollars, from the pools' own prices */
+function eUsdSt(k, amt) { if (k === uKey()) return amt; const p = earnPools().find((x) => x.a === k), c = p && POOLC[p.id]; return c && c.px > 0 ? amt * c.px : null; }
+function earnHomePaint(L, XL) {
+  const ways = earnWays(), mine = [], idle = [];
+  /* Your earnings: every wallet, not just the one picked in a pool list */
+  for (const w of L) { const a = ACC[w.addr]; if (!a) continue;
+    for (const p of earnPools()) { const c = POOLC[p.id] || {}, b = a.balances.find((x) => x.asset_type === 'liquidity_pool_shares' && x.liquidity_pool_id === p.id), sh = b ? +b.balance : 0;
+      if (!(sh > 0) || !(c.shares > 0)) continue; const now = sh / c.shares * c.tvl, E = ((EPL[w.addr]) || { pools: {} }).pools[p.id];
+      mine.push({ ico: ePair('st', p.a, p.b), name: p.name, sub: `Stellar pool · ${w.name}`, now, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: c.apr, act: `data-act="earnPos" data-ch="st" data-w="${w.addr}" data-k="${p.id}"` }); } }
+  for (const w of XL) { const d = XRA[w.addr]; if (!d) continue;
+    for (const xp of xrPools()) { const A = XAM(xp.key), lp = xrLpOf(d, A); if (!(lp > 0) || !(A.lp > 0)) continue; const now = lp / A.lp * A.tvl, E = ((XPL[w.addr]) || { pools: {} }).pools[xp.key];
+      mine.push({ ico: ePair('xr', 'XRP', xp.key), name: xp.name, sub: `XRP Ledger pool · ${w.name}`, now, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: A.apr, act: `data-act="earnPos" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}"` }); } }
+  for (const x of earnLendList()) { const t = (JLT || []).find((y) => x.k.endsWith(':' + y.address));
+    mine.push({ ico: t ? usIco('so', t.assetAddress) : cic(x.sym), name: x.sym + ' lending', sub: `Solana · Jupiter Lend · ${x.name}`, now: x.usd, pl: x.all != null ? x.all : null, apr: x.apy, act: `data-act="earnSolW" data-addr="${x.addr}"` }); }
+  mine.sort((a, b) => b.now - a.now);
+  const row = (r) => `<button class="erow" ${r.act}>${r.ico}<span class="enm"><b>${esc(r.name)}</b><span class="mu">${esc(r.sub)}</span></span><span class="ert"><b class="mono">$${fxv(r.now)}</b><span class="mono ${r.pl == null ? 'mu' : r.pl >= 0 ? 'grn' : 'red'}">${r.pl != null ? (r.pl >= 0 ? '+' : '−') + '$' + fxd(r.pl) + ' · ' : ''}${pctY(r.apr)}</span></span></button>`;
+  $('#eMine').innerHTML = mine.length ? `<div class="elbl">Your earnings</div><div class="card erows">${mine.map(row).join('')}</div>` : '';
+  /* Put idle coins to work: coins sitting in a wallet that one of the options on the SAME network takes (no network hop) */
+  const MIN = 10, top2 = (L2) => L2.filter((x) => x.apr != null).sort((a, b) => b.apr - a.apr).slice(0, 2);
+  for (const w of L) { const a = ACC[w.addr]; if (!a) continue;
+    for (const k of ['XLM', ...a.balances.filter((b) => b.asset_type !== 'native' && b.asset_type !== 'liquidity_pool_shares' && !isNFT(b) && +b.balance > 0).map(akey)]) {
+      const P = earnPools().filter((p) => p.a === k || p.b === k); if (!P.length) continue;
+      const amt = k === 'XLM' ? Math.max(0, swapAvail(a, 'XLM') - 1.5) : swapAvail(a, k), usd = eUsdSt(k, amt); if (!(usd >= MIN)) continue;
+      const opts = top2(P.map((p) => ({ name: p.name + ' pool', apr: (POOLC[p.id] || {}).apr, act: `data-act="earnIdle" data-ch="st" data-w="${w.addr}" data-k="${p.id}" data-use="${esc(k)}"` })));
+      if (opts.length) idle.push({ usd, ico: usIco('st', k), t: `${m2(amt)} ${kName(k)} sitting idle`, sub: `Stellar · ${w.name}`, opts }); } }
+  for (const w of XL) { const d = XRA[w.addr]; if (!d || !d.a) continue; const px = (XAM('rl').px || XAM('uc').px || 0);
+    const xv = Math.max(0, xrSpend(d) - 0.25); if (px > 0 && xv * px >= MIN) { const opts = top2(xrPools().map((xp) => ({ name: xp.name + ' pool', apr: XAM(xp.key).apr, act: `data-act="earnIdle" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}" data-use="XRP"` })));
+      if (opts.length) idle.push({ usd: xv * px, ico: usIco('xr', 'XRP'), t: `${m2(xv)} XRP sitting idle`, sub: `XRP Ledger · ${w.name}`, opts }); }
+    for (const xp of xrPools()) { const tb = xrTok(d, xp); if (!(tb >= MIN) || XAM(xp.key).apr == null) continue;
+      idle.push({ usd: tb, ico: usIco('xr', xp.key), t: `${m2(tb)} ${xp.tok} sitting idle`, sub: `XRP Ledger · ${w.name}`, opts: [{ name: xp.name + ' pool', apr: XAM(xp.key).apr, act: `data-act="earnIdle" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}" data-use="${xp.tok}"` }] }); } }
+  if (solNet() === 'mainnet' && JLT) for (const w of solList()) { const d = SOLA[w.addr]; if (!d) continue;
+    for (const tk of d.toks || []) { const t = JLT.find((y) => y.assetAddress === tk.mint && JL_SHOW.includes(y.asset && y.asset.symbol)); if (!t) continue;
+      const usd = tk.amt * (+(t.asset || {}).price || 0); if (!(usd >= MIN)) continue;
+      idle.push({ usd, ico: usIco('so', tk.mint), t: `${m2(tk.amt)} ${t.asset.symbol} sitting idle`, sub: `Solana · ${w.name}`, opts: [{ name: 'Lend ' + t.asset.symbol, apr: jlApy(t) / 100, act: `data-act="earnIdle" data-ch="so" data-w="${w.addr}" data-k="${t.address}"` }] }); } }
+  idle.sort((a, b) => b.usd - a.usd);
+  $('#eIdle').innerHTML = idle.length ? `<div class="elbl">Put idle coins to work</div>` + idle.slice(0, 4).map((x) => `<div class="card eidle"><div class="r" style="justify-content:flex-start">${x.ico}<span class="enm"><b>${esc(x.t)}</b><span class="mu">${esc(x.sub)}</span></span></div>
+    <div class="g2">${x.opts.map((o) => `<button class="b-out eopt" ${o.act}><span>${esc(o.name)}</span><span class="grn mono">${pctY(o.apr)}</span></button>`).join('')}</div></div>`).join('') : '';
+  if (EARN_VIEW === 'all') earnAllPaint(ways);
+}
+function earnAllPaint(ways) {
+  ways = ways || earnWays(); const SMALL = 1000;
+  const sel = ways.filter((x) => (EALL.type === 'all' || x.kind === EALL.type) && (EALL.net === 'all' || x.ch === EALL.net));
+  const big = sel.filter((x) => !(x.tvl < SMALL)), sm = sel.filter((x) => x.tvl < SMALL);
+  const by = (a, b) => (b.apr == null ? -1 : b.apr) - (a.apr == null ? -1 : a.apr);
+  const row = (x) => `<button class="erow" ${x.act}>${x.ico}<span class="enm"><b>${esc(x.name)} ${eTag(x.risk)}</b><span class="mu">${esc(x.sub)}</span></span><span class="ert"><b class="grn mono">${pctY(x.apr)}</b><span class="mu">${x.kind === 'lend' ? 'interest' : 'fees'}</span></span></button>`;
+  const tabs = (k, L) => `<div class="ustabs">${L.map(([v, n]) => `<button data-act="earnAllF" data-f="${k}" data-v="${v}" class="${EALL[k] === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  $('#eAll').innerHTML = tabs('type', [['all', 'All'], ['lend', 'Lending'], ['pool', 'Pools']]) + tabs('net', [['all', 'All networks'], ['st', 'Stellar'], ['xr', 'XRP Ledger'], ['so', 'Solana']])
+    + `<div class="mu" style="font-size:13px">Sorted by yearly rate, last 7 days</div>`
+    + (big.length ? `<div class="card erows">${big.sort(by).map(row).join('')}</div>` : `<div class="card"><span class="mu">${ways.length ? 'Nothing here with these filters.' : 'Loading rates…'}</span></div>`)
+    + (sm.length ? `<button class="b-out" data-act="earnAllSmall" style="font-size:14px">${EALL.small ? 'Hide' : 'Show'} small pools (${sm.length}, under $1,000) ${EALL.small ? '▴' : '▾'}</button>${EALL.small ? `<div class="card erows">${sm.sort(by).map(row).join('')}</div>` : ''}` : '')
+    + `<p class="mu" style="font-size:13px;margin:0">Rates are what each one paid over the last 7 days, as a yearly rate. They are not a promise: they go up and down. Pools: the value also moves with the prices of the two coins. Lending: interest from borrowers on Jupiter Lend.</p>`;
+}
+async function earnIdleGo(ch, w, k, use) {
+  if (ch === 'st') { earnAddr = w; const p = earnPools().find((x) => x.id === k); if (p && !(POOLC[k] || {}).at) await poolLoad(p).catch(() => null); await refreshAcct(w).catch(() => null); return earnAddSheet(k, use); }
+  if (ch === 'xr') { earnXr = w; const xp = xrPoolK(k); if (xp && !XAM(k).at) await xrAmmLoad(xp).catch(() => null); await xrLoad(w).catch(() => null); return xrEarnAddSheet(k, use); }
+  solSel = w; earnSolOpen(w); await jlTokens().catch(() => null); if (!SOLA[w]) await solLoad(w).catch(() => null); jlSheet('dep', k);
+}
 async function drawEarn() {
   earnSolSum();
   if (EARN_VIEW === 'bl' && !DEV) EARN_VIEW = 'home';
   if (EARN_VIEW === 'bl') {   /* Lend on Stellar (Blend) */
-    for (const id of ['eHome', 'eSt', 'eXr', 'eTopHome', 'eChainFoot']) $('#' + id).style.display = 'none';
+    for (const id of ['eHome', 'eSt', 'eXr', 'eAll', 'eTopHome', 'eChainFoot']) $('#' + id).style.display = 'none';
     $('#eTopChain').style.display = ''; $('#eChainT').textContent = 'Lend on Stellar'; $('#eBl').style.display = 'flex';
     return blDraw();
   }
   if (EARN_VIEW === 'so') {   /* v2.42g (Jeff: "This should be in the Earn under the Solana section"): Jupiter Lend lives here now */
-    for (const id of ['eHome', 'eSt', 'eXr', 'eTopHome', 'eBl']) $('#' + id).style.display = 'none';
+    for (const id of ['eHome', 'eSt', 'eXr', 'eAll', 'eTopHome', 'eBl']) $('#' + id).style.display = 'none';
     $('#eTopChain').style.display = ''; $('#eChainT').textContent = 'Lend on Solana'; $('#eSo').style.display = 'flex'; $('#eChainFoot').style.display = 'flex';
     const W = solList(); if (!W.some((w) => w.addr === solSel)) solSel = (W[0] || {}).addr || null;
     $('#eSoWal').innerHTML = W.map((w) => `<option value="${esc(w.addr)}">${esc(w.name)} · ${short(w.addr)}</option>`).join(''); if (solSel) $('#eSoWal').value = solSel;
@@ -19292,8 +19373,9 @@ async function drawEarn() {
   const xo = XL.find((w) => w.addr === earnXr); $('#eXOne').style.display = XL.length === 1 ? '' : 'none'; $('#eXOne').textContent = xo ? `Using ${xo.name} · ${short(xo.addr)}` : '';
   const P = earnPools(), vw = EARN_VIEW;   /* home: one total + three buttons; st / xr: that chain's pools */
   $('#eHome').style.display = vw === 'home' ? 'flex' : 'none'; $('#eTopHome').style.display = vw === 'home' ? '' : 'none'; $('#eTopChain').style.display = vw === 'home' ? 'none' : '';
-  $('#eSt').style.display = vw === 'st' ? 'flex' : 'none'; $('#eXr').style.display = vw === 'xr' ? 'flex' : 'none'; $('#eChainFoot').style.display = vw === 'home' ? 'none' : 'flex';
-  $('#eChainT').textContent = vw === 'xr' ? 'XRP Ledger pools' : 'Stellar pools';
+  $('#eSt').style.display = vw === 'st' ? 'flex' : 'none'; $('#eXr').style.display = vw === 'xr' ? 'flex' : 'none'; $('#eAll').style.display = vw === 'all' ? 'flex' : 'none'; $('#eChainFoot').style.display = vw === 'st' || vw === 'xr' ? 'flex' : 'none';
+  $('#eChainT').textContent = vw === 'xr' ? 'XRP Ledger pools' : vw === 'all' ? 'Ways to earn' : 'Stellar pools';
+  { const lg = $('.eadvlogo'), src = ($('.logoimg') || {}).src; if (lg && src && !lg.src) lg.src = src; }   /* v2.49l (Jeff: "Liquidfi logo looks better"): the same built-in logo, not a second copy */
   const SMALL = 1000;   /* pools under $1,000 sit behind "Show small pools" (nobody should add where nothing trades) */
   const group = (items, which) => {   /* items: { held, small, html, name, tvl } → Your pools / More pools / small pools */
     const mine = items.filter((x) => x.held), rest = items.filter((x) => !x.held && !x.small), sm = items.filter((x) => !x.held && x.small);
@@ -19332,13 +19414,19 @@ async function drawEarn() {
       el.innerHTML = `<div class="r" style="align-items:baseline;gap:10px;flex-wrap:wrap"><span class="mu" style="font-size:14px">${SL > 0.005 ? 'Earning' : 'In pools'}</span><b class="mono" style="font-size:25px">$${T.v >= 0.01 ? fxv(T.v) : '0.00'}</b>${T.has ? `<span class="mono ${T.pl >= 0 ? 'grn' : 'red'}" style="font-size:15px">${T.pl >= 0 ? '+' : '−'}$${fxd(T.pl)} P/L</span>` : ''}<span class="mu" style="margin-left:auto;font-size:19px">›</span></div>`
         + `<div class="mu" style="font-size:13.5px">${T.v > 0 ? [TS.v > 0 ? `Stellar $${fxv(TS.v)}` : '', TX.v > 0 ? `XRP Ledger $${fxv(TX.v)}` : '', SL > 0.005 ? `Solana lending $${fxv(SL)}` : ''].filter(Boolean).join(' · ') + ' · tap for details' + (wait ? ' · loading…' : stuck ? ' · some pools didn\'t load, tap ↻' : '') : wait ? 'Loading your pools…' : stuck ? 'Couldn\'t load your pools right now. Tap ↻ to try again.' : 'Nothing in pools yet. Pick a chain below to start earning.'}</div>`;
       const n = (it) => it.filter((x) => x.held).length, sub = (it, v, dflt) => (n(it) ? `You're in ${n(it)} pool${n(it) === 1 ? '' : 's'}${v > 0 ? ' · $' + fxv(v) : ''}` : dflt);
-      $('#eSubSt').textContent = sub(items, TS.wait ? 0 : TS.v, 'XLM, EURC and PYUSD with USDC'); $('#eSubXr').textContent = sub(xitems, TX.wait ? 0 : TX.v, 'XRP with RLUSD or USDC'); }
+      void sub; }
+    try { earnHomePaint(L, XL.map((w) => ({ addr: w.addr, name: w.name }))); } catch (e) { console.warn('earn home', e); }
   };
   EARN_PAINT = () => { if (cur === 'earn') paint(); };
   paint(); tPendPaint();
   const jobs = [...P.map((p) => poolLoad(p).then(paint).catch(() => null))];
   if (earnAddr) jobs.push(refreshAcct(earnAddr).then(paint).catch(() => null), earnHistStellar(earnAddr).then(paint).catch(() => null));
   jobs.push(...xrPools().map((xp) => xrAmmLoad(xp).then(paint).catch(() => null)), ...(earnXr ? [xrLoad(earnXr).then(paint).catch(() => null), earnHistXr(earnXr).then(paint).catch(() => null)] : []));
+  if (vw === 'home') {   /* v2.49l: Your earnings / idle coins cover every wallet, so load the others too (history only where a pool is held) */
+    for (const o of L) if (o.addr !== earnAddr) jobs.push(refreshAcct(o.addr).then((a) => { paint(); if (a && a.balances && a.balances.some((b) => b.asset_type === 'liquidity_pool_shares' && +b.balance > 0)) return earnHistStellar(o.addr).then(paint); }).catch(() => null));
+    for (const w of XL) if (w.addr !== earnXr) jobs.push(xrLoad(w.addr).then(() => { paint(); const d = XRA[w.addr]; if (d && (d.lines || []).some((l) => /^03/.test(l.currency) && +l.balance > 0)) return earnHistXr(w.addr).then(paint); }).catch(() => null));
+    if (solNet() === 'mainnet') for (const w of solList()) if (!SOLA[w.addr]) jobs.push(solLoad(w.addr).then(paint).catch(() => null));
+  }
   await Promise.all(jobs); settled = true; paint();
 }
 /* ---------- Earned: what each trade through a pool paid YOUR share ----------
@@ -19612,23 +19700,6 @@ function earnCard(name, where, c, mine, note, risk, btns, tap) {
     <div class="mu" style="font-size:13px">${esc(risk)}</div><div class="g2">${btns}</div></div>`;
 }
 /* Add: type the dollar side, the other side follows the pool's price */
-async function earnAddSheet(pid) {
-  await stopsKnown(earnAddr);
-  const p = earnPools().find((x) => x.id === pid), c = POOLC[pid], a = ACC[earnAddr]; if (!p || !c || !a) return;
-  const has = (k) => k === 'XLM' || a.balances.some((b) => akey(b) === k);
-  EARN_ADD = { p, avA: 0, avB: 0 };   // so "Go to Swap" knows the pool even before the coin is held
-  if (!has(p.a)) return sheet(`<h2>Add to ${esc(p.name)}</h2><div class="note">This pool takes ${esc(kName(p.a))} and ${esc(kName(p.b))} in equal value. This wallet doesn't hold ${esc(kName(p.a))} yet: swap some ${esc(kName(p.b))} into it first.</div><button class="b-light big" data-act="earnSwap">Go to Swap</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
-  const isNew = !a.balances.some((b) => b.asset_type === 'liquidity_pool_shares' && b.liquidity_pool_id === pid);
-  const avA = Math.max(0, swapAvail(a, p.a) - (p.a === 'XLM' && isNew ? 1 : 0)), avB = swapAvail(a, p.b);   // a pool counts as 2 entries on Stellar: 1 XLM reserve
-  EARN_ADD = { p, isNew, avA, avB, max: Math.max(0, Math.min(avB, avA * c.px) * 0.999) };
-  pending = null;
-  sheet(`<h2>Add to ${esc(p.name)}</h2><div class="mu" style="font-size:14px">Equal value of each side. ${esc(kName(p.a))} is added to match the ${esc(kName(p.b))} you enter.</div>
-    <div class="card" style="gap:8px"><div class="r"><span class="mu" style="font-size:14px">${esc(kName(p.b))} to add</span><button class="b-out sm" data-act="earnMax" style="width:auto;min-height:30px;padding:0 12px;font-size:13.5px">Max</button></div>
-    <input id="eAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="any"><div class="mu" id="eEst" style="font-size:14px"></div></div>
-    ${isNew ? `<div class="mu" style="font-size:13px">First time in this pool: 1 XLM is set aside (Stellar's reserve for a pool) while you're in it. It comes back when you withdraw everything.</div>` : ''}
-    <button class="b-light big" data-act="earnAddGo" id="eGo" disabled>Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
-  $('#eAmt').addEventListener('input', earnEst); earnEst();
-}
 // what the add sheet says under the amount: the matching side, what the wallet has, and exactly what's short
 function earnMsg(u, o, tb, ta, avB, avA, swap) {
   let h = '', ok = u > 0;
@@ -19640,27 +19711,124 @@ function earnMsg(u, o, tb, ta, avB, avA, swap) {
       + (swap && sa > 1e-7 ? `<button class="b-out sm" data-act="earnSwap" style="margin-top:6px">Swap ${esc(tb)} → ${esc(ta)}</button>` : ''); }
   return { h, ok };
 }
+/* v2.49l (Jeff: "make it easier for the user if they dont have the coins … $2450 USDC … 25%, 50%, 75%, Max"): add with ONE coin.
+   Pick the coin and how much of it; the app converts the right part into the other side (using what you already hold of it first) and adds
+   both in ONE transaction (path payment to yourself + pool deposit): both happen or nothing does. "Both" = the old way (enter one side, the other follows). */
+async function earnAddSheet(pid, useK) {
+  await stopsKnown(earnAddr);
+  const p = earnPools().find((x) => x.id === pid), c = POOLC[pid], a = ACC[earnAddr]; if (!p || !c || !a || !(c.px > 0)) return;
+  const isNew = !a.balances.some((b) => b.asset_type === 'liquidity_pool_shares' && b.liquidity_pool_id === pid);
+  const coins = [p.b, p.a].filter((k) => earnStAv(a, k, p, isNew) > 0);
+  EARN_ADD = { p, isNew, avA: 0, avB: 0, seq: 0 };
+  if (!coins.length) return sheet(`<h2>Add to ${esc(p.name)}</h2><div class="note">This wallet has no ${esc(kName(p.a))} or ${esc(kName(p.b))} to add yet.</div><button class="b-out" data-act="closeSheet">OK</button>`);
+  const o = OWN().find((x) => x.addr === earnAddr) || {}, use = useK && coins.includes(useK) ? useK : coins[0];
+  const chips = [...coins.map((k) => [k, 'Use ' + kName(k)]), ...(coins.length === 2 ? [['both', 'Use both']] : [])];
+  pending = null;
+  sheet(`<h2>Add to ${esc(p.name)}</h2><div class="mu" style="font-size:13.5px">Stellar pool · ${esc(o.name || '')} · earning ${pctY(c.apr)} a year (last 7 days)</div>
+    ${chips.length > 1 ? `<div class="ustabs">${chips.map(([k, n]) => `<button data-act="earnUse" data-v="${esc(k)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <div class="card" style="gap:6px"><span class="mu" style="font-size:14px" id="eUseL"></span>
+    <input id="eAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="any">
+    <div class="r"><span class="mu" id="eAv" style="font-size:13px"></span><span class="uspc"><button data-epct="25">25%</button><button data-epct="50">50%</button><button data-epct="75">75%</button><button data-epct="100">Max</button></span></div></div>
+    <div class="card" id="eEst" style="gap:6px;font-size:14px"></div>
+    <div class="mu" id="eNote" style="font-size:13px;line-height:1.45"></div>
+    <button class="b-light big" data-act="earnAddGo" id="eGo" disabled>Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
+  $('#eAmt').addEventListener('input', earnEst); earnUseSet(use);
+}
+/* what this wallet can put in of coin k: XLM keeps back the reserves this add needs (pool 1 XLM if new, 0.5 XLM for a coin it doesn't hold yet) */
+function earnStAv(a, k, p, isNew) {
+  const held = (x) => x === 'XLM' || a.balances.some((b) => akey(b) === x);
+  if (!held(k)) return 0;
+  if (k !== 'XLM') return swapAvail(a, k);
+  const other = k === p.a ? p.b : p.a; return Math.max(0, swapAvail(a, 'XLM') - (isNew ? 1 : 0) - (held(other) ? 0 : 0.5) - 0.01);
+}
+function earnUseSet(k) {
+  const E = EARN_ADD, p = E.p, a = ACC[earnAddr]; if (!a) return;
+  E.use = k; E.q = null; document.querySelectorAll('[data-act=earnUse]').forEach((b) => b.classList.toggle('on', b.dataset.v === k));
+  const isB = k === 'both', u = isB ? p.b : k;
+  E.avA = earnStAv(a, p.a, p, E.isNew); E.avB = earnStAv(a, p.b, p, E.isNew); E.av = isB ? null : earnStAv(a, k, p, E.isNew);
+  const c = POOLC[p.id]; E.max = isB ? Math.max(0, Math.min(E.avB, E.avA * c.px) * 0.999) : E.av;
+  $('#eUseL').textContent = isB ? `${kName(p.b)} to add · ${kName(p.a)} follows at the pool's price` : `${kName(k)} to put in`;
+  $('#eAv').textContent = isB ? `${m2(E.avB)} ${kName(p.b)} · ${m2(E.avA)} ${kName(p.a)} available` : `${m2(E.av)} ${kName(k)} available`;
+  $('#eAmt').value = ''; earnEst();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-epct]'); if (!b || !$('#eAmt') || !EARN_ADD) return;
+  const E = EARN_ADD, mx = E.xr ? E.maxU : E.max; if (!(mx > 0)) return toast('Nothing available to add from this wallet.');
+  const pct = +b.dataset.epct, dp = E.xr && E.use === 'XRP' ? 6 : 7, f = 10 ** dp, v = pct >= 100 ? Math.floor(mx * f) / f : Math.floor(+(mx * pct / 100 * f).toFixed(3)) / f;
+  $('#eAmt').value = v > 0 ? String(v) : ''; (E.xr ? xrEarnEst : earnEst)(); });
+const eRow = (k, v) => `<div class="r"><span class="mu">${k}</span><span class="mono" style="text-align:right">${v}</span></div>`;
 function earnEst() {
-  const E = EARN_ADD, c = POOLC[E.p.id], u = +$('#eAmt').value, o = c.px > 0 ? u / c.px : 0;
-  const r = earnMsg(u, o, kName(E.p.b), kName(E.p.a), E.avB, E.avA, true);
-  $('#eEst').innerHTML = r.h; $('#eGo').disabled = !r.ok;
+  const E = EARN_ADD; if (!E || !E.p || E.xr) return; const p = E.p, c = POOLC[p.id], u = +String($('#eAmt').value).replace(/,/g, '') || 0, tA = kName(p.a), tB = kName(p.b);
+  const nfee = (n) => `${+(n * 0.00001).toFixed(5)} XLM`;
+  const notes = [E.isNew ? `First time in this pool: 1 XLM is set aside (Stellar's reserve) while you're in it. It comes back when you withdraw everything.` : ''];
+  clearTimeout(E.t); E.q = null; $('#eGo').disabled = true;
+  if (E.use === 'both') {   /* the old way: enter the dollar side, the other follows */
+    const o = c.px > 0 ? u / c.px : 0, r = earnMsg(u, o, tB, tA, E.avB, E.avA, false);
+    $('#eEst').innerHTML = u > 0 ? r.h + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee(E.isNew ? 2 : 1)) : '<span class="mu">Enter an amount.</span>';
+    $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); E.plan = r.ok && u > 0 ? { both: true, u, o } : null; $('#eGo').disabled = !E.plan; return;
+  }
+  const Sk = E.use, O = Sk === p.a ? p.b : p.a, val = (k, x) => (k === p.b ? x : x * c.px), unv = (k, v) => (k === p.b ? v : v / c.px);   /* value in the dollar side */
+  const a = ACC[earnAddr], hasO = O === 'XLM' || a.balances.some((b) => akey(b) === O), avO = 0;   /* "Use USDC" uses only USDC (the other coin you hold stays put; "Use both" is for that) */
+  if (!(u > 0)) { $('#eEst').innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); return; }
+  if (u > E.av + 1e-7) { $('#eEst').innerHTML = `<span class="red">More than this wallet has available (${m2(E.av)} ${kName(Sk)}).</span>`; return; }
+  const U = val(Sk, u), W = val(O, avO);
+  if (!hasO && O !== 'XLM') notes.push(`Adds ${kName(O)} to this wallet so it can hold it (0.5 XLM reserve).`);
+  if (Sk !== 'XLM' && O !== 'XLM' && swapAvail(a, 'XLM') < (E.isNew ? 1 : 0) + (hasO ? 0 : 0.5) + 0.01) { $('#eEst').innerHTML = `<span class="red">Needs ${(E.isNew ? 1 : 0) + (hasO ? 0 : 0.5)} XLM more for Stellar's reserve. Add some XLM first.</span>`; return; }
+  if (W >= U) {   /* you already hold enough of the other side: nothing to convert */
+    const dO = unv(O, U);
+    E.plan = { u, cvt: 0, dS: u, dO, useO: dO, S: Sk, O, hasO };
+    $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`) + eRow('Plus from your wallet', `${m2(dO)} ${esc(kName(O))}`) + eRow('Converted', 'Nothing: you already hold it')
+      + eRow('Goes into the pool', `${m2(u)} ${esc(kName(Sk))} + ${m2(dO)} ${esc(kName(O))}`) + eRow('About', '$' + fx(2 * U)) + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee((E.isNew ? 1 : 0) + 1));
+    $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); $('#eGo').disabled = false; return;
+  }
+  const cv = (U - W) / 2, cvt = Math.floor(unv(Sk, cv) * 1e7) / 1e7, dS = +(u - cvt).toFixed(7), seq = ++E.seq;
+  $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`) + eRow('Converted for you', `${m2(cvt)} ${esc(kName(Sk))} → <span class="mu">getting a price…</span>`);
+  E.t = setTimeout(async () => {
+    try {
+      const j = await H(`/paths/strict-send?${hzAssetQ(Sk, 'source_')}&source_amount=${amt7(cvt)}&destination_assets=${O === 'XLM' ? 'native' : kName(O) + ':' + O.split(':')[1]}`);
+      const rs = ((j._embedded || {}).records || []).filter((r) => (O === 'XLM' ? r.destination_asset_type === 'native' : r.destination_asset_code === kName(O) && r.destination_asset_issuer === O.split(':')[1]));
+      const best = rs.sort((x, y) => +y.destination_amount - +x.destination_amount)[0];
+      if (seq !== E.seq || !$('#eEst')) return;
+      if (!best) { $('#eEst').innerHTML = `<span class="amb">No route on Stellar to convert ${esc(kName(Sk))} into ${esc(kName(O))} right now. Try "Use both", or try again in a moment.</span>`; return; }
+      const got = +best.destination_amount, min = Math.floor(got * (1 - swSlip() / 100) * 1e7) / 1e7, dO = +(avO + min).toFixed(7), cost = Math.max(0, cv - val(O, got));
+      E.plan = { u, cvt, dS, dO, useO: avO, got, min, S: Sk, O, hasO, path: best.path || [], at: Date.now() };
+      $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`)
+        + eRow('Converted for you', `${m2(cvt)} ${esc(kName(Sk))} → ≈${m2(got)} ${esc(kName(O))}`)
+        + (avO > 0 ? eRow('Plus from your wallet', `${m2(avO)} ${esc(kName(O))}`) : '')
+        + eRow('Goes into the pool', `${m2(dS)} ${esc(kName(Sk))} + ≈${m2(avO + got)} ${esc(kName(O))}`)
+        + eRow('About', '$' + fx(U)) + eRow('Swap cost', '≈$' + fx(cost, 2)) + eRow('At least', `${m2(min)} ${esc(kName(O))}`)
+        + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee((hasO || O === 'XLM' ? 0 : 1) + (E.isNew ? 1 : 0) + 2));
+      $('#eNote').innerHTML = [...notes, `One transaction: the convert and the add happen together, or not at all. A little may be left over (up to about ${swSlip()}%, the price cushion). It stays in your wallet.`].filter(Boolean).join('<br>');
+      $('#eGo').disabled = false;
+    } catch (e) { if (seq === E.seq && $('#eEst')) $('#eEst').innerHTML = `<span class="amb">Couldn't get a price right now (${esc(niceErr(e))}). Try again.</span>`; }
+  }, 350);
 }
 function earnAddGo() {
-  const E = EARN_ADD, p = E.p, c = POOLC[p.id], u = +$('#eAmt').value, o = u / c.px, addr = earnAddr;
-  const amt = { [p.a]: o, [p.b]: u }, ratio = c.res[p.x] / c.res[p.y];
-  const ops = [];
+  const E = EARN_ADD, p = E.p, c = POOLC[p.id], P = E.plan, addr = earnAddr; if (!P) return;
+  if (P.path && Date.now() - P.at > 25000) { earnEst(); return toast('Price refreshed. Check it and tap Review again.'); }
+  const ratio = c.res[p.x] / c.res[p.y], ops = [], nm = (OWN().find((x) => x.addr === addr) || {}).name || 'wallet';
+  let amt, lines;
+  if (P.both) { amt = { [p.a]: P.o, [p.b]: P.u };
+    lines = [{ t: `Add ${m2(P.o)} ${kName(p.a)} + ${m2(P.u)} ${kName(p.b)}`, hl: true, s: `about $${fx(2 * P.u)} · you get pool shares, kept in your wallet` }]; }
+  else { amt = { [P.S]: P.dS, [P.O]: P.dO };
+    if (!P.hasO && P.O !== 'XLM') ops.push(SDK.Operation.changeTrust({ asset: asOf(P.O) }));
+    lines = [...(P.cvt > 0 ? [{ t: `Convert ${m2(P.cvt)} ${kName(P.S)} → at least ${m2(P.min)} ${kName(P.O)}`, s: `quoted ≈${m2(P.got)} ${kName(P.O)} · if the price moves more than ${swSlip()}%, nothing happens` }] : []),
+      { t: `Add ${m2(P.dS)} ${kName(P.S)} + ${P.cvt > 0 ? '≈' : ''}${m2(P.cvt > 0 ? P.useO + P.got : P.dO)} ${kName(P.O)}`, hl: true, s: `you get pool shares, kept in your wallet${P.cvt > 0 ? ' · anything left over stays in your wallet' : ''}` }]; }
   if (E.isNew) ops.push(SDK.Operation.changeTrust({ asset: poolAsset(p) }));
-  ops.push(SDK.Operation.liquidityPoolDeposit({ liquidityPoolId: p.id, maxAmountA: amt7(amt[p.x]), maxAmountB: amt7(amt[p.y]), minPrice: (ratio * (1 - EARN_SLIP)).toFixed(7), maxPrice: (ratio * (1 + EARN_SLIP)).toFixed(7) }));
-  const nm = (OWN().find((x) => x.addr === addr) || {}).name || 'wallet';
-  confirmSheet(`Add to ${p.name}`, `${netPre()}${esc(nm)} · Stellar pool`, [
-    { t: `Add ${m2(o)} ${kName(p.a)} + ${m2(u)} ${kName(p.b)}`, hl: true, s: `about $${fx(2 * u)} · you get pool shares, kept in your wallet` },
-    { t: 'Price protection', s: `if the pool price moves more than ${EARN_SLIP * 100}% before it lands, nothing is added` },
+  if (P.cvt > 0) ops.push(SDK.Operation.pathPaymentStrictSend({ sendAsset: asOf(P.S), sendAmount: amt7(P.cvt), destination: addr, destAsset: asOf(P.O), destMin: amt7(P.min), path: P.path.map(hAsset) }));
+  /* after a convert the pool's price may have moved a hair (the convert can trade through this same pool): a slightly wider band than a plain add */
+  const sl = P.cvt > 0 ? EARN_SLIP + swSlip() / 100 : EARN_SLIP;
+  ops.push(SDK.Operation.liquidityPoolDeposit({ liquidityPoolId: p.id, maxAmountA: amt7(amt[p.x]), maxAmountB: amt7(amt[p.y]), minPrice: (ratio * (1 - sl)).toFixed(7), maxPrice: (ratio * (1 + sl)).toFixed(7) }));
+  const usd = P.both ? 2 * P.u : (P.S === p.b ? P.u : P.u * c.px) + (P.cvt > 0 ? (P.O === p.b ? P.useO : P.useO * c.px) : (P.O === p.b ? P.dO : P.dO * c.px));
+  confirmSheet(`Add to ${p.name}`, `${netPre()}${esc(nm)} · Stellar pool`, [...lines,
+    { t: 'Price protection', s: `if the pool price moves more than ${(sl * 100).toFixed(1).replace(/\.0$/, '')}% before it lands, nothing is added` },
+    ...(!P.both && !P.hasO && P.O !== 'XLM' ? [{ t: `Hold ${kName(P.O)}`, s: 'adds it to this wallet · 0.5 XLM reserve' }] : []),
     ...(E.isNew ? [{ t: 'Join the pool', s: 'adds the pool to this wallet · 1 XLM reserve, back when you leave' }] : []),
   ], 'Add', async () => {
-    const pnd = tPend(`Add ${m2(o)} ${kName(p.a)} + ${m2(u)} ${kName(p.b)}`, 'earn', addr);
+    const lbl = P.both ? `Add ${m2(P.o)} ${kName(p.a)} + ${m2(P.u)} ${kName(p.b)}` : `Add ${m2(P.u)} ${kName(P.S)} to ${p.name}`;
+    const pnd = tPend(lbl, 'earn', addr);
     try { const tx = await buildTx(addr, ops); tx.sign(kpFor(addr)); tPendSet(pnd, 'Sent…', 'mu', 'waiting for the ledger'); const r = await submit(tx);
-      pnd.label = `${p.name} pool · $${fx(2 * u)}`; c.at = 0; tpTx(pnd, 'xlm', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger}`, true);   /* v2.45z: "Added" once (was "Added to … ✓ Added") */
-    } catch (e) { tPendSet(pnd, 'Failed', 'red', niceErr(e) + ' Nothing was added.', true); }
+      pnd.label = `${p.name} pool · $${fx(usd)}`; c.at = 0; tpTx(pnd, 'xlm', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger}`, true);
+    } catch (e) { tPendSet(pnd, 'Failed', 'red', niceErr(e) + ' Nothing was converted or added.', true); }
   }, false, 'b-acc', 'Adding…', true);
 }
 function earnOutSheet(pid) {
@@ -19690,39 +19858,74 @@ function earnOutGo(pid, pct) {
   }, false, 'b-acc', 'Withdrawing…', true);
 }
 /* XRP Ledger pools: same idea with the ledger's AMMDeposit / AMMWithdraw */
-function xrEarnAddSheet(k) {
-  const p = xrPoolK(k), A = XAM(k), o = xrOwn(earnXr), d = XRA[earnXr]; if (!p || !o || !d || !d.a || A.none) return;
-  const tb = xrTok(d, p);
-  if (tb == null) return p.key === 'rl'
-    ? sheet(`<h2>Add to ${esc(p.name)}</h2><div class="note">This pool takes XRP and RLUSD in equal value. This wallet doesn't hold RLUSD yet: add RLUSD on its XRP page and trade some XRP into it first.</div><button class="b-out" data-act="closeSheet">OK</button>`)
-    : sheet(`<h2>Add to ${esc(p.name)}</h2><div class="note">This pool takes XRP and ${esc(p.tok)} in equal value. This wallet can't hold ${esc(p.tok)} on the XRP Ledger yet. Add it first (issued by ${esc(p.who)}, ${m2((XRSV || { inc: 0.2 }).inc)} XRP reserve), then send ${esc(p.tok)} on the XRP Ledger to this wallet.</div><button class="b-light big" data-act="xrTokAdd" data-xp="${p.key}">Add ${esc(p.tok)} to this wallet</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
-  const isNew = !(xrLpOf(d, A) > 0), sv = XRSV || { inc: 0.2 };
-  const avA = Math.max(0, xrSpend(d) - (isNew ? sv.inc : 0) - 0.01), avB = tb;
-  EARN_ADD = { xr: true, k, isNew, avA, avB, max: Math.max(0, Math.min(avB, avA * A.px) * 0.999) };
+/* v2.49l: XRP Ledger pools take ONE coin too (AMMDeposit single-asset): use just XRP, just the dollar coin, or both. No convert step: the
+   ledger itself balances it and the pool keeps its trading fee on the half it balances. Protected: at least 99% of the expected pool tokens. */
+function xrEarnAddSheet(k, useK) {
+  const p = xrPoolK(k), A = XAM(k), o = xrOwn(earnXr), d = XRA[earnXr]; if (!p || !o || !d || !d.a || A.none || !A.at) return;
+  const tb = xrTok(d, p), isNew = !(xrLpOf(d, A) > 0), sv = XRSV || { inc: 0.2 };
+  const avX = Math.max(0, xrSpend(d) - (isNew ? sv.inc : 0) - 0.01), avT = tb || 0;
+  const coins = [...(avT > 0 ? [p.tok] : []), ...(avX > 0 ? ['XRP'] : [])];
+  if (!coins.length) return sheet(`<h2>Add to ${esc(p.name)}</h2><div class="note">This wallet has no XRP${tb != null ? ` or ${esc(p.tok)}` : ''} available to add.</div><button class="b-out" data-act="closeSheet">OK</button>`);
+  const use = useK && coins.includes(useK) ? useK : coins[0];
+  EARN_ADD = { xr: true, k, isNew, avA: avX, avB: avT, max: Math.max(0, Math.min(avT, avX * A.px) * 0.999) };
+  const chips = [...coins.map((c) => [c, 'Use ' + c]), ...(coins.length === 2 ? [['both', 'Use both']] : [])];
   pending = null;
-  sheet(`<h2>Add to ${esc(p.name)}</h2><div class="mu" style="font-size:14px">Equal value of each side. XRP is added to match the ${esc(p.tok)} you enter.</div>
-    <div class="card" style="gap:8px"><div class="r"><span class="mu" style="font-size:14px">${esc(p.tok)} to add</span><button class="b-out sm" data-act="earnMax" style="width:auto;min-height:30px;padding:0 12px;font-size:13.5px">Max</button></div>
-    <input id="eAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="any"><div class="mu" id="eEst" style="font-size:14px"></div></div>
-    ${isNew ? `<div class="mu" style="font-size:13px">First time in this pool: ${m2(sv.inc)} XRP is set aside (the ledger's reserve) while you're in it.</div>` : ''}
+  sheet(`<h2>Add to ${esc(p.name)}</h2><div class="mu" style="font-size:13.5px">XRP Ledger pool · ${esc(o.name)} · earning ${pctY(A.apr)} a year (last 7 days)</div>
+    ${chips.length > 1 ? `<div class="ustabs">${chips.map(([c, n]) => `<button data-act="xrEarnUse" data-v="${esc(c)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <div class="card" style="gap:6px"><span class="mu" style="font-size:14px" id="eUseL"></span>
+    <input id="eAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="any">
+    <div class="r"><span class="mu" id="eAv" style="font-size:13px"></span><span class="uspc"><button data-epct="25">25%</button><button data-epct="50">50%</button><button data-epct="75">75%</button><button data-epct="100">Max</button></span></div></div>
+    <div class="card" id="eEst" style="gap:6px;font-size:14px"></div>
+    <div class="mu" id="eNote" style="font-size:13px;line-height:1.45">${isNew ? `First time in this pool: ${m2(sv.inc)} XRP is set aside (the ledger's reserve) while you're in it.` : ''}</div>
     <button class="b-light big" data-act="xrEarnAddGo" id="eGo" disabled>Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
-  $('#eAmt').addEventListener('input', xrEarnEst); xrEarnEst();
+  $('#eAmt').addEventListener('input', xrEarnEst); xrEarnUseSet(use);
 }
+function xrEarnUseSet(c) {
+  const E = EARN_ADD, p = xrPoolK(E.k); if (!E || !p) return; E.use = c;
+  document.querySelectorAll('[data-act=xrEarnUse]').forEach((b) => b.classList.toggle('on', b.dataset.v === c));
+  E.maxU = c === 'both' ? E.max : c === 'XRP' ? E.avA : E.avB;
+  $('#eUseL').textContent = c === 'both' ? `${p.tok} to add · XRP follows at the pool's price` : `${c} to put in`;
+  $('#eAv').textContent = c === 'both' ? `${m2(E.avB)} ${p.tok} · ${m2(E.avA)} XRP available` : `${m2(E.maxU)} ${c} available`;
+  $('#eAmt').value = ''; xrEarnEst();
+}
+/* pool tokens you get for a one-sided deposit of b into a side holding B (XLS-30): T × (√(1 + b·(1 − fee/2)/B) − 1) */
+const xrLpOut1 = (A, side, b) => { const B = side === 'XRP' ? A.x : A.u; return B > 0 && A.lp > 0 ? A.lp * (Math.sqrt(1 + b * (1 - (A.fee || 0) / 2) / B) - 1) : 0; };
 function xrEarnEst() {
-  const E = EARN_ADD, p = xrPoolK(E.k), A = XAM(E.k), u = +$('#eAmt').value, x = A.px > 0 ? u / A.px : 0;
-  const r = earnMsg(u, x, p.tok, 'XRP', E.avB, E.avA, false);
-  $('#eEst').innerHTML = r.h; $('#eGo').disabled = !r.ok;
+  const E = EARN_ADD; if (!E || !E.xr) return; const p = xrPoolK(E.k), A = XAM(E.k), u = +String($('#eAmt').value).replace(/,/g, '') || 0;
+  E.plan = null; $('#eGo').disabled = true;
+  if (E.use === 'both') { const x = A.px > 0 ? u / A.px : 0, r = earnMsg(u, x, p.tok, 'XRP', E.avB, E.avA, false);
+    $('#eEst').innerHTML = u > 0 ? r.h + eRow('Liquidfi fee', 'None') + eRow('Network fee', '≈0.00001 XRP') : '<span class="mu">Enter an amount.</span>';
+    if (r.ok && u > 0) E.plan = { both: true, u, x }; $('#eGo').disabled = !E.plan; return; }
+  if (!(u > 0)) { $('#eEst').innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; return; }
+  if (u > E.maxU + 1e-7) { $('#eEst').innerHTML = `<span class="red">More than this wallet has available (${m2(E.maxU)} ${E.use}).</span>`; return; }
+  const usd = E.use === 'XRP' ? u * A.px : u, lp = xrLpOut1(A, E.use, u), share = A.lp > 0 ? lp / (A.lp + lp) : 0;
+  const fee = usd / 2 * (A.fee || 0), mine = share * (A.tvl + usd);
+  E.plan = { u, lp, side: E.use };
+  $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(E.use)}`) + eRow('Converted', `Nothing: the pool takes ${esc(E.use)} alone`)
+    + eRow('About', '$' + fx(usd)) + eRow('Your part of the pool', `≈$${fx(mine)} · half XRP, half ${esc(p.tok)}`)
+    + eRow('Pool\'s fee on the half it balances', `≈$${fx(fee, 2)} (${((A.fee || 0) * 100).toFixed(2)}%)`) + eRow('Liquidfi fee', 'None') + eRow('Network fee', '≈0.00001 XRP');
+  $('#eGo').disabled = false;
 }
 async function xrEarnAddGo() {
-  const E = EARN_ADD, p = xrPoolK(E.k), A = XAM(E.k), o = xrOwn(earnXr), u = +$('#eAmt').value, x = u / A.px;
-  const tx = { TransactionType: 'AMMDeposit', Asset: p.a1, Asset2: p.a2, Amount: String(Math.floor(x * 1e6)), Amount2: { ...p.a2, value: String(+u.toFixed(6)) }, Flags: 0x00100000 };   // tfTwoAsset: both sides at the pool's ratio, never more than these
-  confirmSheet(`Add to ${p.name}`, `XRP Ledger pool · ${esc(o.name)}`, [
-    { t: `Add ${m2(x)} XRP + ${m2(u)} ${p.tok}`, hl: true, s: `about $${fx(2 * u)} · you get pool tokens, kept in your wallet` },
-    { t: 'Price protection', s: 'both sides go in at the pool\'s own ratio: never more than these amounts' },
+  const E = EARN_ADD, p = xrPoolK(E.k), A = XAM(E.k), o = xrOwn(earnXr), P = E.plan; if (!P || !p || !o) return;
+  let tx, line, usd;
+  if (P.both) { const x = P.x, u = P.u; usd = 2 * u;
+    tx = { TransactionType: 'AMMDeposit', Asset: p.a1, Asset2: p.a2, Amount: String(Math.floor(x * 1e6)), Amount2: { ...p.a2, value: String(+u.toFixed(6)) }, Flags: 0x00100000 };   // tfTwoAsset: both sides at the pool's ratio, never more than these
+    line = { t: `Add ${m2(x)} XRP + ${m2(u)} ${p.tok}`, hl: true, s: `about $${fx(usd)} · you get pool tokens, kept in your wallet` }; }
+  else { const minLp = P.lp * 0.99, amt = P.side === 'XRP' ? String(Math.floor(P.u * 1e6)) : { ...p.a2, value: String(+P.u.toFixed(6)) };
+    if (!(minLp > 0)) return toast('This pool isn\'t loaded yet. Try again in a moment.');
+    /* tfLimitLPToken: put in exactly this, and pay at most EPrice per pool token (EPrice = amount ÷ 99% of the pool tokens expected) */
+    const ep = P.side === 'XRP' ? String(Math.ceil(Math.floor(P.u * 1e6) / minLp)) : { ...p.a2, value: String(+(P.u / minLp).toPrecision(15)) };
+    usd = P.side === 'XRP' ? P.u * A.px : P.u;
+    tx = { TransactionType: 'AMMDeposit', Asset: p.a1, Asset2: p.a2, Amount: amt, EPrice: ep, Flags: 0x00400000 };
+    line = { t: `Add ${m2(P.u)} ${P.side}`, hl: true, s: `about $${fx(usd)} · the pool balances it itself · you get pool tokens, kept in your wallet` }; }
+  confirmSheet(`Add to ${p.name}`, `XRP Ledger pool · ${esc(o.name)}`, [line,
+    { t: 'Price protection', s: P.both ? 'both sides go in at the pool\'s own ratio: never more than these amounts' : 'if the pool moves and you\'d get less than 99% of the expected pool tokens, nothing is added' },
     ...(E.isNew ? [{ t: 'Join the pool', s: 'adds the pool token to this wallet (reserve)' }] : []),
   ], 'Add', async () => {
-    const pnd = tPend(`Add ${m2(x)} XRP + ${m2(u)} ${p.tok}`, 'earnx', o.w.classicAddress);
+    const pnd = tPend(P.both ? `Add ${m2(P.x)} XRP + ${m2(P.u)} ${p.tok}` : `Add ${m2(P.u)} ${P.side} to ${p.name}`, 'earnx', o.w.classicAddress);
     try { const drops = await xrFee(); tPendSet(pnd, 'Sent…', 'mu', 'waiting for the ledger'); const r = await xrSubmit(o, tx, drops);
-      if (r.state === 'ok') { pnd.label = `${p.name} pool · $${fx(2 * u)}`; A.at = 0; tpTx(pnd, 'xrp', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger || ''}`, true); }
+      if (r.state === 'ok') { pnd.label = `${p.name} pool · $${fx(usd)}`; A.at = 0; tpTx(pnd, 'xrp', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger || ''}`, true); }
       else tPendSet(pnd, r.state === 'pending' ? 'Pending' : 'Failed', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'Not confirmed yet. Check this pool again in a minute before trying again.' : xrErr(r.code) + ' Nothing was added.', true);
     } catch (e) { tPendSet(pnd, 'Failed', 'red', (e && e.message ? e.message : String(e)) + ' Nothing was added.', true); }
   }, false, 'b-acc', 'Adding…', true);
@@ -23664,7 +23867,7 @@ document.addEventListener('click', async (e) => {
     solMax: () => { const d = SOLA[solSel], c = $('#soCoin').value; if (!d) return; $('#soAmt').value = c === 'SOL' ? String(Math.max(0, Math.floor((d.sol - SOL_KEEP) * 1e6) / 1e6)) : String((d.toks.find((x) => x.mint === c) || {}).amt || 0); },
     solBackup: () => solBackup(), solRemove: () => solRemove(), solVanPay: () => solVanPay(), solVanDrop: () => { SOLVANHIT = null; closeSheet(); toast('Discarded.'); },
     solSecCopy: () => { const o = solOwn(solSel); if (o && navigator.clipboard) navigator.clipboard.writeText(solSecret(o)).then(() => toast('Secret key copied. Paste it only into your password manager.')).catch(() => toast("Couldn't copy.")); },
-    jlSheet: () => jlSheet(t.dataset.k, t.dataset.m), jlGo: () => jlGo(t.dataset.k, t.dataset.m), jlMax: () => { $('#jlAmt').value = t.dataset.v; },
+    jlSheet: () => jlSheet(t.dataset.k, t.dataset.m), jlGo: () => jlGo(t.dataset.k, t.dataset.m), jlMax: () => { $('#jlAmt').value = t.dataset.v; }, jlPct: () => { const mx = +($('[data-act=jlMax]') || { dataset: { v: 0 } }).dataset.v, v = Math.floor(+(mx * +t.dataset.p / 100 * 1e6).toFixed(3)) / 1e6; $('#jlAmt').value = v > 0 ? String(v) : ''; },   /* v2.49l: 25 / 50 / 75 / Max like Swap */
     setBack: () => go(setFrom || 'mkt'),
     secFixDigits: () => { const el = $('#' + t.dataset.for); if (!el) return; el.value = el.value.replace(/0/g, 'O').replace(/1/g, 'I').replace(/8/g, 'B'); secHint(el); secMask(el); },
     secEye: () => { const el = $('#' + t.dataset.for); if (!el) return; const on = el.classList.toggle('show'); secMask(el); t.classList.toggle('on', on); t.setAttribute('aria-label', on ? 'Hide what you typed' : 'Show what you typed'); },
@@ -23694,19 +23897,22 @@ document.addEventListener('click', async (e) => {
     swapReview: () => swapReview(),
     taxMake: () => taxMake(), taxShare: () => taxShare(t.dataset.f), taxSave: () => taxSave(t.dataset.f),
     advForm: () => advForm(t.dataset.src), advSend: () => advSend(),
-    earnView: () => earnOpenView(t.dataset.v === 'xr' ? 'xr' : t.dataset.v === 'bl' ? 'bl' : 'st'),
+    earnView: () => earnOpenView(t.dataset.v === 'xr' ? 'xr' : t.dataset.v === 'bl' ? 'bl' : t.dataset.v === 'all' ? 'all' : 'st'),
+    earnPos: () => { if (t.dataset.ch === 'st') earnAddr = t.dataset.w; else earnXr = t.dataset.w; earnPoolSheet(t.dataset.ch, t.dataset.k); },
+    earnIdle: () => earnIdleGo(t.dataset.ch, t.dataset.w, t.dataset.k, t.dataset.use),
+    earnAllF: () => { EALL[t.dataset.f] = t.dataset.v; earnAllPaint(); }, earnAllSmall: () => { EALL.small = !EALL.small; earnAllPaint(); },
     blLend: () => blSheet('lend', t.dataset.a), blWd: () => blSheet('wd', t.dataset.a), blGo: () => blGo(t), blMax: () => blMax(),
     earnHome: () => { for (let i = NAV.length - 1; i >= 0; i--) { if (NAV[i].t === 'earnv') { NAV[i].t = 'dead'; break; } if (NAV[i].t !== 'dead') break; } /* the chain-view step (under any closed sheets) is done: the next Back skips it */ EARN_VIEW = 'home'; drawEarn(); window.scrollTo(0, 0); },
     earnSmall: () => { EARN_SMALL[t.dataset.ch] = !EARN_SMALL[t.dataset.ch]; drawEarn(); }, earnSum: () => earnSum(t.dataset.ch), earnSolGo: () => earnSolOpen(t.dataset.addr), earnPool: () => earnPoolSheet(t.dataset.ch, t.dataset.k),
     earnPer: () => { EDET.per = t.dataset.eper; earnDetPaint(); },
     advisor: () => { location.href = 'mailto:jeff@trevericapital.com?subject=' + encodeURIComponent('Wealth advisor request') + '&body=' + encodeURIComponent('Please have a wealth advisor contact me.\n\nName:\nPhone:\nState:\n'); },
     earnRefresh: () => { BL = null; efeesDrop(); for (const k of Object.keys(EPL)) delete EPL[k]; for (const k of Object.keys(XPL)) delete XPL[k]; for (const k of Object.keys(POOLC)) delete POOLC[k]; for (const k of Object.keys(XAMMS)) delete XAMMS[k]; drawEarn(); },
-    earnAdd: () => earnAddSheet(t.dataset.pid), earnOut: () => earnOutSheet(t.dataset.pid), earnOutGo: () => earnOutGo(t.dataset.pid, +t.dataset.epct),
+    earnAdd: () => earnAddSheet(t.dataset.pid, t.dataset.use), earnUse: () => earnUseSet(t.dataset.v), earnOut: () => earnOutSheet(t.dataset.pid), earnOutGo: () => earnOutGo(t.dataset.pid, +t.dataset.epct),
     earnMax: () => { const v = EARN_ADD ? EARN_ADD.max : 0; $('#eAmt').value = v > 0 ? (+v.toFixed(6)).toString() : ''; (EARN_ADD && EARN_ADD.xr ? xrEarnEst : earnEst)(); },
     earnAddGo: () => earnAddGo(), earnSwap: () => { const E = EARN_ADD, p = E && E.p, c = p && POOLC[p.id], u = +(($('#eAmt') || {}).value || 0);
       if (p && c && c.px > 0) { const shortA = Math.max(0, u / c.px - E.avA); SWAP_PRE = { from: p.b, to: p.a, amt: shortA > 0 ? Math.ceil(shortA * c.px * 1.02 * 100) / 100 : 0 }; }
       closeSheet(); homeAddr = earnAddr; go('swap'); },
-    xrEarnAdd: () => xrEarnAddSheet(t.dataset.xp), xrEarnAddGo: () => xrEarnAddGo(), xrEarnOut: () => xrEarnOutSheet(t.dataset.xp), xrEarnOutGo: () => xrEarnOutGo(t.dataset.xp, +t.dataset.epct), xrTokAdd: () => xrTokAdd(t.dataset.xp),
+    xrEarnAdd: () => xrEarnAddSheet(t.dataset.xp, t.dataset.use), xrEarnUse: () => xrEarnUseSet(t.dataset.v), xrEarnAddGo: () => xrEarnAddGo(), xrEarnOut: () => xrEarnOutSheet(t.dataset.xp), xrEarnOutGo: () => xrEarnOutGo(t.dataset.xp, +t.dataset.epct), xrTokAdd: () => xrTokAdd(t.dataset.xp),
     accTrade: () => {
       const L = OWN(); if (!L.length) return toast('Add a wallet first.');
       const last = L.find((x) => x.addr === S.tradeLast) || L.find((x) => x.addr === homeAddr) || L[0];
