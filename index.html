@@ -28,6 +28,11 @@ body.gr{--buy:#3FB87F;--sell:#FF8A80}
 .etag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}.etag.lo{background:#12382a;color:var(--grn)}.etag.md{background:#3a2e12;color:var(--amb)}
 .eidle{gap:10px;border-style:dashed}.eopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:13.5px;padding:6px}
 .eadv{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#16294a,#0f1a2e);border:1px solid #2b4a7a}.eadv .enm b{font-size:17px}.eadv .enm>span:nth-child(2){font-size:14px;color:#9cc0ff}.eadvlogo{width:64px;height:64px;object-fit:contain;flex:none}.eadv{padding:16px 14px}
+.ktop{display:flex;justify-content:space-between;align-items:center;gap:6px}.kx{font-size:11px;font-weight:800;color:var(--amb);border:1px solid #5A4520;border-radius:6px;padding:1px 6px}
+.krow{display:grid;grid-template-columns:66px 30px 1fr 1fr 30px 66px;gap:0 3px;align-items:center;padding:4px 0;font-size:12px;border-top:1px solid var(--bd);cursor:pointer}.krow.kh{cursor:default;color:var(--mu);font-size:11px;border-top:0}
+.krow>span:nth-child(2),.krow>span:nth-child(3){text-align:right}.krow .kl,.krow .kr{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}.krow .kr{justify-content:flex-end}.krow small{color:var(--mu);font-size:10px}@media(max-width:370px){.krow{font-size:11px;grid-template-columns:62px 28px 1fr 1fr 28px 62px}.krow .ktag{font-size:9.5px;padding:1px 3px}}.krow .kb{font-weight:800}
+.ktag{font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px;font-family:ui-monospace,Menlo,monospace}.ktag.k0{background:#16294a;color:#9cc0ff}.ktag.k1{background:#2b1d3a;color:#d6b4ff}.ktag.k2{background:#123a2a;color:#8fe3b8}
+.kts{display:grid;grid-template-columns:auto auto 1fr 1fr auto;gap:0 10px;align-items:center;padding:5px 0;font-size:12.5px;border-top:1px solid var(--bd)}.kts:first-child{border-top:0}.kts>span:nth-child(3),.kts>span:nth-child(4){text-align:right}
 .etot{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer}.elbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700;margin:2px 0 -4px}.echips{display:flex;gap:6px;flex-wrap:wrap}.echips button{min-height:32px;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu)}.echips button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.ekv{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:3px 0}.ekv>span:first-child{color:var(--mu)}.etr{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--bd)}
 .mu{color:var(--mu)}.grn{color:var(--grn)}.red{color:var(--redt)}.amb{color:var(--amb)}.blu{color:var(--blu)}
 #app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
@@ -287,7 +292,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49m</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49o</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -496,7 +501,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
     <div class="mu" id="xtStNote" style="font-size:13px"></div>
   </div>
   <div class="card rows" id="xtEst" style="padding:4px 14px;font-size:15px"></div>
-  <button class="b-grn big" data-act="xtReview" id="xtGo">Buy</button>
+  <button class="b-grn big" data-act="xtReview" id="xtGo">Review Buy Order</button>
   <div id="xtPend" style="display:none;flex-direction:column;gap:8px"></div>
   <div class="mu" style="font-size:13px">If a bot (like XRP Sweepr) trades from this wallet, pause it first so the two don't clash.</div>
   <span class="lbl">Open orders</span>
@@ -548,6 +553,15 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   </div>
 </section>
 
+<section class="scr" id="s-stk">
+  <div class="top"><div class="l"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div><h1 id="kTitle">SpaceX</h1><span class="mu" style="font-size:13px" id="kSub"></span></div></div><div style="display:flex;gap:8px;align-items:center"><span class="mu" style="font-size:11.5px" id="kUpd"></span><button class="b-out sm" data-act="stkRm" style="min-height:36px;font-size:14px;padding:0 12px">Remove</button></div></div>
+  <div class="ustabs" id="kShow"></div>
+  <div class="card" style="gap:6px;padding:10px 10px 8px"><div class="ktop" id="kTop"></div><div id="kBook"></div></div>
+  <div class="tbar"><button class="tb" data-act="stkBuy">Buy</button><button class="ts2" data-act="stkSell">Sell</button></div>
+  <span class="lbl">Time &amp; sales</span>
+  <div class="card" style="padding:4px 10px"><div id="kTs"></div></div>
+  <button class="b-out sm" data-deep="1" style="min-height:34px;font-size:13.5px">More ▾ · 10 deep</button>
+</section>
 <section class="scr" id="s-result">
   <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:40px"><div id="rIco"></div><h1 id="rTitle" style="text-align:center"></h1></div>
   <div id="rBody" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -706,7 +720,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49m</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49o</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -739,7 +753,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.49m · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.49o · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13839,6 +13853,7 @@ let vTimer = null, vBusy = false, vTick = 0;
 // grid row: Stellar when the symbol trades there, else the best bid / ask of the exchanges
 async function quoteSym(w) {
   const key = symKey(w);
+  if (w.stk) return stkQuick(w);
   if (isMain(w)) { const b = MK.bids[0], a = MK.asks[0]; Q[key] = { b: b && b[0], a: a && a[0], l: MK.last, lt: MK.lastT ? Date.parse(MK.lastT) : 0, src: 'Stellar DEX' }; return; }
   const st = vSym('st', w.b, w.q);
   if (st) {
@@ -13872,6 +13887,7 @@ async function quoteSym(w) {
 // 24-hour change: the price 24 h ago (refreshed once a minute)
 const REF = {};
 async function refOpen(w) {
+  if (w.stk) return;   /* stock rows get their 24 h change from Jupiter's price feed (stkQuick) */
   const key = symKey(w), r = REF[key]; if (r && Date.now() - r.at < 60000) return;
   REF[key] = { ...(r || {}), at: Date.now() };
   try {
@@ -13914,7 +13930,7 @@ function paintMkt() {
   W.forEach((w) => { if (isMain(w)) { const b = MK.bids[0], a = MK.asks[0]; Q[symKey(w)] = { b: b && b[0], a: a && a[0], l: MK.last, lt: MK.lastT ? Date.parse(MK.lastT) : 0, src: 'Stellar DEX' }; } });
   $('#mGrid').innerHTML = `<div class="mrow mh"><span>Symbol</span><span>Last</span><span>24h Chg</span></div>` + W.map((w, i) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0);
     const ch = last && o ? last - o : null, pc = ch != null ? (ch / o) * 100 : null, cls = ch == null ? 'mu' : ch > 0 ? 'buy' : ch < 0 ? 'sell' : 'mu', sg = ch > 0 ? '+' : '';
-    return `<div class="mrow" data-wi="${i}" data-row="${i}" data-glist="mkt"><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; }).join('')
+    return `<div class="mrow" data-wi="${i}" data-row="${i}" data-glist="mkt"><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(w.stk || symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; }).join('')
     + `<button class="madd" data-act="addSym">+ Add symbol</button>`;
   $('#mUpd').textContent = 'Live · ' + new Date().toLocaleTimeString();
 }
@@ -13969,7 +13985,7 @@ async function symExists(w) {
   return false;
 }
 function addSymSheet() {
-  const picks = ['XLM/EURC', 'XLM/PYUSD', 'XRP/RLUSD', 'XRP/USDC', 'RLUSD/USDC', 'SOL/USDC', 'JUP/USDC', 'BTC/USD', 'ETH/USD', 'SOL/USD'].filter((x) => !watch().some((w) => symKey(w) === x));
+  const picks = ['SpaceX', 'XLM/EURC', 'XLM/PYUSD', 'XRP/RLUSD', 'XRP/USDC', 'RLUSD/USDC', 'SOL/USDC', 'JUP/USDC', 'BTC/USD', 'ETH/USD', 'SOL/USD'].filter((x) => !watch().some((w) => symKey(w) === x));
   sheet(`<h2>Add a symbol</h2><label>Symbol<input id="symIn" placeholder="e.g. BTC, SOL/USD, XLM/EURC" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
     <div style="display:flex;flex-wrap:wrap;gap:6px">${picks.map((x) => `<button class="chip" data-pick="${x}">${x}</button>`).join('')}</div>
     <div class="mu" style="font-size:13.5px">Stellar pairs use the Stellar DEX; XRP, RLUSD and USDC pairs use the XRP Ledger DEX; Solana pairs (SOL, JUP, JTO, PYTH, BONK with USDC / USDT) use the Solana DEXes through Jupiter. Others use Coinbase, Kraken and Binance.</div>
@@ -13977,6 +13993,8 @@ function addSymSheet() {
   setTimeout(() => { const e = $('#symIn'); if (e) e.focus(); }, 50);
 }
 async function addSymOk(txt) {
+  { const sk = stkMatch(txt == null ? ($('#symIn') || {}).value : txt);   /* v2.49n: a stock token (SPCX, SPCXx) or its company (SpaceX) → one row for every issuer */
+    if (sk) { if (watch().some((x) => x.stk === sk)) return toast(sk + ' is already on the list.'); watch().push({ b: sk, q: 'USD', stk: sk }); saveS(); closeSheet(); toast(sk + ' added.'); vTick = 1; if (cur === 'mkt') { paintMkt(); pollMkts(); } return; } }
   const w = parseSym(txt == null ? $('#symIn').value : txt); if (!w) return toast('Type a symbol, like BTC or XLM/EURC.');
   if (watch().some((x) => symKey(x) === symKey(w))) return toast(symKey(w) + ' is already on the list.');
   const btn = $('[data-act=addSymOk]'); if (btn) btn.textContent = 'Checking…';
@@ -14098,7 +14116,7 @@ function go(name) {
   $('#nav').classList.toggle('on', !['lock', 'setup', 'backup'].includes(name));
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === name || (b.dataset.tab === 'trade' && ['trade', 'xtrade', 'strade'].includes(name)) || (['bot', 'home', 'send', 'receive', 'trust', 'port', 'swap', 'xswap', 'xrp', 'sol'].includes(name) && b.dataset.go === 'bots') || (name === 'set' && b.dataset.go === setFrom) || (name === 'l2' && b.dataset.go === 'mkt')));
   window.scrollTo(0, 0);
-  const f = { lock: drawLock, mkt: drawMkt, l2: drawL2, act: drawAct, earn: drawEarn, home: drawHome, bots: drawBots, bot: drawBot, trade: drawTrade, send: drawSend, receive: drawReceive, trust: drawTrust, set: drawSet, port: drawPort, swap: drawSwap, xswap: drawXSwap, xrp: drawXrp, xtrade: drawXTrade, sol: drawSol, strade: drawSTrade }[name];
+  const f = { lock: drawLock, mkt: drawMkt, l2: drawL2, act: drawAct, earn: drawEarn, home: drawHome, bots: drawBots, bot: drawBot, trade: drawTrade, send: drawSend, receive: drawReceive, trust: drawTrust, set: drawSet, port: drawPort, swap: drawSwap, xswap: drawXSwap, xrp: drawXrp, xtrade: drawXTrade, sol: drawSol, strade: drawSTrade, stk: drawStk }[name];
   if (f) f();
 }
 function toast(msg, ms = 4000) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), ms); }
@@ -15455,7 +15473,7 @@ function xtModeUI() {
         ? `When XRP-USD ${dn ? 'falls' : 'rises'} to ${sv > 0 ? sv.toFixed(4) : 'your stop'}, it ${dn ? 'sells' : 'buys'} at market, at most ${xstCap()}% ${dn ? 'below' : 'above'} the stop${sv > 0 ? ` (${xtStopLim().toFixed(4)})` : ''}. <a href="#" data-go="set">Change in Settings</a>`
         : `When XRP-USD ${dn ? 'falls' : 'rises'} to ${sv > 0 ? sv.toFixed(4) : 'your stop'}, it places your limit order.`; }
   }
-  const g = $('#xtGo'); if (g) { g.textContent = (XT.side === 'buy' ? 'Buy' : 'Sell') + (stp ? ' stop' : ''); g.className = (XT.side === 'buy' ? 'b-grn' : 'b-pur') + ' big'; }
+  const g = $('#xtGo'); if (g) { g.textContent = 'Review ' + (XT.side === 'buy' ? 'Buy' : 'Sell') + (stp ? ' Stop' : ' Order');   /* v2.49n: same wording as the other Trade screens */ g.className = (XT.side === 'buy' ? 'b-grn' : 'b-pur') + ' big'; }
 }
 function xtStopLim() {   /* worst price: market stop = stop ∓ 5%, stop-limit = what you typed */
   const st = +($('#xtStop') || {}).value || 0; if (!(st > 0)) return 0;
@@ -15844,7 +15862,7 @@ function rvForm() {
   $$('#rvMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === RV.mode)); $$('#rvSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === RV.side));
   $('#rvAmtL').textContent = sw ? `Spend (${buy ? 'USDC' : 'RLUSD'})` : 'Amount (RLUSD)'; $('#rvPxW').style.display = sw ? 'none' : '';
   if (!sw && !$('#rvPx').value) { const b = buy ? RV.bids[0] : RV.asks[0]; if (b) $('#rvPx').value = rv5(b[0]); }
-  $('#rvGo').textContent = sw ? 'Review swap' : `Review ${buy ? 'buy' : 'sell'} order`; $('#rvGo').className = 'big ' + (buy ? 'b-grn' : 'b-red');
+  $('#rvGo').textContent = sw ? 'Review swap' : `Review ${buy ? 'Buy' : 'Sell'} Order`; $('#rvGo').className = 'big ' + (buy ? 'b-grn' : 'b-red');
   const r = rvBal('rl'), u = rvBal('uc');
   $('#rvHave').innerHTML = `Available: ${u == null ? '<span class="amb">no USDC line</span>' : fx(u, 2) + ' USDC'} · ${r == null ? '<span class="amb">no RLUSD line</span>' : fx(r, 2) + ' RLUSD'}`;
   rvEst();
@@ -16012,7 +16030,9 @@ const SOL_MINTS = {   /* the coins Liquidfi names; anything else shows as an unk
     HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr: { c: 'EURC', d: 6, eur: 1 }, JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD: { c: 'JupUSD', d: 6, usd: 1 },
     J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn: { c: 'JitoSOL', d: 9, lst: 1 },
     /* v2.46g tokenized stocks (xStocks by Backed; Jupiter-verified mints, the Xs… ones; copycats with the same names are common, never match by name) */
-    XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W: { c: 'SPYx', d: 8, t22: 1, stock: 'S&P 500' }, Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ: { c: 'QQQx', d: 8, t22: 1, stock: 'Nasdaq 100' }, Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh: { c: 'NVDAx', d: 8, t22: 1, stock: 'NVIDIA' }, XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB: { c: 'TSLAx', d: 8, t22: 1, stock: 'Tesla' }, XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp: { c: 'AAPLx', d: 8, t22: 1, stock: 'Apple' }, XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX: { c: 'MSFTx', d: 8, t22: 1, stock: 'Microsoft' }, XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN: { c: 'GOOGLx', d: 8, t22: 1, stock: 'Alphabet' }, Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg: { c: 'AMZNx', d: 8, t22: 1, stock: 'Amazon' }, Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu: { c: 'METAx', d: 8, t22: 1, stock: 'Meta' }, Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu: { c: 'COINx', d: 8, t22: 1, stock: 'Coinbase' }, XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ: { c: 'MSTRx', d: 8, t22: 1, stock: 'Strategy' }, XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1: { c: 'CRCLx', d: 8, t22: 1, stock: 'Circle' }, XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg: { c: 'HOODx', d: 8, t22: 1, stock: 'Robinhood' }, Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re: { c: 'GLDx', d: 8, t22: 1, stock: 'Gold ETF' }, XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL: { c: 'ANTx', d: 8, t22: 1, stock: 'Anthropic' }, Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8: { c: 'SPCXx', d: 8, t22: 1, stock: 'SpaceX' } },
+    XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W: { c: 'SPYx', d: 8, t22: 1, stock: 'S&P 500' }, Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ: { c: 'QQQx', d: 8, t22: 1, stock: 'Nasdaq 100' }, Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh: { c: 'NVDAx', d: 8, t22: 1, stock: 'NVIDIA' }, XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB: { c: 'TSLAx', d: 8, t22: 1, stock: 'Tesla' }, XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp: { c: 'AAPLx', d: 8, t22: 1, stock: 'Apple' }, XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX: { c: 'MSFTx', d: 8, t22: 1, stock: 'Microsoft' }, XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN: { c: 'GOOGLx', d: 8, t22: 1, stock: 'Alphabet' }, Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg: { c: 'AMZNx', d: 8, t22: 1, stock: 'Amazon' }, Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu: { c: 'METAx', d: 8, t22: 1, stock: 'Meta' }, Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu: { c: 'COINx', d: 8, t22: 1, stock: 'Coinbase' }, XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ: { c: 'MSTRx', d: 8, t22: 1, stock: 'Strategy' }, XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1: { c: 'CRCLx', d: 8, t22: 1, stock: 'Circle' }, XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg: { c: 'HOODx', d: 8, t22: 1, stock: 'Robinhood' }, Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re: { c: 'GLDx', d: 8, t22: 1, stock: 'Gold ETF' }, XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL: { c: 'ANTx', d: 8, t22: 1, stock: 'Anthropic' }, Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8: { c: 'SPCXx', d: 8, t22: 1, stock: 'SpaceX', iss: 'Backed' },
+    /* v2.49n: SpaceX by Backpack Securities (Jupiter-verified mint; its address starts with "SPCXx": always match the full mint, never the name) */
+    SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb: { c: 'SPCX', d: 6, t22: 1, stock: 'SpaceX', iss: 'Backpack' } },
   devnet: { '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU': { c: 'USDC', d: 6, usd: 1 } } };
 const SOL_FEE = { owner: '9YjhsXcR1eNcvNuzezGn6bGsDB2iMn93a4ixuhSKHoDL', bps: 25, van: 0.02 };   /* v2.40p: Jeff's fee wallet ("send them there") */
    /* v2.40k: vanity fee 0.02 SOL (Jeff: "1/50ths of 1 SOL"), paid to owner; Devnet / no owner set: free */
@@ -16219,7 +16239,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.49m';
+const APP_VER = 'v2.49o';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16613,6 +16633,200 @@ async function solSwapCore(F, T, amt, btn, btnTxt, title, opts = {}) {   /* shar
    (GeckoTerminal's free feed). Orders run through the same Jupiter engine as Swap (Liquidfi fee in SOL). */
 const ST = { q: 'USDC', side: 'buy', mode: 'mkt', bids: [], asks: [], at: 0, fails: 0, sales: [], salesAt: 0, pool: {}, timer: 0, eT: 0, est: null };
 const ST_SIZES = [100, 1000, 10000, 50000];
+/* ---------- v2.49n Stock screen (Jeff: "type SPCX and both books show up and time/sales too of both ... we want 1 book not 2"):
+   one book for every issuer of one company's tokenized stock (SpaceX: SPCX by Backpack, SPCXx by Backed), every row tagged with its token
+   and its main venue. Rows = the average price per share to buy / sell 1, 10, 100, 500 and 1,000 shares of that token through Jupiter's
+   best mix of venues, plus Manifest's real resting orders (exact size), all sorted by price, 5 deep (More: 10). Time & sales from both
+   tokens' busiest pools. Buy / Sell open one ticket: issuer Auto (best price for the size) or a picked one. Never swaps one issuer for
+   another behind your back: the ticket and the review name the exact token. */
+const STK = { name: null, show: 'all', rows: { bids: [], asks: [] }, mf: {}, mfKey: {}, sales: [], salesAt: 0, pools: {}, at: 0, busy: 0, timer: 0, err: '', t: null };
+const STK_SIZES = [1, 10, 100, 500, 1000];
+const STK_V = { 'GoonFi V2': 'GON', GoonFi: 'GON', ZeroFi: 'ZRO', Scorch: 'SCR', Whirlpool: 'ORC', Orca: 'ORC', 'Raydium CLMM': 'RYC', Raydium: 'RAY', 'Meteora DLMM': 'MET', Meteora: 'MET', Byreal: 'BYR', Manifest: 'MNF', BinaryFi: 'BIN', PancakeSwap: 'PCS', Denali: 'DEN', BisonFi: 'BSN', HumidiFi: 'HMD', 'SolFi V2': 'SLF', Hadron: 'HAD', Deriverse: 'DRV', 'Raydium CPMM': 'RAY', Tessera: 'TES', Obric: 'OBR' };
+const stkV = (nm) => STK_V[nm] || String(nm || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+const STK_USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+/* the issuers of one stock, from the built-in list (exact mints only: copycat tokens with the same name are common) */
+const stkToks = (name) => Object.entries(SOL_MINTS.mainnet).filter(([, m]) => m.stock === name).map(([mint, m]) => ({ mint, c: m.c, d: m.d, t22: m.t22, iss: m.iss || 'Backed' })).sort((a, b) => (a.c < b.c ? -1 : 1));
+const stkGroups = () => [...new Set(Object.values(SOL_MINTS.mainnet).filter((m) => m.stock).map((m) => m.stock))];
+/* "SPCX", "spcxx", "SpaceX" → "SpaceX" (a symbol of any issuer, or the company name) */
+function stkMatch(txt) { const t = String(txt || '').trim().toUpperCase().replace(/[^A-Z0-9&]/g, ''); if (!t) return null;
+  for (const m of Object.values(SOL_MINTS.mainnet)) if (m.stock && (m.c.toUpperCase() === t || m.stock.toUpperCase().replace(/[^A-Z0-9&]/g, '') === t)) return m.stock; return null; }
+/* Markets row: one price for the company (the issuers' average, Jupiter price feed), refreshed every 20 s */
+async function stkQuick(w) {
+  const key = symKey(w), q0 = Q[key]; if (q0 && q0.at && Date.now() - q0.at < 20000) return;
+  const T = stkToks(w.stk); if (!T.length) { Q[key] = { err: 'not listed', at: Date.now() }; return; }
+  try { const j = await getJ('https://lite-api.jup.ag/price/v3?ids=' + T.map((t) => t.mint).join(','));
+    const P = T.map((t) => j[t.mint]).filter((x) => x && +x.usdPrice > 0); if (!P.length) throw new Error('no price');
+    const px = P.reduce((a, x) => a + +x.usdPrice, 0) / P.length, ch = P.filter((x) => x.priceChange24h != null), pc = ch.length ? ch.reduce((a, x) => a + +x.priceChange24h, 0) / ch.length : null;
+    Q[key] = { l: px, lt: Date.now(), src: 'Solana · ' + T.map((t) => t.c).join(' + '), at: Date.now() }; if (pc != null) REF[key] = { at: Date.now(), open: px / (1 + pc / 100) };
+  } catch (e) { Q[key] = { ...(q0 || {}), err: 'no price', at: Date.now() }; }
+}
+const stkTag = (c, toks) => { const i = (toks || stkToks(STK.name)).findIndex((x) => x.c === c); return `<span class="ktag k${i < 0 ? 0 : i % 3}">${esc(c)}</span>`; };
+async function stkQ(inM, outM, amt) {   /* Jupiter best route, any venue */
+  return getJ(`${JUP}/quote?inputMint=${inM}&outputMint=${outM}&amount=${Math.max(1, Math.round(amt))}&slippageBps=50&restrictIntermediateTokens=true`);
+}
+const stkMain = (q) => { const P = (q && q.routePlan) || [], by = {}; for (const r of P) { const l = (r.swapInfo || {}).label; if (l) by[l] = (by[l] || 0) + (+r.percent || 0); }
+  const L = Object.entries(by).sort((a, b) => b[1] - a[1]); return { main: L.length ? stkV(L[0][0]) : '', all: L.map(([l]) => l) }; };
+/* the price-by-size rows for every issuer: bids = selling n shares, asks = buying n shares (USDC in = n × reference price) */
+async function stkLoadBook() {
+  const T = stkToks(STK.name); if (!T.length) return;
+  const ref = {}, out = { bids: [], asks: [] };
+  for (const t of T) {   /* one token at a time, a few quotes at once: Jupiter's free tier is rate limited */
+    const R = await Promise.all(STK_SIZES.map((n) => stkQ(t.mint, STK_USDC, n * 10 ** t.d).catch(() => null)));
+    R.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const n = STK_SIZES[i], px = +q.outAmount / 1e6 / n, v = stkMain(q); if (!ref[t.c]) ref[t.c] = px; out.bids.push({ c: t.c, mint: t.mint, n, px, v: v.main, all: v.all }); });
+    const rp = ref[t.c] || SOLSTK[t.mint]; if (!(rp > 0)) continue;
+    const A = await Promise.all(STK_SIZES.map((n) => stkQ(STK_USDC, t.mint, n * rp * 1e6).catch(() => null)));
+    A.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const sh = +q.outAmount / 10 ** t.d, px = +q.inAmount / 1e6 / sh, v = stkMain(q); out.asks.push({ c: t.c, mint: t.mint, n: STK_SIZES[i], px, v: v.main, all: v.all }); });
+  }
+  const want = T.length * STK_SIZES.length * 2, got = out.bids.length + out.asks.length;
+  if (!got) throw new Error('Jupiter is busy');
+  if (got < want / 2 && (STK.rows.bids.length || STK.rows.asks.length)) throw new Error('busy');   /* Jupiter rate limited this round: keep the last book */
+  STK.rows = out; STK.at = Date.now();
+}
+/* Manifest: each issuer's market against USDC, read straight from the chain (real orders, exact sizes) */
+async function stkLoadMf() {
+  for (const t of stkToks(STK.name)) {
+    try {
+      if (!STK.mfKey[t.mint]) { const q = await getJ(`${JUP}/quote?inputMint=${t.mint}&outputMint=${STK_USDC}&amount=${10 ** t.d}&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);
+        STK.mfKey[t.mint] = (q && q.routePlan && q.routePlan[0] && q.routePlan[0].swapInfo.ammKey) || 'none'; }
+      const mk = STK.mfKey[t.mint]; if (mk === 'none') { STK.mf[t.mint] = { bids: [], asks: [] }; continue; }
+      const r = await solRpc('getAccountInfo', [mk, { encoding: 'base64', commitment: 'confirmed' }]); const v = r && r.value; if (!v || !v.data) continue;
+      const B = mfParse(v.data[0]), lv = (L, bid) => { const m = new Map(); for (const x of L.filter((x) => x.px > 0 && x.sz > 0)) { const k = Math.round(x.px * 1000) / 1000, o = m.get(k) || { px: k, sz: 0 }; o.sz += x.sz; m.set(k, o); }
+        return [...m.values()].sort((a, b) => (bid ? b.px - a.px : a.px - b.px)).slice(0, 10); };
+      STK.mf[t.mint] = { bids: lv(B.bids, true), asks: lv(B.asks, false) };
+    } catch (e) {}
+  }
+}
+/* time & sales: the two busiest pools of each issuer (GeckoTerminal's free feed), newest first */
+async function stkLoadSales() {
+  const all = [];
+  for (const t of stkToks(STK.name)) {
+    try {
+      const P = STK.pools[t.mint] && Date.now() - STK.pools[t.mint].at < 300000 ? STK.pools[t.mint] : (STK.pools[t.mint] = { at: Date.now(), list: ((await getJ(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${t.mint}/pools?page=1`)).data || []).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0) })).sort((a, b) => b.vol - a.vol).slice(0, 2) });
+      const R = await Promise.all(P.list.map((p) => getJ(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
+      for (const x of R) { if (!x) continue; for (const a of (x.j.data || []).map((d) => d.attributes).filter((a) => !a.is_anomalous).slice(0, 15)) {
+        const buy = a.to_token_address === t.mint, sh = +(buy ? a.to_token_amount : a.from_token_amount), px = +(buy ? a.price_to_in_usd : a.price_from_in_usd);
+        if (sh > 0 && px > 0) all.push({ t: Date.parse(a.block_timestamp), c: t.c, sh, px, buy, v: stkV(x.p.dex), h: a.tx_hash }); } }
+    } catch (e) {}
+  }
+  const seen = new Set(); STK.sales = all.sort((a, b) => b.t - a.t).filter((s) => (seen.has(s.h + s.c) ? false : seen.add(s.h + s.c))).slice(0, 20); STK.salesAt = Date.now();
+}
+async function stkLoad(first) {
+  if (STK.busy || cur !== 'stk') return; STK.busy = 1;
+  try { await Promise.all([stkLoadBook().catch((e) => { if (!(STK.rows.bids.length || STK.rows.asks.length)) STK.err = e.message || 'no quotes'; }), stkLoadMf(), (first || Date.now() - STK.salesAt > 15000) ? stkLoadSales() : null]); if (STK.rows.bids.length || STK.rows.asks.length) STK.err = ''; } catch (e) {}
+  STK.busy = 0; if (cur === 'stk') stkPaint();
+}
+function drawStk() {
+  if (!STK.name) STK.name = stkGroups()[0]; const T = stkToks(STK.name);
+  $('#kTitle').textContent = STK.name; $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`;
+  if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
+  { const db = $('#s-stk [data-deep]'); if (db) db.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; }   /* same saved 5 / 10 setting as the other books */
+  stkPaint(); stkLoad(true);
+  clearInterval(STK.timer); STK.timer = setInterval(() => { if (cur !== 'stk') { clearInterval(STK.timer); STK.timer = 0; return; } if (document.visibilityState === 'visible') stkLoad(false); }, 20000);   /* ~20 quotes a round: every 20 s stays under Jupiter's free limit */
+}
+/* all rows of one side: price-by-size rows + Manifest orders, filtered by the Show chips, best first */
+function stkSide(side) {
+  const T = stkToks(STK.name), sh = STK.show, bid = side === 'bids';
+  let L = [];
+  if (sh !== 'mf') L = STK.rows[side].filter((r) => sh === 'all' || r.c === sh).map((r) => ({ ...r }));
+  for (const t of T) { if (sh !== 'all' && sh !== 'mf' && sh !== t.c) continue; for (const o of ((STK.mf[t.mint] || {})[side] || [])) L.push({ c: t.c, mint: t.mint, n: o.sz, px: o.px, v: 'MNF', all: ['Manifest'], mf: 1 }); }
+  return L.sort((a, b) => (bid ? b.px - a.px : a.px - b.px));
+}
+const stkN = (n) => (n >= 1000 ? +(n / 1000).toFixed(n >= 1e4 ? 0 : 1) + 'K' : n >= 100 ? fx(n, 0) : n >= 1 ? (+n.toFixed(2)).toString() : (+n.toFixed(4)).toString());
+function stkPaint() {
+  if (cur !== 'stk') return; const T = stkToks(STK.name), deep = tDeep();
+  $('#kShow').innerHTML = [['all', 'All'], ...T.map((t) => [t.c, t.c]), ['mf', 'Manifest']].map(([v, n]) => `<button class="${STK.show === v ? 'on' : ''}" data-act="stkShow" data-v="${esc(v)}">${esc(n)}</button>`).join('');
+  const B = stkSide('bids'), A = stkSide('asks'), bb = B[0], ba = A[0];
+  $('#kTop').innerHTML = `<div><div class="mu" style="font-size:11.5px">Best bid${bb ? ' · ' + stkTag(bb.c, T) + ' ' + esc(bb.v) : ''}</div><div class="mono buy" style="font-size:21px;font-weight:800">${bb ? bb.px.toFixed(3) : '–'}</div></div>
+    ${bb && ba && bb.px > ba.px ? '<span class="kx">CROSSED</span>' : '<span></span>'}
+    <div style="text-align:right"><div class="mu" style="font-size:11.5px">Best offer${ba ? ' · ' + stkTag(ba.c, T) + ' ' + esc(ba.v) : ''}</div><div class="mono sell" style="font-size:21px;font-weight:800">${ba ? ba.px.toFixed(3) : '–'}</div></div>`;
+  const n = Math.min(deep, Math.max(B.length, A.length));
+  let h = `<div class="krow kh"><span></span><span>Shares</span><span>Bid</span><span>Ask</span><span>Shares</span><span></span></div>`;
+  for (let i = 0; i < n; i++) { const b = B[i], a = A[i];
+    h += `<div class="krow">${b ? `<span data-act="stkRow" data-s="bids" data-i="${i}" class="kl">${stkTag(b.c, T)}<small>${esc(b.v)}</small></span><span class="mono mu" data-act="stkRow" data-s="bids" data-i="${i}">${stkN(b.n)}</span><span class="mono buy${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="bids" data-i="${i}">${b.px.toFixed(3)}</span>` : '<span></span><span></span><span></span>'}
+      ${a ? `<span class="mono sell${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="asks" data-i="${i}">${a.px.toFixed(3)}</span><span class="mono mu" data-act="stkRow" data-s="asks" data-i="${i}">${stkN(a.n)}</span><span data-act="stkRow" data-s="asks" data-i="${i}" class="kr"><small>${esc(a.v)}</small>${stkTag(a.c, T)}</span>` : '<span></span><span></span><span></span>'}</div>`; }
+  $('#kBook').innerHTML = n ? h : `<div class="mu" style="padding:8px">${STK.err ? 'Couldn\'t get prices right now (' + esc(STK.err) + '). Retrying…' : STK.show === 'mf' ? 'No Manifest orders for these tokens right now.' : 'Loading…'}</div>`;
+  $('#kUpd').textContent = STK.at ? 'updated ' + new Date(STK.at).toLocaleTimeString() : '';
+  const S2 = STK.sales.filter((s) => STK.show === 'all' || STK.show === 'mf' || s.c === STK.show).slice(0, deep);
+  $('#kTs').innerHTML = S2.length ? S2.map((s) => `<div class="kts"><span class="mono mu">${new Date(s.t).toLocaleTimeString([], { hour12: false })}</span>${stkTag(s.c, T)}<span class="mono">${stkN(s.sh)}</span><span class="mono ${s.buy ? 'buy' : 'sell'}">${s.px.toFixed(2)}</span><span class="mu">${esc(s.v)}</span></div>`).join('')
+    : `<div class="mu" style="padding:8px">${STK.salesAt ? 'No recent sales.' : 'Loading…'}</div>`;
+}
+/* ---------- ticket: Buy / Sell (amount, 25/50/75/Max, optional limit, issuer Auto or picked) ---------- */
+const STKT = { side: 'buy', iss: 'auto', seq: 0, t: 0, pick: null };
+function stkTicket(side, iss, preset) {
+  if (solNet() !== 'mainnet') return toast('Stock tokens trade on Solana Mainnet only.');
+  if (!usStockGate()) return;
+  const W = solList(); if (!W.length) return toast('Add a Solana wallet first (Accounts → Add wallet).');
+  if (!W.some((w) => w.addr === solSel)) solSel = W[0].addr;
+  Object.assign(STKT, { side, iss: iss || 'auto', pick: null }); pending = null;
+  const T = stkToks(STK.name), buy = side === 'buy';
+  sheet(`<div class="r"><h2 style="margin:0">${buy ? 'Buy' : 'Sell'} ${esc(STK.name)}</h2></div>
+    ${W.length > 1 ? `<label>Solana wallet<select id="ktW">${W.map((w) => `<option value="${esc(w.addr)}"${w.addr === solSel ? ' selected' : ''}>${esc(w.name)} · ${short(w.addr)}</option>`).join('')}</select></label>` : ''}
+    <span class="lbl">Amount</span>
+    <div class="card" style="gap:6px"><div class="r" style="align-items:baseline;gap:6px"><span class="mono" style="font-size:22px;font-weight:700">${buy ? '$' : ''}</span><input id="ktAmt" inputmode="decimal" placeholder="0.00" style="flex:1;font-size:22px;font-weight:700" class="mono"><span class="mu" id="ktUnit">${buy ? 'USDC' : 'shares'}</span></div>
+      <div class="r"><span class="mu" id="ktHave" style="font-size:12.5px"></span><span class="uspc"><button data-kpct="25">25%</button><button data-kpct="50">50%</button><button data-kpct="75">75%</button><button data-kpct="100">Max</button></span></div>
+      <label style="margin:0"><span class="mu" style="font-size:12.5px">Limit price (optional, USDC per share)</span><input id="ktLim" inputmode="decimal" placeholder="none"></label></div>
+    <span class="lbl">Issuer</span>
+    <div class="ustabs" id="ktIss">${[['auto', 'Auto'], ...T.map((t) => [t.c, t.c + ' · ' + t.iss])].map(([v, n]) => `<button data-act="stkIss" data-v="${esc(v)}" class="${STKT.iss === v ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
+    <div class="card" id="ktEst" style="gap:4px;font-size:14px"></div>
+    <button class="b-light big" style="background:var(--${buy ? 'buy' : 'sell'});color:#0B0E13" id="ktGo" data-act="stkGo" disabled>${buy ? 'Review Buy Order' : 'Review Sell Order'}</button>
+    <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
+  const w = $('#ktW'); if (w) w.onchange = () => { solSel = w.value; stkHave(); stkEst(); };
+  $('#ktAmt').oninput = stkEst; $('#ktLim').oninput = stkEst;
+  if (preset) $('#ktAmt').value = preset;
+  stkHave(); if (!SOLA[solSel]) solLoad(solSel).then(() => { stkHave(); stkEst(); }).catch(() => {}); stkEst();
+}
+/* what the picked wallet can spend: USDC to buy, or the shares of each issuer it holds to sell */
+function stkAvail(c) { const d = SOLA[solSel]; if (!d) return null; if (STKT.side === 'buy') { const u = (d.toks || []).find((t) => t.mint === STK_USDC); return u ? u.amt : 0; }
+  const t = stkToks(STK.name).find((x) => x.c === c), h = t && (d.toks || []).find((x) => x.mint === t.mint); return h ? h.amt : 0; }
+function stkHave() {
+  const el = $('#ktHave'); if (!el) return; const d = SOLA[solSel]; if (!d) { el.textContent = 'Loading wallet…'; return; }
+  if (STKT.side === 'buy') { el.textContent = `$${fx(stkAvail(), 2)} USDC available`; return; }
+  const T = stkToks(STK.name).map((t) => [t.c, stkAvail(t.c)]).filter(([, a]) => a > 0);
+  el.textContent = T.length ? T.map(([c, a]) => `${stkN(a)} ${c}`).join(' · ') + ' held' : `This wallet holds no ${STK.name} tokens.`;
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-kpct]'); if (!b || !$('#ktAmt')) return;
+  const pct = +b.dataset.kpct; let mx;
+  if (STKT.side === 'buy') mx = stkAvail(); else { const c = STKT.iss !== 'auto' ? STKT.iss : (stkToks(STK.name).map((t) => [t.c, stkAvail(t.c)]).sort((x, y) => y[1] - x[1])[0] || [])[0]; mx = c ? stkAvail(c) : 0; if (STKT.iss === 'auto' && c) { STKT.iss = c; document.querySelectorAll('[data-act=stkIss]').forEach((x) => x.classList.toggle('on', x.dataset.v === c)); } }
+  if (!(mx > 0)) return toast(STKT.side === 'buy' ? 'No USDC in this wallet.' : 'Nothing to sell in this wallet.');
+  const dp = STKT.side === 'buy' ? 2 : 6, f = 10 ** dp, v = pct >= 100 ? Math.floor(mx * f) / f : Math.floor(+(mx * pct / 100 * f).toFixed(3)) / f;
+  $('#ktAmt').value = v > 0 ? String(v) : ''; stkEst(); });
+function stkEst() {
+  const el = $('#ktEst'), go = $('#ktGo'); if (!el) return; STKT.pick = null; go.disabled = true; clearTimeout(STKT.t);
+  const amt = +String($('#ktAmt').value).replace(/,/g, ''), lim = +String($('#ktLim').value).replace(/,/g, '') || 0, buy = STKT.side === 'buy', seq = ++STKT.seq;
+  if (!(amt > 0)) { el.innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; return; }
+  let C = stkToks(STK.name); if (STKT.iss !== 'auto') C = C.filter((t) => t.c === STKT.iss); else if (!buy) C = C.filter((t) => stkAvail(t.c) >= amt - 1e-9);
+  if (!C.length) { el.innerHTML = `<span class="amb">${buy ? 'Pick an issuer.' : `No issuer has ${stkN(amt)} shares in this wallet. Pick one you hold.`}</span>`; return; }
+  const av = buy ? stkAvail() : stkAvail(C[0].c); if (av != null && amt > av + 1e-9 && (buy || STKT.iss !== 'auto')) { el.innerHTML = `<span class="red">More than this wallet has (${buy ? '$' + fx(av, 2) + ' USDC' : stkN(av) + ' ' + C[0].c}).</span>`; return; }
+  el.innerHTML = '<span class="mu">Getting the best price…</span>';
+  STKT.t = setTimeout(async () => {
+    const R = await Promise.all(C.map((t) => (buy ? stkQ(STK_USDC, t.mint, amt * 1e6) : stkQ(t.mint, STK_USDC, amt * 10 ** t.d)).then((q) => ({ t, q })).catch(() => ({ t, q: null }))));
+    if (seq !== STKT.seq || !$('#ktEst')) return;
+    const ok = R.filter((x) => x.q && +x.q.outAmount > 0).map((x) => { const sh = buy ? +x.q.outAmount / 10 ** x.t.d : amt, usd = buy ? amt : +x.q.outAmount / 1e6;
+      return { ...x, sh, usd, px: usd / sh, min: +x.q.otherAmountThreshold / (buy ? 10 ** x.t.d : 1e6), via: stkMain(x.q).all.slice(0, 3).join(' + ') }; });
+    if (!ok.length) { el.innerHTML = '<span class="amb">No route for this size right now. Try a smaller amount.</span>'; return; }
+    const best = ok.sort((a, b) => (buy ? a.px - b.px : b.px - a.px))[0];
+    const limOk = !lim || (buy ? best.px <= lim : best.px >= lim);
+    el.innerHTML = `<div class="r"><span class="mu">${buy ? 'Est. shares' : 'Est. USDC'}</span><b class="mono">${buy ? stkN(best.sh) + ' ' + esc(best.t.c) + ' · ' + esc(best.t.iss) : '$' + fx(best.usd, 2)}</b></div>
+      ${buy ? '' : `<div class="r"><span class="mu">Selling</span><span class="mono">${stkN(best.sh)} ${esc(best.t.c)} · ${esc(best.t.iss)}</span></div>`}
+      <div class="r"><span class="mu">Est. price</span><span class="mono">$${best.px.toFixed(2)}</span></div>
+      <div class="r"><span class="mu">Route</span><span>${esc(best.via || 'Jupiter')}</span></div>
+      <div class="r"><span class="mu">At least</span><span class="mono">${buy ? stkN(best.min) + ' ' + esc(best.t.c) : '$' + fx(best.min, 2)}</span></div>
+      <div class="r"><span class="mu">Liquidfi fee</span><span class="mono">${(SOL_FEE.bps / 100).toFixed(2)}%</span></div>
+      ${limOk ? '' : `<div class="amb" style="font-size:13px">Best price now is $${best.px.toFixed(2)}, ${buy ? 'above' : 'below'} your limit of $${lim.toFixed(2)}. Nothing would fill at your limit right now.</div>`}`;
+    STKT.pick = limOk ? { t: best.t, amt, lim, est: buy ? best.sh : best.usd } : null; $('#ktGo').disabled = !STKT.pick;
+  }, 400);
+}
+async function stkGo(btn) {
+  const P = STKT.pick, d = SOLA[solSel]; if (!P || !d) return;
+  const buy = STKT.side === 'buy', usdc = solCoins(d).find((c) => c.mint === STK_USDC), tok = solCoins(d).find((c) => c.mint === P.t.mint), T = solTargets();
+  const F = buy ? usdc : tok, To = buy ? T.find((x) => x.mint === P.t.mint) : T.find((x) => x.mint === STK_USDC);
+  if (!F) return toast(buy ? 'No USDC in this wallet.' : `This wallet doesn't hold ${P.t.c}.`);
+  /* a limit only tightens the minimum: if the price moves past it, nothing trades */
+  let slip = 50; if (P.lim > 0 && P.est > 0) {   /* the limit is the price per share before Liquidfi's fee, which comes off the amount first */
+    const minOut = (buy ? P.amt / P.lim : P.amt * P.lim) * (1 - SOL_FEE.bps / 1e4), room = 1 - minOut / (P.est * (1 - SOL_FEE.bps / 1e4));
+    if (room <= 0) return toast('The price is right at your limit. Try again in a moment, or adjust the limit.'); slip = Math.max(1, Math.min(50, Math.floor(room * 1e4))); }
+  return solSwapCore(F, To, P.amt, btn, buy ? 'Review Buy Order' : 'Review Sell Order', `${buy ? 'Buy' : 'Sell'} ${P.t.c} · ${P.t.iss}`, { slip });
+}
 const stQ = () => ({ USDC: { mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', d: 6 }, USDT: { mint: 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', d: 6 } })[ST.q];
 async function stLoadBook() {
   const Q = stQ(), px = (await solPrices()).sol; if (!(px > 0)) throw new Error('no price');
@@ -16890,7 +17104,7 @@ function stHave() {
 }
 function stPaintForm() {
   $$('#stSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.side)); $$('#stMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.mode)); $$('#stQ button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.q));
-  const h = stHave(), g = $('#stGo'); g.textContent = ST.mode === 'stop' ? `Review ${ST.side === 'buy' ? 'buy' : 'sell'} stop` : ST.mode === 'lim' ? `Review ${ST_LT[ST.lt] || 'Limit'} ${ST.side === 'buy' ? 'buy' : 'sell'}` : ST.side === 'buy' ? 'Buy SOL' : 'Sell SOL'; g.className = (ST.side === 'buy' ? 'b-grn' : 'b-red') + ' big'; g.disabled = false; sstPaintForm();
+  const h = stHave(), g = $('#stGo'); g.textContent = ST.mode === 'stop' ? `Review ${ST.side === 'buy' ? 'Buy' : 'Sell'} Stop` : ST.mode === 'lim' ? `Review ${ST_LT[ST.lt] || 'Limit'} ${ST.side === 'buy' ? 'Buy' : 'Sell'}` : ST.side === 'buy' ? 'Review Buy Order' : 'Review Sell Order'; g.className = (ST.side === 'buy' ? 'b-grn' : 'b-red') + ' big'; g.disabled = false; sstPaintForm();
   { const w = $('#stLimW'); if (w) w.style.display = ST.mode === 'lim' ? 'flex' : 'none'; const pw = $('#stPxW'); if (pw) pw.style.display = ST.mode === 'lim' ? '' : 'none'; { const ls = $('#stLtSel'); if (ls && ls.value !== ST.lt) ls.value = ST.lt; } const pq = $('#stPxQ'); if (pq) pq.textContent = ST.q;
     const ln = $('#stLtNote'); if (ln) ln.textContent = { lim: 'Takes everything shown at or better than your price across Solana now (each venue fill or kill), then posts the rest on Manifest at your price.', law: 'Fee-aware: takes now only where a venue pays enough better than your price to cover the 0.25% fee, so you never net worse than your price. The rest posts on Manifest at your price, no fee.', ioc: 'Takes everything shown at or better than your price now; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' }[ST.lt] || ''; }
   { const mf = ST.mode === 'lim' && ST.mfFree && ST.mfFree.q === ST.q ? ST.mfFree : null, onM = mf ? (ST.side === 'buy' ? (mf.quote >= 0.01 ? ` + ${m2(mf.quote)} on Manifest` : '') : (mf.base >= 0.000001 ? ` + ${solAmt(mf.base)} on Manifest` : '')) : '';
@@ -17883,9 +18097,9 @@ async function stReview(btn) {
   const Q = stQ(), C = solCoins(d), T = solTargets(), qc = C.find((c) => c.mint === Q.mint), sc = C.find((c) => c.v === 'SOL');
   if (ST.side === 'buy') { const px = cxRef().ask || SOLPX.sol, pay = Math.ceil(amt * px * 1.0 * 1e6) / 1e6;
     if (!qc) return toast(`No ${ST.q} in this wallet. Buy or swap some first.`); if (pay > qc.a + 1e-9) return toast(`That needs about ${m2(pay)} ${ST.q}; you have ${m2(qc.a)}.`);
-    return solSwapCore(qc, T.find((c) => c.v === 'SOL'), pay, btn, 'Buy SOL', `Buy about ${solAmt(amt)} SOL`); }
+    return solSwapCore(qc, T.find((c) => c.v === 'SOL'), pay, btn, 'Review Buy Order', `Buy about ${solAmt(amt)} SOL`); }
   if (amt > sc.a + 1e-12) return toast(`At most ${m2(sc.a)} SOL: ${SOL_KEEP} stays for fees.`);
-  return solSwapCore(sc, T.find((c) => c.mint === Q.mint), amt, btn, 'Sell SOL', `Sell ${solAmt(amt)} SOL`);
+  return solSwapCore(sc, T.find((c) => c.mint === Q.mint), amt, btn, 'Review Sell Order', `Sell ${solAmt(amt)} SOL`);
 }
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#stQ button, #stSide button, #stMode button, #stLt button, #stBk button, #stSk button, [data-spct]'); if (!b || cur !== 'strade') return;
   if (b.parentElement.id === 'stBk') { ST.bkv = b.dataset.v; return stPaint(); }
@@ -18524,7 +18738,7 @@ function usStockGate() {   /* tokenized stocks are not offered to US persons (xS
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   if (US_TZ.test(tz)) { toast('Tokenized stocks aren\'t offered in the United States or to US persons.', 7000); return false; }
   if (S.nonUS) return true;
-  sheet(`<h2>Tokenized stocks</h2><div class="mu" style="font-size:14.5px;line-height:1.45">These are xStocks: tokens on Solana issued by Backed that track the price of a share or ETF. They are not the shares themselves and give no shareholder rights. They are <b>not offered in the United States or to US persons</b>, or where local law doesn't allow them.</div>
+  sheet(`<h2>Tokenized stocks</h2><div class="mu" style="font-size:14.5px;line-height:1.45">These are tokens on Solana issued by Backed (xStocks) or Backpack Securities that track the price of a share or ETF. They are not the shares themselves and give no shareholder rights. They are <b>not offered in the United States or to US persons</b>, or where local law doesn't allow them.</div>
     <label style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="nonUsOk" style="margin-top:3px;width:22px;height:22px;min-height:0;flex:none;padding:0"> <span>I'm not a US person, I'm not in the United States, and tokenized stocks are allowed where I live.</span></label>
     <button class="b-light big" data-act="nonUsGo">Confirm</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
   return false;
@@ -23753,7 +23967,7 @@ const tDeep = () => (S && S.deep ? 10 : 5);
 function tDeepToggle() {
   S.deep = !S.deep; saveS();
   $$('[data-deep]').forEach((b) => { b.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; });
-  try { if (cur === 'trade') drawTradeBook(); if (cur === 'xtrade') { xtPaint(); xtPaintSales(); } if (cur === 'strade') { stPaint(); stPaintSales(); } } catch (e) {}
+  try { if (cur === 'trade') drawTradeBook(); if (cur === 'xtrade') { xtPaint(); xtPaintSales(); } if (cur === 'strade') { stPaint(); stPaintSales(); } if (cur === 'stk') stkPaint(); } catch (e) {}
 }
 function tktTabs() {
   const v = S.tbs === 'sales' ? 'sales' : 'book';
@@ -24089,12 +24303,15 @@ document.addEventListener('click', async (e) => {
     mnOk: () => switchMainnet(),
     editOk: () => editOk(t.dataset.id),
     addSym: () => addSymSheet(),
+    stkShow: () => { STK.show = t.dataset.v; stkPaint(); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => stkTicket('buy'), stkSell: () => stkTicket('sell'), stkGo: () => stkGo(t),
+    stkIss: () => { STKT.iss = t.dataset.v; document.querySelectorAll('[data-act=stkIss]').forEach((x) => x.classList.toggle('on', x.dataset.v === STKT.iss)); stkEst(); },
+    stkRow: () => { const r = stkSide(t.dataset.s)[+t.dataset.i]; if (!r) return; const buy = t.dataset.s === 'asks'; stkTicket(buy ? 'buy' : 'sell', r.c, buy ? String(Math.round(r.n * r.px * 100) / 100) : String(+r.n.toFixed(6))); },
     addSymOk: () => addSymOk(),
     rmSym: () => rmSym(),
   };
   if (A[act]) A[act]();
 });
-document.addEventListener('click', (e) => { if (cur === 'mkt') { const r = e.target.closest('[data-sym]'); if (r) { L2.sym = watch()[+r.dataset.sym]; L2.ven = 'all'; go('l2'); return; } } const c = e.target.closest('[data-l2v]'); if (c) { L2.ven = c.dataset.l2v; paintL2(); return; } const pk = e.target.closest('[data-pick]'); if (pk) addSymOk(pk.dataset.pick); });
+document.addEventListener('click', (e) => { if (cur === 'mkt') { const r = e.target.closest('[data-sym]'); if (r) { const w = watch()[+r.dataset.sym]; if (w && w.stk) { STK.name = w.stk; go('stk'); return; } L2.sym = w; L2.ven = 'all'; go('l2'); return; } } const c = e.target.closest('[data-l2v]'); if (c) { L2.ven = c.dataset.l2v; paintL2(); return; } const pk = e.target.closest('[data-pick]'); if (pk) addSymOk(pk.dataset.pick); });
 document.addEventListener('click', (e) => { const t = e.target.closest('[data-pickaddr]'); if (t) { homeAddr = t.dataset.pickaddr; closeSheet(); drawHome(); } });
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
 $('#obn').addEventListener('click', obnHide); $('#xtAmt').addEventListener('input', xtEst); $('#xtPx').addEventListener('input', xtEst);
