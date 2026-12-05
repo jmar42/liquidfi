@@ -292,7 +292,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49o</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.49q</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -459,6 +459,8 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div id="xrTrust" style="display:flex;flex-direction:column;gap:6px"></div>
   <div class="top" style="align-items:baseline"><span class="lbl">Open orders<span id="xrOffN"></span></span><button class="b-redout sm" data-act="xrCancelAll" id="xrCanAll" style="width:auto;min-height:30px;padding:0 12px;display:none">Cancel all</button></div>
   <div id="xrOff" style="display:flex;flex-direction:column;gap:8px"><div class="note">Loading…</div></div>
+  <span class="lbl">Deposits &amp; withdrawals</span>
+  <div class="card" id="xrPay" style="padding:4px 14px;font-size:15px;gap:0"></div>
   <span class="lbl">Recent</span>
   <div class="card" id="xrRec" style="padding:4px 14px;font-size:15px"></div>
   <div id="xrBk"></div>
@@ -720,7 +722,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49o</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.49q</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -753,7 +755,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.49o · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.49q · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -14477,6 +14479,7 @@ async function drawXrp(quiet) {
   if (cur !== 'xrp' || xrSel !== addr) return; paint(); trustBtn();
   if (!XRA[addr].a) { $('#xrOff').innerHTML = '<div class="note">No open orders.</div>'; return; }
   xrLoadOpen(addr); xrWatch(addr);
+  xpPaint(addr); xpScan(addr, () => cur === 'xrp' && xrSel === addr);   /* v2.49p: deposits & withdrawals, even on a busy bot wallet */
   if (quiet === true && Date.now() - (XRDEEP[addr] || 0) < 30000) return;   /* busy wallet: Recent at most every 30 s */
   XRDEEP[addr] = Date.now();
   try {
@@ -14500,6 +14503,62 @@ async function drawXrp(quiet) {
    payments show up, so Recent shows what actually happened. */
 const xrIsTrade = (x, me) => { const t = x.tx || x.tx_json || {}, m = x.meta || {}; if ((m.TransactionResult || 'tesSUCCESS') !== 'tesSUCCESS') return false;
   if (t.TransactionType === 'Payment') return true; const d = xrMyDelta(m, me, t); return !!(d && Math.abs(d.x) > 1e-6 && Math.abs(d.u) > 1e-6); };
+/* ---------- v2.49p Deposits & withdrawals on busy XRP wallets (Jeff: "I dont see the area of recieved coins? I sent about 400 XRP
+   to Sweepr XRP wallet"): a bot wallet makes hundreds of order transactions an hour, so Recent never reaches a deposit. This
+   reads the wallet's history in the background, 200 at a time with a pause between pages (the public servers share one quota),
+   newest first, back 7 days, keeps only the payments in and out, and remembers them on the phone: later visits only read what's new. */
+const XPAY_KEY = 'lf-xpay-v1', XPAY_BACK = 155000;   /* ~7 days of ledgers (one every ~3.9 s) */
+let XPAY = null; const XPAYRUN = {};
+function xpAll() { if (XPAY) return XPAY; try { XPAY = JSON.parse(localStorage.getItem(XPAY_KEY) || '{}') || {}; } catch (e) { XPAY = {}; } return XPAY; }
+function xpSave() { try { localStorage.setItem(XPAY_KEY, JSON.stringify(xpAll())); } catch (e) {} }
+const xpKey = (addr) => S.net + ':' + addr;
+/* a payment that moved money in or out of this wallet (not a swap to itself, not someone else's payment that crossed its order) */
+function xpPick(x, me) {
+  const t = x.tx || x.tx_json || {}, m = x.meta || {};
+  if (t.TransactionType !== 'Payment' || (m.TransactionResult || 'tesSUCCESS') !== 'tesSUCCESS') return null;
+  const inn = t.Destination === me && t.Account !== me, out = t.Account === me && t.Destination !== me; if (!inn && !out) return null;
+  const amt = m.delivered_amount || m.DeliveredAmount || t.DeliverMax || t.Amount;
+  return { tx: { TransactionType: 'Payment', Account: t.Account, Destination: t.Destination, DestinationTag: t.DestinationTag, Amount: amt, date: t.date, Fee: t.Fee, hash: x.hash || t.hash },
+    meta: { TransactionResult: 'tesSUCCESS', delivered_amount: amt }, hash: x.hash || t.hash, lg: +(x.ledger_index || t.ledger_index || 0) };
+}
+async function xpScan(addr, still) {
+  if (XPAYRUN[addr]) return; XPAYRUN[addr] = 1;
+  try {
+    const A = xpAll(), k = xpKey(addr), st = A[k] || (A[k] = { top: null, list: [], job: null });
+    for (let guard = 0; guard < 2000 && still(); guard++) {
+      if (!st.job) { const L = await xr('ledger', { ledger_index: 'validated' }); const now = +(L.ledger_index || (L.ledger || {}).ledger_index || 0); if (!now) break;
+        if (st.top == null) st.job = { min: Math.max(1, now - XPAY_BACK), max: now, mk: null, first: 1 }; else if (now > st.top) st.job = { min: st.top + 1, max: now, mk: null }; else break; }
+      const j = st.job; let r;
+      try { r = await xr('account_tx', { account: addr, ledger_index_min: j.min, ledger_index_max: j.max, limit: 200, ...(j.mk ? { marker: j.mk } : {}) }); if (!r || r.error) throw new Error((r && (r.error_message || r.error)) || 'no answer'); }
+      catch (e) {   /* a saved page marker only works on the server that made it: restart the range just below what's already read (repeats are skipped by hash) */
+        if (j.mk && j.low) { j.top0 = j.top0 || j.max; j.max = j.low; j.mk = null; st.err = null; xpSave(); await new Promise((res) => setTimeout(res, 3000)); continue; }
+        throw e; }
+      st.err = null; for (const x of r.transactions || []) { const lg = +(x.ledger_index || (x.tx || x.tx_json || {}).ledger_index || 0); if (lg && (!j.low || lg < j.low)) j.low = lg; }
+      const got = (r.transactions || []).map((x) => xpPick(x, addr)).filter(Boolean);
+      if (got.length) { const seen = new Set(st.list.map((p) => p.hash)); st.list = st.list.concat(got.filter((p) => !seen.has(p.hash))).sort((a, b) => (b.tx.date || 0) - (a.tx.date || 0)).slice(0, 150); }
+      const last = (r.transactions || []).slice(-1)[0], lt = last && (last.tx || last.tx_json || {}).date; if (lt) st.back = Math.min(st.back || Infinity, lt);
+      if (r.marker) j.mk = r.marker; else { const hi = j.top0 || j.max; if (j.first || st.top == null) st.top = hi; else st.top = Math.max(st.top, hi); if (j.first) st.full = 1; st.job = null; }
+      st.at = Date.now(); xpSave(); if (cur === 'xrp' && xrSel === addr) xpPaint(addr);
+      if (!st.job) break;   /* caught up */
+      await new Promise((res) => setTimeout(res, 1200));   /* gentle: the public servers allow ~2,000 units per 10 s per phone */
+    }
+  } catch (e) { const st = xpAll()[xpKey(addr)]; if (st) st.err = e.message || 'busy'; }
+  delete XPAYRUN[addr]; if (cur === 'xrp' && xrSel === addr) xpPaint(addr);
+  { const st = xpAll()[xpKey(addr)]; if (st && st.err && st.job && still()) setTimeout(() => { if (still()) xpScan(addr, still); }, 20000); }   /* servers busy: try again in 20 s while the page is open */
+}
+function xpPaint(addr) {
+  const el = $('#xrPay'); if (!el) return; const st = xpAll()[xpKey(addr)];
+  if (!st) { el.innerHTML = '<div class="mu" style="padding:8px 0">Looking for deposits and withdrawals…</div>'; return; }
+  const dust = (p) => p.tx.Destination === addr && (typeof p.tx.Amount === 'string' ? +p.tx.Amount < 10000 : +((p.tx.Amount || {}).value || 0) < 0.01);   /* under 0.01 in: spam dust */
+  const real = st.list.filter((p) => !dust(p)), nd = st.list.length - real.length;
+  const since = st.back ? new Date((st.back + 946684800) * 1000).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+  const status = st.job ? `Still reading back${since ? ' · checked to ' + since : ''}…` : st.full ? 'Last 7 days' : since ? 'Checked back to ' + since : '';
+  el.innerHTML = (real.length ? real.slice(0, 10).map((p) => { const iso = new Date(((p.tx.date || 0) + 946684800) * 1000).toISOString(), t = xrTxText(p, addr);
+      const when = new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      return `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)"><span${/^⚠/.test(t) ? ' class="amb"' : /^Received/.test(t) ? ' class="grn"' : ''}>${esc(t)}</span><a class="mu" style="font-size:13px;white-space:nowrap" href="${XRP_EXPL[S.net]}/transactions/${esc(p.hash)}" target="_blank" rel="noopener">${esc(when)}</a></div>`; }).join('')
+    : `<div class="mu" style="padding:8px 0">${st.job ? 'None found yet.' : 'No deposits or withdrawals in the last 7 days.'}</div>`)
+    + `<div class="mu" style="font-size:12.5px;padding:6px 0">${esc(status)}${nd ? ` · ${nd} tiny spam payment${nd > 1 ? 's' : ''} hidden` : ''}${st.err && st.job ? ' · servers busy, trying again shortly' : ''}</div>`;
+}
 async function xrTxDeep(addr, still) {
   const r = await xr('account_tx', { account: addr, limit: 60, ledger_index_min: -1, ledger_index_max: -1 });
   const L = [...(r.transactions || [])]; let marker = r.marker, n = L.filter((x) => xrIsTrade(x, addr)).length;
@@ -16239,7 +16298,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.49o';
+const APP_VER = 'v2.49q';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
