@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50c</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50f</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -727,7 +727,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50c</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50f</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -760,7 +760,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50c · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50f · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16331,7 +16331,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50c';
+const APP_VER = 'v2.50f';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16787,12 +16787,26 @@ async function stkLoadMf() {   /* v2.50b: one read per token's Manifest market (
     } catch (e) { if (STK.mfKey[t.mint] === 'none') STK.mf[t.mint] = { bids: [], asks: [] }; }
   }
 }
+/* the two busiest GeckoTerminal pools of one token (24h volume), kept 5 min: time & sales and the chart */
+async function stkPools(t) {
+  const c = STK.pools[t.mint]; if (c && Date.now() - c.at < 300000) return c;
+  return (STK.pools[t.mint] = { at: Date.now(), list: ((await getJ(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${t.mint}/pools?page=1`)).data || []).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0) })).sort((a, b) => b.vol - a.vol).slice(0, 2) });
+}
+/* v2.50f the chart: the token picked in Show (All / Manifest = the one with the most volume), its busiest pool */
+async function stkChart() {
+  if (cur !== 'stk') return; const T = stkToks(STK.name); if (!T.length) return chShow('stk', null);
+  const name = STK.name, P = (await Promise.all(T.map((t) => stkPools(t).then((p) => ({ t, p: p.list[0] })).catch(() => null)))).filter((x) => x && x.p);
+  if (cur !== 'stk' || STK.name !== name) return;
+  const pick = P.find((x) => x.t.c === STK.show) || P.sort((a, b) => b.p.vol - a.p.vol)[0];
+  if (!pick) return chShow('stk', 'GT|none|' + T[0].mint + '|' + T[0].c);   /* no pool yet: the chart says so */
+  chShow('stk', `GT|${pick.p.addr}|${pick.t.mint}|${pick.t.c}`);
+}
 /* time & sales: the two busiest pools of each issuer (GeckoTerminal's free feed), newest first */
 async function stkLoadSales() {
   const all = [];
   for (const t of stkToks(STK.name)) {
     try {
-      const P = STK.pools[t.mint] && Date.now() - STK.pools[t.mint].at < 300000 ? STK.pools[t.mint] : (STK.pools[t.mint] = { at: Date.now(), list: ((await getJ(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${t.mint}/pools?page=1`)).data || []).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0) })).sort((a, b) => b.vol - a.vol).slice(0, 2) });
+      const P = await stkPools(t);
       const R = await Promise.all(P.list.map((p) => getJ(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
       for (const x of R) { if (!x) continue; for (const a of (x.j.data || []).map((d) => d.attributes).filter((a) => !a.is_anomalous).slice(0, 15)) {
         const buy = a.to_token_address === t.mint, kk = solK(t.mint), sh = +(buy ? a.to_token_amount : a.from_token_amount) * kk, px = +(buy ? a.price_to_in_usd : a.price_from_in_usd) / kk;   /* v2.50b: tokens → shares */
@@ -16811,7 +16825,7 @@ function drawStk() {
   $('#kTitle').textContent = STK.name; $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`;
   if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.M = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
   { const db = $('#s-stk [data-deep]'); if (db) db.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; }   /* same saved 5 / 10 setting as the other books */
-  stkPaint(); solKLoad().catch(() => {}); stkLoad(true);
+  stkPaint(); solKLoad().catch(() => {}); geoCheck().catch(() => {}); stkLoad(true); stkChart().catch(() => {});
   clearInterval(STK.timer); STK.timer = setInterval(() => { if (cur !== 'stk') { clearInterval(STK.timer); STK.timer = 0; return; } if (document.visibilityState === 'visible') stkLoad(false); }, 20000);   /* ~20 quotes a round: every 20 s stays under Jupiter's free limit */
 }
 /* all rows of one side: price-by-size rows + Manifest orders, filtered by the Show chips, best first */
@@ -17700,7 +17714,23 @@ function chHtml(k) {
     <canvas class="chcv" style="width:100%;height:270px;display:block;touch-action:pan-y"></canvas><div class="chlg mono" style="font-size:12px;line-height:1.5;min-height:16px"></div></div></div>`;
 }
 /* candles: Coinbase [time, low, high, open, close, volume], newest first, max 300 a request */
+/* v2.50f (Jeff: "Wheres the chart for the Stocks??"): Coinbase has no stocks, so a stock chart reads GeckoTerminal's free candles for
+   the token's busiest Solana pool. pid = 'GT|pool|mint|SYM'. Prices are per share (Token-2022 multiplier), volume is in dollars. */
+const chGt = (pid) => String(pid || '').startsWith('GT|');
+const chPair = (pid) => (chGt(pid) ? pid.split('|')[3] + '-USD' : String(pid || ''));
+const chSrc = (pid) => (chGt(pid) ? 'Solana (GeckoTerminal)' : 'Coinbase');
+const CH_GT = { 300: ['minute', 5], 900: ['minute', 15], 3600: ['hour', 1], 86400: ['day', 1] };
+async function chGtFetch(pid, g, full) {
+  const [, pool, mint] = pid.split('|'), [tf, ag] = CH_GT[g] || ['hour', 1];
+  if (pool === 'none') throw new Error('No chart yet: no Solana pool trades this token');
+  const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/${tf}?aggregate=${ag}&limit=${full ? 1000 : 60}&currency=usd&token=${mint}`, { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw new Error(r.status === 429 ? 'Chart data is busy, retrying' : 'Chart data didn\'t load (' + r.status + ')');
+  const L = (((await r.json()) || {}).data || {}).attributes; if (!L || !Array.isArray(L.ohlcv_list)) throw new Error('Chart data didn\'t load');
+  const kk = solK(mint) || 1, key = pid + ':' + g, M = CH.raw[key] || (CH.raw[key] = new Map());
+  for (const c of L.ohlcv_list) if (Array.isArray(c) && c.length >= 6 && +c[4] > 0) M.set(+c[0], { t: +c[0], o: +c[1] / kk, h: +c[2] / kk, l: +c[3] / kk, c: +c[4] / kk, v: +c[5] });
+}
 async function chFetch(pid, g, page) {
+  if (chGt(pid)) return chGtFetch(pid, g, true);
   const end = Math.floor(Date.now() / 1000 / g) * g + g - page * 300 * g, start = end - 300 * g;
   const r = await fetch(`https://api.exchange.coinbase.com/products/${pid}/candles?granularity=${g}&start=${new Date(start * 1000).toISOString()}&end=${new Date(end * 1000).toISOString()}`);
   if (!r.ok) throw new Error(r.status === 404 ? 'No Coinbase chart for this pair' : 'Chart data didn\'t load (' + r.status + ')');
@@ -17736,7 +17766,7 @@ function chTime(t, tf, full) {
 function chPaint() {
   const root = CH.k && $('#ch-' + CH.k); if (!root || !CH.on) return;
   const cv = root.querySelector('.chcv'), lg = root.querySelector('.chlg'), lb = root.querySelector('.chl');
-  lb.textContent = `Chart · ${CH.pid ? CH.pid.replace('-', '/') : ''} · Coinbase`;
+  lb.textContent = `Chart · ${CH.pid ? chPair(CH.pid).replace('-', '/') : ''} · ${chGt(CH.pid) ? 'Solana' : 'Coinbase'}`;
   const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; const dpr = window.devicePixelRatio || 1;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
@@ -17780,7 +17810,7 @@ function chPaint() {
     for (let i = s; i < e; i++) { const v = m.v[i]; if (v == null) { on = false; continue; } if (on) x.lineTo(X(i), Y(v)); else { x.moveTo(X(i), Y(v)); on = true; } } x.stroke(); }
   x.restore();
   /* v2.49i (Jeff: TradingView-style: the alert sits on the chart): your price targets for this coin as dashed amber lines + axis tags */
-  { const [cb, cq] = String(CH.pid || '').split('-'), T = cq === 'USD' && S.push && S.push.on ? pxCfg().tg.filter((t) => t.c === cb) : [];
+  { const [cb, cq] = chPair(CH.pid).split('-'), T = cq === 'USD' && S.push && S.push.on ? pxCfg().tg.filter((t) => t.c === cb) : [];
     for (const t of T) { if (t.p > hi || t.p < lo) continue; const y = Math.round(Y(t.p)) + 0.5;
       x.save(); x.setLineDash([5, 4]); x.strokeStyle = '#F5B544'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, y); x.lineTo(pW, y); x.stroke(); x.restore();
       x.fillStyle = '#F5B544'; x.fillRect(pW + 1, y - 7, AX - 1, 14); x.fillStyle = '#0B0E13'; x.fillText(t.p.toFixed(dp), pW + 4, y + 3.5);
@@ -17809,16 +17839,16 @@ async function chSave() {
   x.fillStyle = '#E9EDF2'; x.font = `700 ${Math.round(20 * sc)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`; x.textBaseline = 'alphabetic'; x.fillText('Liquidfi', lx, Math.round(32 * sc));
   const B = CH.bars, b = B[B.length - 1], dp = chDp(b.c);
   x.fillStyle = '#9AA4B2'; x.font = `${Math.round(12.5 * sc)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
-  x.fillText(`${(CH.pid || '').replace('-', '/')} · ${CH.tf} · ${new Date().toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}`, lx, Math.round(52 * sc));
+  x.fillText(`${chPair(CH.pid).replace('-', '/')} · ${CH.tf} · ${new Date().toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}`, lx, Math.round(52 * sc));
   x.textAlign = 'right'; x.fillStyle = up2(B) ? CH_UP : CH_DN; x.font = `700 ${Math.round(18 * sc)}px ui-monospace,Menlo,Consolas,monospace`; x.fillText(b.c.toFixed(dp), o.width - P, Math.round(34 * sc)); x.textAlign = 'left';
   x.drawImage(cv, P, hdr);
   let tx = P; const ly = hdr + cv.height + Math.round(22 * sc), j = CH.sel >= 0 && CH.sel < B.length ? CH.sel : B.length - 1; x.font = `${Math.round(11.5 * sc)}px ui-monospace,Menlo,Consolas,monospace`;
   let lyy = ly; for (const m of CH.mas || []) { const t = `${m.e ? 'EMA' : 'MA'}${m.n} ${m.v[j] != null ? m.v[j].toFixed(dp) : '–'}`, tw = x.measureText(t).width; if (tx > P && tx + tw > o.width - P) { tx = P; lyy += Math.round(18 * sc); } x.fillStyle = m.c; x.fillText(t, tx, lyy); tx += tw + x.measureText('   ').width; }
   { const va = (CH.vavg || [])[j]; if (va) { x.fillStyle = '#9AA4B2'; x.fillText(`Vol ${Math.round(B[j].v / va * 100)}% of 20-bar avg`, P, lyy + Math.round(18 * sc)); } }
   x.fillStyle = '#6EA8FF'; x.font = `600 ${Math.round(12 * sc)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`; x.fillText('liquidfi.com', P, o.height - P);
-  x.textAlign = 'right'; x.fillStyle = '#9AA4B2'; x.font = `${Math.round(10.5 * sc)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`; x.fillText('Chart data: Coinbase', o.width - P, o.height - P); x.textAlign = 'left';
+  x.textAlign = 'right'; x.fillStyle = '#9AA4B2'; x.font = `${Math.round(10.5 * sc)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`; x.fillText('Chart data: ' + chSrc(CH.pid), o.width - P, o.height - P); x.textAlign = 'left';
   const blob = await new Promise((r) => o.toBlob(r, 'image/png')); if (!blob) return toast('Couldn\'t make the picture.');
-  const name = `Liquidfi-${(CH.pid || 'chart').replace('-', '')}-${CH.tf}-${new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '')}.png`;
+  const name = `Liquidfi-${(chPair(CH.pid) || 'chart').replace('-', '')}-${CH.tf}-${new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '')}.png`;
   try { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Liquidfi chart' }); return; } }
   catch (e) { if (e && e.name === 'AbortError') return; }
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Chart saved.');
@@ -17829,7 +17859,8 @@ function chCalc() {
 }
 async function chLoad(full) {
   if (!CH.pid || CH.busy) return; const pid = CH.pid, tf = CH.tf, T = CH_TF[tf], key = pid + ':' + T.g; CH.busy = 1;
-  try { if (full && (CH.full[key] || 0) < T.pg) { for (let p = 0; p < T.pg; p++) await chFetch(pid, T.g, p); CH.full[key] = T.pg; } else await chFetch(pid, T.g, 0);
+  try { if (chGt(pid)) { const f = full && !CH.full[key]; await chGtFetch(pid, T.g, f || !CH.raw[key]); if (f) CH.full[key] = 1; }
+    else if (full && (CH.full[key] || 0) < T.pg) { for (let p = 0; p < T.pg; p++) await chFetch(pid, T.g, p); CH.full[key] = T.pg; } else await chFetch(pid, T.g, 0);
     CH.err = ''; }
   catch (e) { CH.err = e.message || String(e); }
   finally { CH.busy = 0; }
@@ -17846,7 +17877,7 @@ function chShow(k, pid) {
   if (CH.on) { chCalc(); chPaint(); chLoad(true); } chLoop();
 }
 function chInit() {
-  for (const [k, after] of [['trade', '#s-trade > .top'], ['xtrade', '#xtQ'], ['strade', '#stQ'], ['l2', '#lPx']]) { const a = $(after); if (a && !$('#ch-' + k)) a.insertAdjacentHTML('afterend', chHtml(k)); }
+  for (const [k, after] of [['trade', '#s-trade > .top'], ['xtrade', '#xtQ'], ['strade', '#stQ'], ['l2', '#lPx'], ['stk', '#s-stk > .top']]) { const a = $(after); if (a && !$('#ch-' + k)) a.insertAdjacentHTML('afterend', chHtml(k)); }
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest && ev.target.closest('[data-chtf],[data-chtog],[data-chend],[data-chsave],[data-chsty]'); if (!t || !t.closest('.chc')) return; ev.preventDefault(); ev.stopPropagation();
     if (t.dataset.chend) { CH.off = 0; CH.sel = -1; return chPaint(); }
@@ -19288,9 +19319,32 @@ const usSolUsdc = () => XS.coins.SUSDC.mint;
 const usWN = (n, c) => (String(n).toLowerCase().includes(usNet(c).split(' ')[0].toLowerCase()) ? n : `${n} (${usNet(c)})`);
 const usStk = (k) => { const m = SOL_MINTS.mainnet[k] || (NS().solAdd || {})[k]; return m && m.stock ? m.stock : null; };   /* v2.46g: a tokenized stock's name, or null */
 const US_TZ = /^(America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Boise|Menominee|Puerto_Rico|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*)|Pacific\/(Honolulu|Guam|Saipan|Pago_Pago)|US\/.*)$/;
-function usStockGate() {   /* tokenized stocks are not offered to US persons (xStocks' own terms): a phone set to a US time zone is refused, others confirm once */
-  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  if (US_TZ.test(tz)) { toast('Tokenized stocks aren\'t offered in the United States or to US persons.', 7000); return false; }
+/* v2.50d (Jeff: "just copy it", Phantom's US screen): tokenized stocks are blocked by where the phone connects from, not its time zone.
+   Liquidfi's server looks the IP up in its own copy of DB-IP's country file and answers only "US or not" (US = states, DC and the
+   territories). A US IP gets Phantom's message; anywhere else confirms once that they're not a US person. If the region can't be
+   checked, nothing is offered. */
+const GEO = { at: 0, us: false, known: false, busy: null, err: '' };
+function geoCheck(force) {
+  if (!force && GEO.at && Date.now() - GEO.at < 600000) return Promise.resolve(GEO); if (GEO.busy) return GEO.busy;
+  const u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '');
+  GEO.busy = fetch(u + '/geo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(async (r) => { const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(r.status === 404 ? 'old server' : j.error || 'error'); Object.assign(GEO, { at: Date.now(), us: !!j.us, known: !!j.known, err: '' }); return GEO; })
+    .catch((e) => { GEO.at = 0; GEO.err = e.message === 'old server' ? 'old' : 'net'; return GEO; }).finally(() => { GEO.busy = null; });
+  return GEO.busy;
+}
+const geoBlocked = () => !!GEO.at && (GEO.us || !GEO.known);
+function geoBlockSheet() {
+  sheet(`<div style="width:64px;height:64px;border-radius:50%;background:#B9A8F5;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
+    <h2>Tokenized stocks unavailable</h2><div style="font-size:17px;line-height:1.4">${GEO.us ? 'Tokenized stocks are not available in your jurisdiction.' : "We couldn't confirm your region right now, so tokenized stocks aren't offered. Try again in a minute."}</div>
+    <button class="b-light big" data-act="closeSheet">Done</button>`);
+}
+function usStockGate() {   /* tokenized stocks are not offered to US persons (the issuers' terms) */
+  if (!GEO.at) {   /* not checked yet (or the check failed): check, then come back */
+    toast(GEO.err === 'old' ? 'The stop server needs the update (stopd 4.1) for the region check: run Update-Stops-On-Vultr.bat.' : 'Checking your region…', GEO.err === 'old' ? 8000 : 2500);
+    geoCheck(true).then((g) => { if (!g.at) { if (g.err !== 'old') toast("Couldn't check your region. Check your connection and try again.", 6000); return; } if (geoBlocked()) geoBlockSheet(); else if (!S.nonUS) usStockGate(); else toast('Region checked. Tap again to continue.'); });
+    return false; }
+  if (Date.now() - GEO.at > 600000) geoCheck().catch(() => {});   /* older than 10 min: refresh in the background (a trip into the US is caught on the next tap) */
+  if (geoBlocked()) { PXS.gate = false; geoBlockSheet(); return false; }
   if (S.nonUS) return true;
   sheet(`<h2>Tokenized stocks</h2><div class="mu" style="font-size:14.5px;line-height:1.45">These are tokens on Solana issued by Backed (xStocks) or Backpack Securities that track the price of a share or ETF. They are not the shares themselves and give no shareholder rights. They are <b>not offered in the United States or to US persons</b>, or where local law doesn't allow them.</div>
     <label style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="nonUsOk" style="margin-top:3px;width:22px;height:22px;min-height:0;flex:none;padding:0"> <span>I'm not a US person, I'm not in the United States, and tokenized stocks are allowed where I live.</span></label>
@@ -24934,7 +24988,7 @@ document.addEventListener('click', async (e) => {
     mnOk: () => switchMainnet(),
     editOk: () => editOk(t.dataset.id),
     addSym: () => symSearch('add'), ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
-    stkShow: () => { STK.show = t.dataset.v; stkPaint(); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => (STKT.mode === 'lim' ? skLimSheet('buy', SKL.c) : STKT.mode === 'stop' ? skStopSheet('buy', SKS.c) : stkTicket('buy')), stkSell: () => (STKT.mode === 'lim' ? skLimSheet('sell', SKL.c) : STKT.mode === 'stop' ? skStopSheet('sell', SKS.c) : stkTicket('sell')),
+    stkShow: () => { STK.show = t.dataset.v; stkPaint(); stkChart().catch(() => {}); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => (STKT.mode === 'lim' ? skLimSheet('buy', SKL.c) : STKT.mode === 'stop' ? skStopSheet('buy', SKS.c) : stkTicket('buy')), stkSell: () => (STKT.mode === 'lim' ? skLimSheet('sell', SKL.c) : STKT.mode === 'stop' ? skStopSheet('sell', SKS.c) : stkTicket('sell')),
     stkMode: () => { const sd = STKT.side || 'buy', c0 = STKT.mode === 'stop' ? SKS.c : STKT.mode === 'lim' ? SKL.c : (STKT.iss !== 'auto' ? STKT.iss : null); if (t.dataset.v === 'lim') skLimSheet(sd, c0 || SKL.c); else if (t.dataset.v === 'stop') skStopSheet(sd, c0 || SKS.c); else stkTicket(sd, c0 || 'auto'); },
     skSTok: () => { SKS.c = t.dataset.v; const tk = skTokOf(SKS.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skStopPaint(); }, skSKind: () => { SKS.kind = t.dataset.v; skStopPaint(); }, skSReview: () => skStopReview(t),
     skTok: () => { SKL.c = t.dataset.v; SKL.mfFree = null; const tk = skTokOf(SKL.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skLimPaint(); skLimLoad(); },
@@ -25171,8 +25225,8 @@ const pxCoinsAll = () => PX_MKT.slice();
 /* v2.49i (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
    Same rule as trading them: not for US persons (US time zone refused, others confirm once). */
 const pxStocks = () => Object.entries(SOL_MINTS.mainnet).filter(([, v]) => v.stock).map(([m, v]) => ({ m, c: v.c, n: v.stock }));
-const pxStockTz = () => { try { return US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return false; } };
-const pxStockOk = () => !!S.nonUS && !pxStockTz();
+const pxStockTz = () => geoBlocked();   /* v2.50d: by region (IP), not time zone */
+const pxStockOk = () => !!S.nonUS && !!GEO.at && !geoBlocked();
 const pxKey = (t) => t.m || t.c;   /* select value: the coin, or the stock's mint */
 async function pxSync() {
   const P = pxCfg(); if (!S.push.on || !S.stopUrl || !S.push.pid) return false;
@@ -25185,6 +25239,7 @@ async function pxSync() {
 const pxFmt = (v) => { v = +v; if (v >= 10) return '$' + fx(v, 2); let x = v >= 1 ? v.toFixed(4) : String(+v.toPrecision(4)); if (!x.includes('.')) x += '.00'; x = x.replace(/(\.\d\d\d*?)0+$/, '$1'); if (x.split('.')[1].length < 2) x += '0'; return '$' + x; };
 const pxAgo = (t) => { const m = Math.round((Date.now() / 1000 - t) / 60); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
 async function pxSheet(coin) {
+  geoCheck().catch(() => {});   /* v2.50d: stock alerts follow the region check */
   const P = pxCfg(), on = S.push && S.push.on;
   if (!on) {
     return sheet(`<h2>Price alerts</h2><div class="mu" style="font-size:14.5px">Get a notification when XLM, XRP or SOL moves 5% in a day, or when a price you pick is reached. Turn on notifications for this phone first.</div>
