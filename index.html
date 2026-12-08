@@ -25,8 +25,8 @@ body.gr{--buy:#3FB87F;--sell:#FF8A80}
 .erows{padding:2px 14px;gap:0}.erow{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--bd)}.erow:first-child{border-top:0}
 .enm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.enm b{font-size:15.5px}.enm>span{font-size:12.5px}.ert{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}.ert span{font-size:12.5px}
 .erow .wic,.eidle .wic{margin-right:0;top:0;flex:none}.epair{position:relative;width:40px;height:32px;flex:none}.epair .wic{position:absolute;width:24px;height:24px;margin:0;top:0;left:0}.epair .wic+.wic{left:14px;top:9px;box-shadow:0 0 0 2px var(--s1)}
-.etag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}.etag.lo{background:#12382a;color:var(--grn)}.etag.md{background:#3a2e12;color:var(--amb)}
-.eidle{gap:10px;border-style:dashed}.eopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:13.5px;padding:6px}
+.etag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}.etag.lo{background:#12382a;color:var(--grn)}.etag.md{background:#3a2e12;color:var(--amb)}.etag.eu{background:#1B2547;color:#9DB8FF}
+.eidle{gap:10px;border-style:dashed}.eh .erow{padding:13px 0}.eh .erow>.wic{width:32px;height:32px;margin-right:8px}.eh .epair{width:40px;height:34px}.eh .epair .wic{width:26px;height:26px}.eh .epair .wic+.wic{left:14px;top:9px}.eh .ert .grn{font-size:13px}.eh .enm b{font-size:16px}.eh .ert b{font-size:19px}.eh .etag{font-size:11.5px;border-radius:99px;padding:2px 8px;margin-left:6px}.eadv2{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#16294a,#0f1a2e);border:1px solid #2b4a7a}.eadv2>.r{display:flex;gap:12px;flex-direction:row;align-items:center;justify-content:flex-start}.eadv2 .eadvlogo{width:44px;height:auto;flex:none}.eadv2 .enm b{font-size:18px}.eadv2 .enm{display:flex;flex-direction:column;gap:2px}.eopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:13.5px;padding:6px}
 .eadv{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#16294a,#0f1a2e);border:1px solid #2b4a7a}.eadv .enm b{font-size:17px}.eadv .enm>span:nth-child(2){font-size:14px;color:#9cc0ff}.eadvlogo{width:64px;height:64px;object-fit:contain;flex:none}.eadv{padding:16px 14px}
 .ktop{display:flex;justify-content:space-between;align-items:center;gap:6px}.kx{font-size:11px;font-weight:800;color:var(--amb);border:1px solid #5A4520;border-radius:6px;padding:1px 6px}
 .krow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.75fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.75fr) minmax(0,.7fr);gap:0 4px;align-items:center;padding:5px 0;font-size:15px;border-top:1px solid var(--bd);cursor:pointer}.krow.kh{cursor:default;color:var(--mu);font-size:12.5px;border-top:0}
@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50f</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50h</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -666,16 +666,17 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 </section>
 
 <section class="scr" id="s-earn">
-  <div class="top" id="eTopHome"><div><h1>Earn</h1><span class="mu" style="font-size:13px">Interest from lending and fees from pools. Your coins stay in your own wallets.</span></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
+  <div class="top" id="eTopHome"><div><h1>Earn</h1></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
   <div class="top" id="eTopChain" style="display:none"><div class="l"><button class="ico back" data-act="earnHome" aria-label="Back">‹</button><h2 id="eChainT">Stellar pools</h2></div><button class="ico" data-act="earnRefresh" aria-label="Refresh">↻</button></div>
   <div id="eHome" style="display:flex;flex-direction:column;gap:12px">
     <div class="card etot" id="eTotAll" data-act="earnSum" data-ch="all" style="flex-direction:column;align-items:stretch;gap:4px"></div>
-    <div id="eMine" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div id="eIdle" style="display:flex;flex-direction:column;gap:10px"></div>
-    <button class="b-light big" data-act="earnView" data-v="all">See all ways to earn ›</button>
+    <div class="ustabs" id="eTabs"></div>
+    <div id="eList2" style="display:flex;flex-direction:column;gap:10px"></div>
     <button class="b-out ebtn" id="eGoBl" data-act="earnView" data-v="bl"><span><b>Lend on Stellar</b><span class="mu ebs" id="eSubBl">Interest on USDC or EURC · Blend</span></span><span class="mu">›</span></button>
-    <button class="eadv" data-act="advForm" data-src="Earn"><img class="eadvlogo" alt="Liquidfi"><span class="enm"><b>Customized Portfolios</b><span>Talk to our Wealth Advisors</span><span class="mu" style="font-size:11.5px">Through Treveri Capital LLC, a California registered investment adviser</span></span><span style="font-size:22px">›</span></button>
-    <div class="mu" style="font-size:13px;line-height:1.45">Pools pay you a share of the fees traders pay them; lending pays interest from borrowers. What you put in stays in your own wallet, and you can take it out any time. No Liquidfi fee on pools. Lending on Solana: Liquidfi's fee is 0.25% once, when you put money in, paid in SOL.</div>
+    <div class="eadv2"><div class="r" style="justify-content:flex-start;gap:12px"><img class="eadvlogo" alt="Liquidfi"><span class="enm"><b>Customized Portfolios</b><span class="mu" style="font-size:13.5px">Portfolios built around your goals</span></span></div>
+      <button class="b-light big" data-act="advForm" data-src="Earn">Talk to our Wealth Advisors</button>
+      <div class="mu" style="font-size:11.5px;line-height:1.4">Through Treveri Capital LLC, a California registered investment adviser. Pools and lending in this app are self-directed and are not advice from Treveri Capital.</div></div>
+    <div class="mu" style="font-size:12.5px;line-height:1.45;text-align:center">Rates are the last 7 days, as a yearly rate. They go up and down. Your coins stay in your own wallets. No Liquidfi fee on pools; lending on Solana: 0.25% once, in SOL.</div>
   </div>
   <div id="eAll" style="display:none;flex-direction:column;gap:10px"></div>
   <div id="eSt" style="display:none;flex-direction:column;gap:12px">
@@ -727,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50f</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50h</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -760,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50f · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50h · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -15627,7 +15628,7 @@ async function xstArm(o, C, a) {
   try {
     tPendSet(p, 'Setting up…', 'mu', `reserving ${a.nT} ledger ticket${a.nT > 1 ? 's' : ''}`);
     const r = await xrSubmit(o, { TransactionType: 'TicketCreate', TicketCount: a.nT }, a.drops);
-    if (r.state !== 'ok') return tPendSet(p, 'Not placed', 'red', r.state === 'failed' ? xrErr(r.code) + ' Only the network fee was charged.' : 'The ticket request did not confirm. Nothing was armed.', true);
+    if (r.state !== 'ok') return tPendSet(p, 'Not placed', 'red', r.state === 'failed' ? xrErr(r.code) + ' Only the network fee was charged.' : 'The ticket request did not confirm. No stop was placed.', true);
     for (const n of (r.meta || {}).AffectedNodes || []) { const v = n.CreatedNode; if (v && v.LedgerEntryType === 'Ticket' && (v.NewFields || {}).Account === me) tickets.push(+v.NewFields.TicketSequence); }
     tickets.sort((x, y) => x - y);
     if (tickets.length < a.nT) return tPendSet(p, 'Not placed', 'red', "Couldn't read the new tickets. Check the wallet page.", true);
@@ -15642,7 +15643,7 @@ async function xstArm(o, C, a) {
     let j; for (let i = 0; ; i++) { try { j = await stopApi('/xrp/arm', armBody); break; } catch (e) { if (i >= 3 || !/not on the ledger yet|reach the XRP Ledger/.test(e.message || '')) throw e; await sleep(4000); } }   /* a server a ledger behind may not see the new tickets yet */
     xstAll().push({ id: j.id, token: j.token, addr: me, net: S.net, side: a.side, q: a.q, stop: a.st, lim: a.lim, kind: a.kind, tok: C.tok, k: C.k, tickets, fee: a.lf, st: 'armed', at: Date.now(), until, lls }); saveS();
     pushOffer();
-    tPendSet(p, '✓ Stop armed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} if XRP-USD ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.st.toFixed(4)} · ends ${xstEnds(until)} · ${m2(a.nT * (XRSV || { inc: 0.2 }).inc)} XRP set aside`, true);
+    tPendSet(p, '✓ Stop placed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} if XRP-USD ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.st.toFixed(4)} · ends ${xstEnds(until)} · ${m2(a.nT * (XRSV || { inc: 0.2 }).inc)} XRP set aside`, true);
   } catch (e) {
     tPendSet(p, 'Not placed', 'red', (e && e.message ? e.message : String(e)) + (tickets.length ? ' Releasing the tickets…' : ''), true);
     if (tickets.length) xstUseTickets(o, tickets).then(({ n }) => toast(n ? `Released ${n} ticket${n > 1 ? 's' : ''}: the reserve is back.` : 'Could not release the tickets now. Use Release on the stop later.', 7000));
@@ -16331,7 +16332,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50f';
+const APP_VER = 'v2.50h';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17281,7 +17282,7 @@ async function skStopArm(o, t, a) {
     const j = await stopApi('/solstop/arm', { net: 'mainnet', wallet: me, side: a.side, q: 'USDC', kind: a.kind, amount: a.amt, stop: a.stop, limit: a.lim, end_at: Math.floor(a.until / 1000), nonce, nonce2, txs, m: t.mint });
     sstAll().push({ id: j.id, token: j.token, addr: me, side: a.side, q: a.amt, quote: 'USDC', stop: a.stop, lim: a.lim, kind: a.kind, nonce, nonce2, seed, st: 'armed', at: Date.now(), until: a.until, jup: !J.err, m: t.mint, sym: t.c }); saveS();
     nonce = nonce2 = null; skStopPaintCards();
-    tPendSet(p, '✓ Stop armed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} ${t.c} if ${STK_STOPTK[t.c] || t.c} ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.stop.toFixed(2)} · ends ${xstEnds(a.until)}${J.err ? ' · Manifest only' : B.err ? ' · Jupiter only' : ''}`, true);
+    tPendSet(p, '✓ Stop placed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} ${t.c} if ${STK_STOPTK[t.c] || t.c} ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.stop.toFixed(2)} · ends ${xstEnds(a.until)}${J.err ? ' · Manifest only' : B.err ? ' · Jupiter only' : ''}`, true);
   } catch (e) {
     tPendSet(p, 'Not placed', 'red', (e && e.message ? e.message : String(e)) + (nonce ? ' Closing its nonce accounts…' : ''), true);
     if (nonce) sstClose(o, nonce, nonce2).then((ok) => { if (ok) toast('Closed the stop\'s nonce accounts: its SOL is back.'); }).catch(() => {});
@@ -18036,7 +18037,7 @@ async function sstArm(o, a) {
     const j = await stopApi('/solstop/arm', { net: 'mainnet', wallet: me, side: a.side, q: a.q, kind: a.kind, amount: a.amt, stop: a.stop, limit: a.lim, end_at: Math.floor(a.until / 1000), nonce, nonce2, txs });
     sstAll().push({ id: j.id, token: j.token, addr: me, side: a.side, q: a.amt, quote: a.q, stop: a.stop, lim: a.lim, kind: a.kind, nonce, nonce2, seed, st: 'armed', at: Date.now(), until: a.until, jup: !J.err }); saveS();
     nonce = nonce2 = null; sstPaint();
-    tPendSet(p, '✓ Stop armed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} if SOL-USD ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.stop.toFixed(2)} · ends ${xstEnds(a.until)}${J.err ? ' · Manifest only (no Jupiter route now)' : ''}`, true);
+    tPendSet(p, '✓ Stop placed', 'grn', `${a.side === 'sell' ? 'sells' : 'buys'} if SOL-USD ${a.side === 'sell' ? 'falls' : 'rises'} to ${a.stop.toFixed(2)} · ends ${xstEnds(a.until)}${J.err ? ' · Manifest only (no Jupiter route now)' : ''}`, true);
   } catch (e) {
     tPendSet(p, 'Not placed', 'red', (e && e.message ? e.message : String(e)) + (nonce ? ' Closing its nonce accounts…' : ''), true);
     if (nonce) sstClose(o, nonce, nonce2).then((ok) => { if (ok) toast('Closed the stop\'s nonce accounts: its SOL is back.'); }).catch(() => {});
@@ -20094,8 +20095,8 @@ function earnSol() {
 let SOLBACK = 'bots';
 
 /* ---------- v2.49l Earn home (Jeff: "lets make Earn better"): what you're earning in, idle coins with one-tap options, one list of every way to earn ---------- */
-const EALL = { type: 'all', net: 'all', small: false };
-const ERISK_TAG = { stable: ['Dollar coins', 'lo'], eur: ['Euro rate', 'md'], vol: ['Price moves', 'md'], lend: ['Dollar coin', 'lo'], lendeur: ['Euro rate', 'md'] };
+const EALL = { type: 'all', net: 'all', small: false }, EHOME = { f: 'all' };
+const ERISK_TAG = { stable: ['Dollar', 'lo'], eur: ['Euro', 'eu'], vol: ['Moves', 'md'], lend: ['Dollar', 'lo'], lendeur: ['Euro', 'eu'] };
 const eBig = (v) => (v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : '$' + fx(v, 0));
 const eTag = (r) => { const t = ERISK_TAG[r]; return t ? `<span class="etag ${t[1]}">${t[0]}</span>` : ''; };
 const ePair = (c, a, b) => `<span class="epair">${cic(usCoinName(c, a))}${cic(usCoinName(c, b))}</span>`;
@@ -20118,35 +20119,27 @@ function earnHomePaint(L, XL) {
   for (const w of L) { const a = ACC[w.addr]; if (!a) continue;
     for (const p of earnPools()) { const c = POOLC[p.id] || {}, b = a.balances.find((x) => x.asset_type === 'liquidity_pool_shares' && x.liquidity_pool_id === p.id), sh = b ? +b.balance : 0;
       if (!(sh > 0) || !(c.shares > 0)) continue; const now = sh / c.shares * c.tvl, E = ((EPL[w.addr]) || { pools: {} }).pools[p.id];
-      mine.push({ ico: ePair('st', p.a, p.b), name: p.name, sub: `Stellar pool · ${w.name}`, now, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: c.apr, act: `data-act="earnPos" data-ch="st" data-w="${w.addr}" data-k="${p.id}"` }); } }
+      mine.push({ ico: ePair('st', p.a, p.b), name: p.name, sub: `Stellar pool · ${w.name}`, now, wk: 'st:' + p.id, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: c.apr, act: `data-act="earnPos" data-ch="st" data-w="${w.addr}" data-k="${p.id}"` }); } }
   for (const w of XL) { const d = XRA[w.addr]; if (!d) continue;
     for (const xp of xrPools()) { const A = XAM(xp.key), lp = xrLpOf(d, A); if (!(lp > 0) || !(A.lp > 0)) continue; const now = lp / A.lp * A.tvl, E = ((XPL[w.addr]) || { pools: {} }).pools[xp.key];
-      mine.push({ ico: ePair('xr', 'XRP', xp.key), name: xp.name, sub: `XRP Ledger pool · ${w.name}`, now, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: A.apr, act: `data-act="earnPos" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}"` }); } }
+      mine.push({ ico: ePair('xr', 'XRP', xp.key), name: xp.name, sub: `XRP Ledger pool · ${w.name}`, now, wk: 'xr:' + xp.key, pl: E && E.in > 0 ? now + E.out - E.in : null, apr: A.apr, act: `data-act="earnPos" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}"` }); } }
   for (const x of earnLendList()) { const t = (JLT || []).find((y) => x.k.endsWith(':' + y.address));
-    mine.push({ ico: t ? usIco('so', t.assetAddress) : cic(x.sym), name: x.sym + ' lending', sub: `Solana · Jupiter Lend · ${x.name}`, now: x.usd, pl: x.all != null ? x.all : null, apr: x.apy, act: `data-act="earnSolW" data-addr="${x.addr}"` }); }
+    mine.push({ wk: t ? 'so:' + t.address : null, ico: t ? usIco('so', t.assetAddress) : cic(x.sym), name: x.sym + ' lending', sub: `Solana · Jupiter Lend · ${x.name}`, now: x.usd, pl: x.all != null ? x.all : null, apr: x.apy, act: `data-act="earnSolW" data-addr="${x.addr}"` }); }
   mine.sort((a, b) => b.now - a.now);
   const row = (r) => `<button class="erow" ${r.act}>${r.ico}<span class="enm"><b>${esc(r.name)}</b><span class="mu">${esc(r.sub)}</span></span><span class="ert"><b class="mono">$${fxv(r.now)}</b><span class="mono ${r.pl == null ? 'mu' : r.pl >= 0 ? 'grn' : 'red'}">${r.pl != null ? (r.pl >= 0 ? '+' : '−') + '$' + fxd(r.pl) + ' · ' : ''}${pctY(r.apr)}</span></span></button>`;
-  $('#eMine').innerHTML = mine.length ? `<div class="elbl">Your earnings</div><div class="card erows">${mine.map(row).join('')}</div>` : '';
-  /* Put idle coins to work: coins sitting in a wallet that one of the options on the SAME network takes (no network hop) */
-  const MIN = 10, top2 = (L2) => L2.filter((x) => x.apr != null).sort((a, b) => b.apr - a.apr).slice(0, 2);
-  for (const w of L) { const a = ACC[w.addr]; if (!a) continue;
-    for (const k of ['XLM', ...a.balances.filter((b) => b.asset_type !== 'native' && b.asset_type !== 'liquidity_pool_shares' && !isNFT(b) && +b.balance > 0).map(akey)]) {
-      const P = earnPools().filter((p) => p.a === k || p.b === k); if (!P.length) continue;
-      const amt = k === 'XLM' ? Math.max(0, swapAvail(a, 'XLM') - 1.5) : swapAvail(a, k), usd = eUsdSt(k, amt); if (!(usd >= MIN)) continue;
-      const opts = top2(P.map((p) => ({ name: p.name + ' pool', apr: (POOLC[p.id] || {}).apr, act: `data-act="earnIdle" data-ch="st" data-w="${w.addr}" data-k="${p.id}" data-use="${esc(k)}"` })));
-      if (opts.length) idle.push({ usd, ico: usIco('st', k), t: `${m2(amt)} ${kName(k)} sitting idle`, sub: `Stellar · ${w.name}`, opts }); } }
-  for (const w of XL) { const d = XRA[w.addr]; if (!d || !d.a) continue; const px = (XAM('rl').px || XAM('uc').px || 0);
-    const xv = Math.max(0, xrSpend(d) - 0.25); if (px > 0 && xv * px >= MIN) { const opts = top2(xrPools().map((xp) => ({ name: xp.name + ' pool', apr: XAM(xp.key).apr, act: `data-act="earnIdle" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}" data-use="XRP"` })));
-      if (opts.length) idle.push({ usd: xv * px, ico: usIco('xr', 'XRP'), t: `${m2(xv)} XRP sitting idle`, sub: `XRP Ledger · ${w.name}`, opts }); }
-    for (const xp of xrPools()) { const tb = xrTok(d, xp); if (!(tb >= MIN) || XAM(xp.key).apr == null) continue;
-      idle.push({ usd: tb, ico: usIco('xr', xp.key), t: `${m2(tb)} ${xp.tok} sitting idle`, sub: `XRP Ledger · ${w.name}`, opts: [{ name: xp.name + ' pool', apr: XAM(xp.key).apr, act: `data-act="earnIdle" data-ch="xr" data-w="${w.addr}" data-k="${xp.key}" data-use="${xp.tok}"` }] }); } }
-  if (solNet() === 'mainnet' && JLT) for (const w of solList()) { const d = SOLA[w.addr]; if (!d) continue;
-    for (const tk of d.toks || []) { const t = JLT.find((y) => y.assetAddress === tk.mint && JL_SHOW.includes(y.asset && y.asset.symbol)); if (!t) continue;
-      const usd = tk.amt * (+(t.asset || {}).price || 0); if (!(usd >= MIN)) continue;
-      idle.push({ usd, ico: usIco('so', tk.mint), t: `${m2(tk.amt)} ${t.asset.symbol} sitting idle`, sub: `Solana · ${w.name}`, opts: [{ name: 'Lend ' + t.asset.symbol, apr: jlApy(t) / 100, act: `data-act="earnIdle" data-ch="so" data-w="${w.addr}" data-k="${t.address}"` }] }); } }
-  idle.sort((a, b) => b.usd - a.usd);
-  $('#eIdle').innerHTML = idle.length ? `<div class="elbl">Put idle coins to work</div>` + idle.slice(0, 4).map((x) => `<div class="card eidle"><div class="r" style="justify-content:flex-start">${x.ico}<span class="enm"><b>${esc(x.t)}</b><span class="mu">${esc(x.sub)}</span></span></div>
-    <div class="g2">${x.opts.map((o) => `<button class="b-out eopt" ${o.act}><span>${esc(o.name)}</span><span class="grn mono">${pctY(o.apr)}</span></button>`).join('')}</div></div>`).join('') : '';
+  /* v2.50h (Jeff: "Simple looks cleaner"): one list. Tabs All / Lending / Pools / Mine; a row you're in shows "$X in" in green */
+  const held = {}; for (const r of mine) { const k = r.wk; if (k) { const h = held[k] || (held[k] = { usd: 0, n: 0, act: r.act }); h.usd += r.now; h.n++; } }
+  const f = EHOME.f, by = (a, b) => (b.apr == null ? -1 : b.apr) - (a.apr == null ? -1 : a.apr);
+  $('#eTabs').innerHTML = [['all', 'All'], ['lend', 'Lending'], ['pool', 'Pools'], ['mine', 'Mine']].map(([v, n]) => `<button data-act="earnTab" data-v="${v}" class="${f === v ? 'on' : ''}">${n}${v === 'mine' && mine.length ? ' · ' + mine.length : ''}</button>`).join('');
+  const wname = (x) => (x.kind === 'pool' ? x.name.replace(' / ', ' + ') + ' pool' : x.name);
+  const wrow = (x) => { const h = held[x.ch + ':' + x.id], act = h && h.n === 1 ? h.act : x.act;
+    return `<button class="erow" ${act}>${x.ico}<span class="enm"><b>${esc(wname(x))}</b><span class="mu">${esc(x.sub)}${eTag(x.risk)}</span></span><span class="ert"><b class="mono">${pctY(x.apr)}</b>${h ? `<span class="grn mono">$${fxv(h.usd)} in</span>` : '<span class="mu">APY</span>'}</span></button>`; };
+  let body;
+  if (f === 'mine') body = mine.length ? `<div class="card erows">${mine.map(row).join('')}</div>` : `<div class="card"><span class="mu">You're not earning in anything yet. Tap All and pick one to start.</span></div>`;
+  else { const sel = ways.filter((x) => f === 'all' || x.kind === f), big = sel.filter((x) => !(x.tvl < 1000) || held[x.ch + ':' + x.id]), sm = sel.filter((x) => x.tvl < 1000 && !held[x.ch + ':' + x.id]);
+    body = (big.length ? `<div class="card erows">${big.sort(by).map(wrow).join('')}</div>` : `<div class="card"><span class="mu">${ways.length ? 'Nothing here right now.' : 'Loading rates…'}</span></div>`)
+      + (sm.length ? `<button class="b-out" data-act="earnAllSmall" style="font-size:14px;min-height:40px">${EALL.small ? 'Hide' : 'Show'} small pools (${sm.length}, under $1,000) ${EALL.small ? '▴' : '▾'}</button>${EALL.small ? `<div class="card erows">${sm.sort(by).map(wrow).join('')}</div>` : ''}` : ''); }
+  $('#eList2').innerHTML = body; $('#eHome').classList.add('eh');
   if (EARN_VIEW === 'all') earnAllPaint(ways);
 }
 function earnAllPaint(ways) {
@@ -20234,8 +20227,8 @@ async function drawEarn() {
     });
     $('#eXList').innerHTML = group(xitems, 'xr');
     { const SL = solNet() === 'mainnet' ? +EARNSOL.tot || 0 : 0, T = { v: TS.v + TX.v + SL, pl: TS.pl + TX.pl, has: TS.has || TX.has }, el = $('#eTotAll'), wait = !settled && (TS.wait || TX.wait || (earnAddr && ACC[earnAddr] === undefined) || (earnXr && XRA[earnXr] === undefined)), stuck = settled && (TS.wait || TX.wait);
-      el.innerHTML = `<div class="r" style="align-items:baseline;gap:10px;flex-wrap:wrap"><span class="mu" style="font-size:14px">${SL > 0.005 ? 'Earning' : 'In pools'}</span><b class="mono" style="font-size:25px">$${T.v >= 0.01 ? fxv(T.v) : '0.00'}</b>${T.has ? `<span class="mono ${T.pl >= 0 ? 'grn' : 'red'}" style="font-size:15px">${T.pl >= 0 ? '+' : '−'}$${fxd(T.pl)} P/L</span>` : ''}<span class="mu" style="margin-left:auto;font-size:19px">›</span></div>`
-        + `<div class="mu" style="font-size:13.5px">${T.v > 0 ? [TS.v > 0 ? `Stellar $${fxv(TS.v)}` : '', TX.v > 0 ? `XRP Ledger $${fxv(TX.v)}` : '', SL > 0.005 ? `Solana lending $${fxv(SL)}` : ''].filter(Boolean).join(' · ') + ' · tap for details' + (wait ? ' · loading…' : stuck ? ' · some pools didn\'t load, tap ↻' : '') : wait ? 'Loading your pools…' : stuck ? 'Couldn\'t load your pools right now. Tap ↻ to try again.' : 'Nothing in pools yet. Pick a chain below to start earning.'}</div>`;
+      el.innerHTML = `<div class="r" style="align-items:baseline;gap:10px;flex-wrap:wrap"><b class="mono" style="font-size:32px;letter-spacing:-.5px">$${T.v >= 0.01 ? fxv(T.v) : '0.00'}</b>${T.has ? `<span class="mono ${T.pl >= 0 ? 'grn' : 'red'}" style="font-size:15px">${T.pl >= 0 ? '+' : '−'}$${fxd(T.pl)} P/L</span>` : ''}<span class="mu" style="margin-left:auto;font-size:19px">›</span></div>`
+        + `<div class="mu" style="font-size:13.5px">${T.v > 0 ? [TS.v > 0 ? `Stellar $${fxv(TS.v)}` : '', TX.v > 0 ? `XRP Ledger $${fxv(TX.v)}` : '', SL > 0.005 ? `Solana lending $${fxv(SL)}` : ''].filter(Boolean).join(' · ') + ' · tap for details' + (wait ? ' · loading…' : stuck ? ' · some pools didn\'t load, tap ↻' : '') : wait ? 'Loading your pools…' : stuck ? 'Couldn\'t load your pools right now. Tap ↻ to try again.' : 'Nothing earning yet. Pick one below to start.'}</div>`;
       const n = (it) => it.filter((x) => x.held).length, sub = (it, v, dflt) => (n(it) ? `You're in ${n(it)} pool${n(it) === 1 ? '' : 's'}${v > 0 ? ' · $' + fxv(v) : ''}` : dflt);
       void sub; }
     try { earnHomePaint(L, XL.map((w) => ({ addr: w.addr, name: w.name }))); } catch (e) { console.warn('earn home', e); }
@@ -23839,13 +23832,13 @@ async function stopReview(q, a, kp) {
       Object.assign(hlpReg()[ha], { sid: r.id, exp: end.getTime() }); saveS(); hh = null;
       let oldNote = '';
       if (RP) {   // the new stop is armed: now cancel the old one
-        tPendSet(pnd, 'Cancelling old…', 'mu', 'new stop armed · cancelling the old one');
+        tPendSet(pnd, 'Cancelling old…', 'mu', 'new stop placed · cancelling the old one');
         try { await stopCancelId(RP.id, w); oldNote = ' · old stop cancelled'; }
         catch (e) { oldNote = ` · old stop NOT cancelled (${niceErr(e)}): cancel it in Open orders`; }
       }
       stopList(w).then(() => STOP_PAINT && STOP_PAINT()).catch(() => {});
       pushOffer();
-      tPendSet(pnd, RP ? (oldNote.includes('NOT') ? '✓ New stop armed' : '✓ Stop replaced') : '✓ Stop armed', oldNote.includes('NOT') ? 'amb' : 'grn', `${feed === 'trades3' ? `waits for 3 trades of 1+ ${nB} at ${p4(st)} or ${sell ? 'lower' : 'higher'}` : `waits for ${FEEDN[feed]} to ${sell ? 'fall' : 'rise'} to ${p4(st)}`} · 1.01 XLM in its clerk until it ends${oldNote}`, true);
+      tPendSet(pnd, RP ? (oldNote.includes('NOT') ? '✓ New stop placed' : '✓ Stop replaced') : '✓ Stop placed', oldNote.includes('NOT') ? 'amb' : 'grn', `${feed === 'trades3' ? `waits for 3 trades of 1+ ${nB} at ${p4(st)} or ${sell ? 'lower' : 'higher'}` : `waits for ${FEEDN[feed]} to ${sell ? 'fall' : 'rise'} to ${p4(st)}`} · 1.01 XLM in its clerk until it ends${oldNote}`, true);
     } catch (e) {
       let why = niceErr(e);
       if (hh) { try { if ((await helperClose(tradeAddr, hh)) === 'closed') why += ' Its clerk was closed, so the 1.01 XLM is back.'; } catch (x) { why += ' Its clerk will be closed and the XLM returned next time you open Trade.'; } }
@@ -24799,7 +24792,7 @@ document.addEventListener('click', async (e) => {
     earnView: () => earnOpenView(t.dataset.v === 'xr' ? 'xr' : t.dataset.v === 'bl' ? 'bl' : t.dataset.v === 'all' ? 'all' : 'st'),
     earnPos: () => { if (t.dataset.ch === 'st') earnAddr = t.dataset.w; else earnXr = t.dataset.w; earnPoolSheet(t.dataset.ch, t.dataset.k); },
     earnIdle: () => earnIdleGo(t.dataset.ch, t.dataset.w, t.dataset.k, t.dataset.use),
-    earnAllF: () => { EALL[t.dataset.f] = t.dataset.v; earnAllPaint(); }, earnAllSmall: () => { EALL.small = !EALL.small; earnAllPaint(); },
+    earnAllF: () => { EALL[t.dataset.f] = t.dataset.v; earnAllPaint(); }, earnAllSmall: () => { EALL.small = !EALL.small; if (EARN_VIEW === 'all') earnAllPaint(); else if (EARN_PAINT) EARN_PAINT(); }, earnTab: () => { EHOME.f = t.dataset.v; if (EARN_PAINT) EARN_PAINT(); },
     blLend: () => blSheet('lend', t.dataset.a), blWd: () => blSheet('wd', t.dataset.a), blGo: () => blGo(t), blMax: () => blMax(),
     earnHome: () => { for (let i = NAV.length - 1; i >= 0; i--) { if (NAV[i].t === 'earnv') { NAV[i].t = 'dead'; break; } if (NAV[i].t !== 'dead') break; } /* the chain-view step (under any closed sheets) is done: the next Back skips it */ EARN_VIEW = 'home'; drawEarn(); window.scrollTo(0, 0); },
     earnSmall: () => { EARN_SMALL[t.dataset.ch] = !EARN_SMALL[t.dataset.ch]; drawEarn(); }, earnSum: () => earnSum(t.dataset.ch), earnSolGo: () => earnSolOpen(t.dataset.addr), earnPool: () => earnPoolSheet(t.dataset.ch, t.dataset.k),
