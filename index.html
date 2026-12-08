@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50h</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50j</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50h</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50j</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50h · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50j · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13856,6 +13856,20 @@ const PARSE = {
   bn: { pb: (j) => [j.bids.map((x) => [+x[0], +x[1]]), j.asks.map((x) => [+x[0], +x[1]])], pt: (j) => j.map((t) => ({ t: t.time, px: +t.price, x: +t.qty, buy: !t.isBuyerMaker })).reverse(), pk: (j) => ({ b: +j.bidPrice, a: +j.askPrice, l: 0, lt: 0 }) },
 };
 const getJ = (u) => fetch(u, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+/* v2.50i (Jeff: chart "Failed to fetch"): GeckoTerminal's free API rate-limits each connection, and its "too many" reply has no CORS header, so
+   the browser only says "Failed to fetch". Every GeckoTerminal call goes through this one queue: one call at a time, 2.5 s apart; after a
+   refusal, nothing for 60 s (each refusal restarts the wait). */
+const GTQ = { last: 0, until: 0, chain: Promise.resolve() };
+function gtGet(u) {
+  const run = async () => {
+    if (Date.now() < GTQ.until) throw new Error('busy');
+    const w = GTQ.last + 2500 - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w));
+    GTQ.last = Date.now();
+    let r; try { r = await fetch(u, { cache: 'no-store' }); } catch (e) { GTQ.until = Date.now() + 60000; throw new Error('busy'); }
+    if (r.status === 429) { GTQ.until = Date.now() + 60000; throw new Error('busy'); }
+    if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+  const p = GTQ.chain.then(run, run); GTQ.chain = p.catch(() => {}); return p;
+}
 function watch() { if (!S.watch || !Array.isArray(S.watch)) S.watch = [{ b: 'XLM', q: 'USDC' }]; return S.watch; }
 const Q = {};   // quotes for the grid, by symbol: {b, a, l, lt, src, err}
 const L2 = { sym: null, ven: 'all', d: {} };   // Level 2 data by market
@@ -16332,7 +16346,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50h';
+const APP_VER = 'v2.50j';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16789,9 +16803,14 @@ async function stkLoadMf() {   /* v2.50b: one read per token's Manifest market (
   }
 }
 /* the two busiest GeckoTerminal pools of one token (24h volume), kept 5 min: time & sales and the chart */
+const STK_PP = {};
 async function stkPools(t) {
   const c = STK.pools[t.mint]; if (c && Date.now() - c.at < 300000) return c;
-  return (STK.pools[t.mint] = { at: Date.now(), list: ((await getJ(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${t.mint}/pools?page=1`)).data || []).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0) })).sort((a, b) => b.vol - a.vol).slice(0, 2) });
+  if (STK_PP[t.mint]) return STK_PP[t.mint];
+  return (STK_PP[t.mint] = stkPools0(t).finally(() => { delete STK_PP[t.mint]; }));
+}
+async function stkPools0(t) {
+  return (STK.pools[t.mint] = { at: Date.now(), list: ((await gtGet(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${t.mint}/pools?page=1`)).data || []).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0) })).sort((a, b) => b.vol - a.vol).slice(0, 2) });
 }
 /* v2.50f the chart: the token picked in Show (All / Manifest = the one with the most volume), its busiest pool */
 async function stkChart() {
@@ -16804,21 +16823,23 @@ async function stkChart() {
 }
 /* time & sales: the two busiest pools of each issuer (GeckoTerminal's free feed), newest first */
 async function stkLoadSales() {
-  const all = [];
-  for (const t of stkToks(STK.name)) {
+  const all = [], nm = STK.name;
+  for (const t of stkToks(nm)) {
     try {
       const P = await stkPools(t);
-      const R = await Promise.all(P.list.map((p) => getJ(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
+      const R = await Promise.all(P.list.slice(0, 1).map((p) => gtGet(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
       for (const x of R) { if (!x) continue; for (const a of (x.j.data || []).map((d) => d.attributes).filter((a) => !a.is_anomalous).slice(0, 15)) {
         const buy = a.to_token_address === t.mint, kk = solK(t.mint), sh = +(buy ? a.to_token_amount : a.from_token_amount) * kk, px = +(buy ? a.price_to_in_usd : a.price_from_in_usd) / kk;   /* v2.50b: tokens → shares */
         if (sh > 0 && px > 0) all.push({ t: Date.parse(a.block_timestamp), c: t.c, sh, px, buy, v: stkV(x.p.dex), h: a.tx_hash }); } }
     } catch (e) {}
   }
+  if (STK.name !== nm) return;   /* switched to another stock meanwhile */
   const seen = new Set(); STK.sales = all.sort((a, b) => b.t - a.t).filter((s) => (seen.has(s.h + s.c) ? false : seen.add(s.h + s.c))).slice(0, 20); STK.salesAt = Date.now();
 }
 async function stkLoad(first) {
   if (STK.busy || cur !== 'stk') return; STK.busy = 1;
-  try { await Promise.all([stkLoadBook().catch((e) => { if (!(STK.rows.bids.length || STK.rows.asks.length)) STK.err = e.message || 'no quotes'; }), stkLoadMf(), (first || Date.now() - STK.salesAt > 15000) ? stkLoadSales() : null]); if (STK.rows.bids.length || STK.rows.asks.length) STK.err = ''; } catch (e) {}
+  if (!STK.sBusy && (first || Date.now() - STK.salesAt > 45000)) { STK.sBusy = 1; const nm = STK.name; stkLoadSales().catch(() => {}).finally(() => { STK.sBusy = 0; if (cur === 'stk' && STK.name === nm) stkPaint(); }); }   /* v2.50j: on its own, so the book never waits for it */
+  try { await Promise.all([stkLoadBook().catch((e) => { if (!(STK.rows.bids.length || STK.rows.asks.length)) STK.err = e.message || 'no quotes'; }), stkLoadMf()]); if (STK.rows.bids.length || STK.rows.asks.length) STK.err = ''; } catch (e) {}
   STK.busy = 0; if (cur === 'stk') { stkPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); }
 }
 function drawStk() {
@@ -17488,21 +17509,21 @@ function stPaintVenues() {
 }
 async function stPools() {   // the pair's pools, busiest first (24 h volume), looked up every 5 minutes
   const k = ST.q; if (ST.pools && ST.pools.q === k && Date.now() - ST.pools.at < 300000) return ST.pools;
-  const j = await getJ('https://api.geckoterminal.com/api/v2/networks/solana/tokens/' + WSOL + '/pools?page=1');
+  const j = await gtGet('https://api.geckoterminal.com/api/v2/networks/solana/tokens/' + WSOL + '/pools?page=1');
   const L = (j.data || []).filter((p) => (p.attributes.name || '').replace(/\s/g, '') === 'SOL/' + k).map((p) => ({ addr: p.attributes.address, dex: stDexNm(p.relationships.dex.data.id), vol: +((p.attributes.volume_usd || {}).h24 || 0), tvl: +p.attributes.reserve_in_usd || 0 })).sort((a, b) => b.vol - a.vol);
   if (!L.length) throw new Error('no pool');
   return (ST.pools = { q: k, list: L, at: Date.now() });
 }
 async function stPool() {   // biggest pool for SOL/<quote>, looked up once an hour
   const k = ST.q; if (ST.pool[k] && Date.now() - ST.pool[k].at < 3600000) return ST.pool[k];
-  const j = await getJ('https://api.geckoterminal.com/api/v2/networks/solana/tokens/' + WSOL + '/pools?page=1');
+  const j = await gtGet('https://api.geckoterminal.com/api/v2/networks/solana/tokens/' + WSOL + '/pools?page=1');
   const L = (j.data || []).filter((p) => (p.attributes.name || '').replace(/\s/g, '') === 'SOL/' + k).sort((a, b) => +b.attributes.reserve_in_usd - +a.attributes.reserve_in_usd);
   if (!L.length) throw new Error('no pool'); const p = L[0];
   return (ST.pool[k] = { addr: p.attributes.address, dex: (p.relationships.dex.data.id || '').replace(/-.*$/, ''), at: Date.now() });
 }
 async function stLoadSales() {
   const P = await stPools(), top = P.list.slice(0, 3);
-  const R = await Promise.all(top.map((p) => getJ(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
+  const R = await Promise.all(top.map((p) => gtGet(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${p.addr}/trades`).then((j) => ({ p, j })).catch(() => null)));
   const all = [];
   for (const x of R) { if (!x) continue; for (const a of (x.j.data || []).map((d) => d.attributes).filter((a) => !a.is_anomalous).slice(0, 25)) { const buy = a.kind === 'buy', sol = +(buy ? a.to_token_amount : a.from_token_amount), q = +(buy ? a.from_token_amount : a.to_token_amount);
     if (sol > 0 && q > 0) all.push({ t: Date.parse(a.block_timestamp), px: q / sol, x: sol, buy, h: a.tx_hash, v: x.p.dex }); } }
@@ -17724,11 +17745,11 @@ const CH_GT = { 300: ['minute', 5], 900: ['minute', 15], 3600: ['hour', 1], 8640
 async function chGtFetch(pid, g, full) {
   const [, pool, mint] = pid.split('|'), [tf, ag] = CH_GT[g] || ['hour', 1];
   if (pool === 'none') throw new Error('No chart yet: no Solana pool trades this token');
-  const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/${tf}?aggregate=${ag}&limit=${full ? 1000 : 60}&currency=usd&token=${mint}`, { headers: { Accept: 'application/json' } });
-  if (!r.ok) throw new Error(r.status === 429 ? 'Chart data is busy, retrying' : 'Chart data didn\'t load (' + r.status + ')');
-  const L = (((await r.json()) || {}).data || {}).attributes; if (!L || !Array.isArray(L.ohlcv_list)) throw new Error('Chart data didn\'t load');
-  const kk = solK(mint) || 1, key = pid + ':' + g, M = CH.raw[key] || (CH.raw[key] = new Map());
-  for (const c of L.ohlcv_list) if (Array.isArray(c) && c.length >= 6 && +c[4] > 0) M.set(+c[0], { t: +c[0], o: +c[1] / kk, h: +c[2] / kk, l: +c[3] / kk, c: +c[4] / kk, v: +c[5] });
+  let j; try { j = await gtGet(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/${tf}?aggregate=${ag}&limit=${full ? 1000 : 60}&currency=usd&token=${mint}`); }
+  catch (e) { throw new Error(e.message === 'busy' ? 'Chart data is busy, retrying in a minute' : "Chart data didn't load (" + e.message + ')'); }
+  const L = ((j || {}).data || {}).attributes; if (!L || !Array.isArray(L.ohlcv_list)) throw new Error('Chart data didn\'t load');
+  const key = pid + ':' + g, M = CH.raw[key] || (CH.raw[key] = new Map());   /* per token here; per share in chBars (the multiplier may load later) */
+  for (const c of L.ohlcv_list) if (Array.isArray(c) && c.length >= 6 && +c[4] > 0) M.set(+c[0], { t: +c[0], o: +c[1], h: +c[2], l: +c[3], c: +c[4], v: +c[5] });
 }
 async function chFetch(pid, g, page) {
   if (chGt(pid)) return chGtFetch(pid, g, true);
@@ -17742,7 +17763,9 @@ async function chFetch(pid, g, page) {
 const chWk = (t) => t - ((Math.floor(t / 86400) + 3) % 7) * 86400;   /* Monday 00:00 UTC (Jan 1 1970 was a Thursday) */
 function chBars(pid, tf) {
   const T = CH_TF[tf], M = CH.raw[pid + ':' + T.g]; if (!M) return [];
-  const src = [...M.values()].sort((a, b) => a.t - b.t); if (!T.agg) return src;
+  let src = [...M.values()].sort((a, b) => a.t - b.t);
+  if (chGt(pid)) { const kk = solK(pid.split('|')[2]) || 1; if (kk !== 1) src = src.map((b) => ({ ...b, o: b.o / kk, h: b.h / kk, l: b.l / kk, c: b.c / kk })); }
+  if (!T.agg) return src;
   const out = [], kf = T.agg === 'w' ? chWk : (t) => Math.floor(t / T.agg) * T.agg;
   for (const b of src) { const k = kf(b.t), L = out[out.length - 1];
     if (L && L.t === k) { L.h = Math.max(L.h, b.h); L.l = Math.min(L.l, b.l); L.c = b.c; L.v += b.v; } else out.push({ ...b, t: k }); }
@@ -17859,17 +17882,17 @@ function chCalc() {
   const B = CH.bars = chBars(CH.pid, CH.tf); CH.mas = chMaSet(CH.tf).map((m) => ({ ...m, v: chMa(B, m.n, m.e) })); CH.vavg = chVolAvg(B, 20);
 }
 async function chLoad(full) {
-  if (!CH.pid || CH.busy) return; const pid = CH.pid, tf = CH.tf, T = CH_TF[tf], key = pid + ':' + T.g; CH.busy = 1;
+  if (!CH.pid) return; const pid = CH.pid, tf = CH.tf, T = CH_TF[tf], key = pid + ':' + T.g; if (CH.busy === key) return; CH.busy = key;
   try { if (chGt(pid)) { const f = full && !CH.full[key]; await chGtFetch(pid, T.g, f || !CH.raw[key]); if (f) CH.full[key] = 1; }
     else if (full && (CH.full[key] || 0) < T.pg) { for (let p = 0; p < T.pg; p++) await chFetch(pid, T.g, p); CH.full[key] = T.pg; } else await chFetch(pid, T.g, 0);
     CH.err = ''; }
   catch (e) { CH.err = e.message || String(e); }
-  finally { CH.busy = 0; }
+  finally { if (CH.busy === key) CH.busy = 0; }
   if (CH.pid === pid && CH.tf === tf) { chCalc(); chPaint(); }
 }
 function chLoop() {
   clearTimeout(CH.timer); const k = CH.k;
-  CH.timer = setTimeout(async () => { if (cur !== k || CH.k !== k) return; if (CH.on && document.visibilityState === 'visible') await chLoad(false); chLoop(); }, ['1D', '1W'].includes(CH.tf) ? 60000 : 20000);
+  CH.timer = setTimeout(async () => { if (cur !== k || CH.k !== k) return; if (CH.on && document.visibilityState === 'visible') await chLoad(false); chLoop(); }, chGt(CH.pid) && GTQ.until > Date.now() && !(CH.bars || []).length ? GTQ.until - Date.now() + 1500 : ['1D', '1W'].includes(CH.tf) || chGt(CH.pid) ? 60000 : 20000);
 }
 /* called from drawTrade / drawXTrade / drawSTrade: k = screen name, pid = Coinbase product (null hides the chart) */
 function chShow(k, pid) {
