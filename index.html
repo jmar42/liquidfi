@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50p</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50r</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50p</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50r</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50p · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50r · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16347,7 +16347,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50p';
+const APP_VER = 'v2.50r';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -25155,7 +25155,7 @@ function noteGo(tag) {
   if (NOTE_LAST.tag === tag && Date.now() - NOTE_LAST.at < 4000) return; NOTE_LAST = { tag, at: Date.now() };   /* the note and the message can both bring the same tap */
   NOTE_GO = null; closeSheet();
   if (tag === 'pxoff') { const P = pxCfg(); P.on = false; saveS(); pxSync().catch(() => {}); go('mkt'); return toast('Big-move alerts off. Turn them back on with the bell in Markets.', 7000); }
-  if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
+  if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); { const nm = !w && stkMatch(c); if (nm) { STK.name = nm; return go('stk'); } }   /* v2.50r: a stock's alert opens its screen */ if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
   const i = tag.indexOf('-'), kind = tag.slice(0, i), rest = tag.slice(i + 1);
   /* v2.49i (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
      <kind>-<wallet 12>-<order id or time>. An order id opens that exact line in Activity (o<offer> Stellar, s<sequence> XRP). */
@@ -25247,7 +25247,7 @@ async function pushWatchSync() {   /* tell the stop server which wallets to watc
    once per coin and direction a day. Price targets you set ("XLM above $0.15") fire once. Liquidfi's server checks prices
    every minute (Coinbase) and only learns which coins you chose, never your wallets. Wording states facts only. */
 const PXS = { hist: [], px: {}, bad: [], at: 0, ok: null };
-const pxCfg = () => { S.push = S.push || {}; const P = S.push.px = S.push.px || {}; if (P.on == null) P.on = true; if (![5, 10].includes(P.pct)) P.pct = 5; if (!Array.isArray(P.tg)) P.tg = []; return P; };
+const pxCfg = () => { S.push = S.push || {}; const P = S.push.px = S.push.px || {}; if (P.on == null) P.on = true; if (!Array.isArray(P.pcts) || !P.pcts.length || P.pcts.some((v) => ![5, 10].includes(v))) P.pcts = [5, 10]; P.pct = Math.min(...P.pcts); if (!Array.isArray(P.tg)) P.tg = []; return P; };   /* v2.50q (Jeff: "select both 5% and 10%… default both") */
 function pxHeld() {   /* coins you hold (the networks' own coins: the dollar coins don't move) */
   const C = [];
   if (OWN().length) C.push('XLM');
@@ -25259,7 +25259,19 @@ function pxHeld() {   /* coins you hold (the networks' own coins: the dollar coi
    cover the market's main coins and your Markets watchlist, on by default. Order = priority under the 3-a-day cap: held first. */
 const PX_MKT = ['XLM', 'XRP', 'SOL'];   /* v2.48d (Jeff: "we only want assets traded on Stellar, Ripple, and Solana") */
 const pxWatchC = () => watch().map((w) => w.b).filter((b) => PX_MKT.includes(b));
-const pxMoveCoins = () => PX_MKT.slice();   /* v2.48e (Jeff: "It shouldn't matter if they hold coins or not"): the same coins for everyone */
+const pxMoveCoins = () => PX_MKT.slice();
+/* v2.50r (Jeff: "maybe we should have alerts on stocks too?"): big moves for the stocks you hold (any Solana wallet) and the ones on your
+   Markets list. Stocks are for non-US persons only: nothing is sent unless this phone passed the region check and confirmed; before the
+   check has run (app just opened) the last list is kept, so it doesn't flicker off and on. */
+function pxMoveStocks() {
+  const P = pxCfg();
+  if (!pxStockOk()) return !GEO.at && S.nonUS ? (P.stkLast || []) : [];
+  const M = SOL_MINTS.mainnet, out = new Set();
+  for (const w of solList()) for (const t of ((SOLA[w.addr] || {}).toks || [])) if (t.amt > 0 && M[t.mint] && M[t.mint].stock && STK_STOP_OK(t.mint)) out.add(t.mint);
+  for (const w of watch()) if (w.stk) for (const t of stkToks(w.stk)) if (STK_STOP_OK(t.mint)) out.add(t.mint);
+  const L = [...out].sort(); P.stkLast = L; return L;
+}
+const STK_STOP_OK = (m) => !!(SOL_MINTS.mainnet[m] && SOL_MINTS.mainnet[m].stock);   /* v2.48e (Jeff: "It shouldn't matter if they hold coins or not"): the same coins for everyone */
 const pxCoinsAll = () => PX_MKT.slice();
 /* v2.49i (Jeff: "Yea. Lets pull it from Jupiter"): price targets for the built-in tokenized stocks (Solana xStocks), priced by Jupiter on the server.
    Same rule as trading them: not for US persons (US time zone refused, others confirm once). */
@@ -25269,7 +25281,7 @@ const pxStockOk = () => !!S.nonUS && !!GEO.at && !geoBlocked();
 const pxKey = (t) => t.m || t.c;   /* select value: the coin, or the stock's mint */
 async function pxSync() {
   const P = pxCfg(); if (!S.push.on || !S.stopUrl || !S.push.pid) return false;
-  try { const j = await stopApi('/push/prices', { pid: S.push.pid, sec: S.push.sec, on: !!P.on, pct: P.pct, coins: pxMoveCoins(), targets: P.tg.map((t) => ({ id: t.id, c: t.c, dir: t.dir, p: t.p, ...(t.m ? { m: t.m } : {}) })) });
+  try { const j = await stopApi('/push/prices', { pid: S.push.pid, sec: S.push.sec, on: !!P.on, pct: P.pct, pcts: P.pcts, coins: pxMoveCoins(), stk: pxMoveStocks(), targets: P.tg.map((t) => ({ id: t.id, c: t.c, dir: t.dir, p: t.p, ...(t.m ? { m: t.m } : {}) })) });
     PXS.hist = j.hist || []; PXS.px = j.px || {}; PXS.bad = j.bad || []; PXS.at = Date.now(); PXS.ok = true;
     if (Array.isArray(j.tg)) { const keep = new Set(j.tg), before = P.tg.length; P.tg = P.tg.filter((t) => keep.has(t.id)); if (P.tg.length !== before) saveS(); }   /* targets that already fired are gone */
     return true;
@@ -25281,7 +25293,7 @@ async function pxSheet(coin) {
   geoCheck().catch(() => {});   /* v2.50d: stock alerts follow the region check */
   const P = pxCfg(), on = S.push && S.push.on;
   if (!on) {
-    return sheet(`<h2>Price alerts</h2><div class="mu" style="font-size:14.5px">Get a notification when XLM, XRP or SOL moves 5% in a day, or when a price you pick is reached. Turn on notifications for this phone first.</div>
+    return sheet(`<h2>Price alerts</h2><div class="mu" style="font-size:14.5px">Get a notification when XLM, XRP or SOL moves 5% or 10% in a day, or when a price you pick is reached. Turn on notifications for this phone first.</div>
       <button class="b-light big" data-act="pushYes">Turn on notifications</button><button class="b-out" data-act="closeSheet">Not now</button>`);
   }
   const C = pxCoinsAll(), SK = pxStockOk() ? pxStocks() : [], sk = coin && SK.find((x) => x.c === coin || x.m === coin);
@@ -25291,8 +25303,8 @@ async function pxSheet(coin) {
   sheet(`<h2>Price alerts</h2>
     ${PXS.ok === false ? '<div class="note amb">The Liquidfi server needs an update (3.7) before price alerts can send. Your settings are saved.</div>' : ''}
     ${badT.length ? `<div class="note amb">No price for ${esc([...new Set(badT)].join(', '))}, so ${badT.length > 1 ? 'those alerts' : 'that alert'} can't fire. Remove ${badT.length > 1 ? 'them' : 'it'} or pick another coin.</div>` : ''}
-    <div class="card" style="gap:10px"><label style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><span><b>Big moves</b><span class="mu" style="display:block;font-size:13px">${esc(PX_MKT.join(', '))} · at most 3 a day</span></span><input type="checkbox" id="pxOn" ${P.on ? 'checked' : ''} style="width:22px;height:22px;min-height:0;flex:none;padding:0"></label>
-      <div style="display:flex;gap:8px">${[5, 10].map((v) => `<button class="chip${P.pct === v ? ' on' : ''}" data-act="pxPct" data-v="${v}" style="min-height:36px">${v}% in 24h</button>`).join('')}</div></div>
+    <div class="card" style="gap:10px"><label style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><span><b>Big moves</b><span class="mu" style="display:block;font-size:13px">${esc(PX_MKT.join(', '))}${(() => { const L = pxMoveStocks().map((m) => (SOL_MINTS.mainnet[m] || {}).c).filter(Boolean); return L.length ? ' + ' + esc(L.length > 4 ? L.slice(0, 4).join(', ') + ` +${L.length - 4} more` : L.join(', ')) : ''; })()} · one alert per size, up to 3 a day each</span></span><input type="checkbox" id="pxOn" ${P.on ? 'checked' : ''} style="width:22px;height:22px;min-height:0;flex:none;padding:0"></label>
+      <div style="display:flex;gap:8px">${[5, 10].map((v) => `<button class="chip${P.pcts.includes(v) ? ' on' : ''}" data-act="pxPct" data-v="${v}" style="min-height:36px">${P.pcts.includes(v) ? '✓ ' : ''}${v}% in 24h</button>`).join('')}</div></div>
     <span class="lbl">Price targets</span>
     ${P.tg.length ? `<div class="card csum">${P.tg.map(tgRow).join('')}</div>` : '<div class="mu" style="font-size:13.5px">None yet. Each one alerts once, then turns off.</div>'}
     <div class="g2"><label>Coin<select id="pxC">${C.map((c) => `<option value="${esc(c)}"${c === c0 ? ' selected' : ''}>${esc(c)}</option>`).join('')}${SK.length ? `<optgroup label="Tokenized stocks">${SK.map((x) => `<option value="${esc(x.m)}"${x.m === c0 ? ' selected' : ''}>${esc(x.c)} · ${esc(x.n)}</option>`).join('')}</optgroup>` : ''}</select></label><label>When it goes<select id="pxD"><option value="above">above</option><option value="below">below</option></select></label></div>
@@ -25358,7 +25370,8 @@ async function pxSave(id) {
 }
 async function pxDelBar(id) { const P = pxCfg(), t = P.tg.find((x) => x.id === id); P.tg = P.tg.filter((x) => x.id !== id); saveS(); closeSheet(); pxBar(); chPaint(); await pxSync(); pxBar(); if (t) toast(`Deleted: ${t.c} ${t.dir} ${pxFmt(t.p)}.`); }
 async function pxDel(id) { const P = pxCfg(); P.tg = P.tg.filter((t) => t.id !== id); saveS(); await pxSync(); pxSheet(); pxBar(); chPaint(); }
-async function pxPct(v) { const P = pxCfg(); P.pct = +v; saveS(); await pxSync(); pxSheet(); }
+async function pxPct(v) { const P = pxCfg(); v = +v; const L = P.pcts.includes(v) ? P.pcts.filter((x) => x !== v) : [...P.pcts, v].sort((a, b) => a - b);
+  if (!L.length) return toast('Keep at least one size, or turn Big moves off.'); P.pcts = L; P.pct = L[0]; saveS(); await pxSync(); pxSheet(); }
 function pushPaint() {
   const P = S.push || {}; if (!$('#setPushOn')) return;
   $('#setPushOn').checked = !!P.on; $('#setPushDet').checked = !!P.detail; $('#setPushDetW').style.display = P.on ? '' : 'none'; $('#setPushRtW').style.display = P.on ? '' : 'none'; $('#setPushRt').checked = !!P.routes; $('#setPushTest').style.display = P.on ? '' : 'none';
