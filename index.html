@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50j</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50n</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50j</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50n</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50j · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50n · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13865,9 +13865,10 @@ function gtGet(u) {
     if (Date.now() < GTQ.until) throw new Error('busy');
     const w = GTQ.last + 2500 - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w));
     GTQ.last = Date.now();
-    let r; try { r = await fetch(u, { cache: 'no-store' }); } catch (e) { GTQ.until = Date.now() + 60000; throw new Error('busy'); }
-    if (r.status === 429) { GTQ.until = Date.now() + 60000; throw new Error('busy'); }
-    if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    let r; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);   /* v2.50k: a stalled call can't freeze the queue */
+    try { r = await fetch(u, { cache: 'no-store', signal: ac.signal }); } catch (e) { clearTimeout(tm); GTQ.until = Date.now() + 60000; throw new Error('busy'); }
+    try { if (r.status === 429) { GTQ.until = Date.now() + 60000; throw new Error('busy'); }
+    if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(tm); } };
   const p = GTQ.chain.then(run, run); GTQ.chain = p.catch(() => {}); return p;
 }
 function watch() { if (!S.watch || !Array.isArray(S.watch)) S.watch = [{ b: 'XLM', q: 'USDC' }]; return S.watch; }
@@ -16346,7 +16347,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50j';
+const APP_VER = 'v2.50n';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17728,7 +17729,7 @@ const CH_MA = {   /* v2.44d (Jeff): 5/20 intraday; daily 5/20/50/200; weekly 4/1
 };
 const chGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
 const chPut = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-const CH = { sty: chGet('ksw_chsty', 'c') === 'l' ? 'l' : 'c', tf: CH_TF[chGet('ksw_chtf', '15m')] ? chGet('ksw_chtf', '15m') : '15m', on: chGet('ksw_chon', '1') === '1', raw: {}, full: {}, k: null, pid: null, off: 0, sel: -1, timer: 0, busy: 0, err: '' };
+const CH = { lf: {}, sty: chGet('ksw_chsty', 'c') === 'l' ? 'l' : 'c', tf: CH_TF[chGet('ksw_chtf', '15m')] ? chGet('ksw_chtf', '15m') : '15m', on: chGet('ksw_chon', '1') === '1', raw: {}, full: {}, k: null, pid: null, off: 0, sel: -1, timer: 0, busy: 0, err: '' };
 const chMaSet = (tf) => (tf === '1W' ? CH_MA.w : tf === '1D' ? CH_MA.d : CH_MA.i);
 function chHtml(k) {
   return `<div class="card chc" id="ch-${k}" style="padding:10px 12px;gap:6px"><div class="top"><span class="lbl chl" style="font-size:12px">Chart</span><span style="display:flex;gap:6px"><button class="b-out sm" data-chsty="1" style="font-size:13px;padding:4px 10px;display:${CH.on ? '' : 'none'}">${CH.sty === 'l' ? 'Candles' : 'Line'}</button><button class="b-out sm" data-chsave="1" style="font-size:13px;padding:4px 10px;display:${CH.on ? '' : 'none'}">Save</button><button class="b-out sm" data-chtog="1" style="font-size:13px;padding:4px 10px">${CH.on ? 'Hide' : 'Show chart'}</button></span></div>
@@ -17740,10 +17741,24 @@ function chHtml(k) {
    the token's busiest Solana pool. pid = 'GT|pool|mint|SYM'. Prices are per share (Token-2022 multiplier), volume is in dollars. */
 const chGt = (pid) => String(pid || '').startsWith('GT|');
 const chPair = (pid) => (chGt(pid) ? pid.split('|')[3] + '-USD' : String(pid || ''));
-const chSrc = (pid) => (chGt(pid) ? 'Solana (GeckoTerminal)' : 'Coinbase');
+const chSrc = (pid) => (!chGt(pid) ? 'Coinbase' : CH.lf[pid + ':' + (CH_TF[CH.tf] || {}).g] ? 'Liquidfi (Jupiter price, Manifest volume)' : 'Solana (GeckoTerminal)');
 const CH_GT = { 300: ['minute', 5], 900: ['minute', 15], 3600: ['hour', 1], 86400: ['day', 1] };
+/* v2.50l (Jeff: "we'll just build from Jupiter and Manifest"): Liquidfi's server keeps its own stock candles (Jupiter price every 5 s,
+   Manifest fills as volume, kept for good). Use them once there's enough history for this timeframe; until then GeckoTerminal. */
+const CH_LF_MIN = { 300: 40, 900: 40, 3600: 160, 86400: 60 };   /* 1h + 4h together once 4h has 40 bars; 1D/1W after ~2 months */
+async function chLfFetch(pid, g) {
+  const mint = pid.split('|')[2], u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '') + `/stk/candles?m=${mint}&g=${g}&n=1000`;
+  const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined }); if (!r.ok) return false;
+  const j = await r.json().catch(() => null); const B = j && Array.isArray(j.bars) ? j.bars : [];
+  if (B.length < (CH_LF_MIN[g] || 40)) return false;
+  const key = pid + ':' + g, M = new Map();
+  for (const b of B) if (Array.isArray(b) && b.length >= 6 && +b[4] > 0) M.set(+b[0], { t: +b[0], o: +b[1], h: +b[2], l: +b[3], c: +b[4], v: +b[5], ps: 1 });
+  CH.raw[key] = M; CH.lf[key] = 1; return true;
+}
 async function chGtFetch(pid, g, full) {
   const [, pool, mint] = pid.split('|'), [tf, ag] = CH_GT[g] || ['hour', 1];
+  if (await chLfFetch(pid, g).catch(() => false)) return;   /* our own data */
+  if (CH.lf[pid + ':' + g]) { delete CH.lf[pid + ':' + g]; delete CH.raw[pid + ':' + g]; }
   if (pool === 'none') throw new Error('No chart yet: no Solana pool trades this token');
   let j; try { j = await gtGet(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/${tf}?aggregate=${ag}&limit=${full ? 1000 : 60}&currency=usd&token=${mint}`); }
   catch (e) { throw new Error(e.message === 'busy' ? 'Chart data is busy, retrying in a minute' : "Chart data didn't load (" + e.message + ')'); }
@@ -17764,7 +17779,7 @@ const chWk = (t) => t - ((Math.floor(t / 86400) + 3) % 7) * 86400;   /* Monday 0
 function chBars(pid, tf) {
   const T = CH_TF[tf], M = CH.raw[pid + ':' + T.g]; if (!M) return [];
   let src = [...M.values()].sort((a, b) => a.t - b.t);
-  if (chGt(pid)) { const kk = solK(pid.split('|')[2]) || 1; if (kk !== 1) src = src.map((b) => ({ ...b, o: b.o / kk, h: b.h / kk, l: b.l / kk, c: b.c / kk })); }
+  if (chGt(pid)) { const kk = solK(pid.split('|')[2]) || 1; if (kk !== 1) src = src.map((b) => (b.ps ? b : { ...b, o: b.o / kk, h: b.h / kk, l: b.l / kk, c: b.c / kk })); }   /* .ps: already per share (our server) */
   if (!T.agg) return src;
   const out = [], kf = T.agg === 'w' ? chWk : (t) => Math.floor(t / T.agg) * T.agg;
   for (const b of src) { const k = kf(b.t), L = out[out.length - 1];
@@ -17849,7 +17864,7 @@ function chPaint() {
   const j = CH.sel >= 0 && CH.sel < B.length ? CH.sel : B.length - 1, b = B[j], va = VA[j], pct = va ? Math.round(b.v / va * 100) : null;
   const sw = (c, t) => `<span style="color:${c};white-space:nowrap">${t}</span>`;
   lg.innerHTML = `<div>${MS.map((m) => sw(m.c, `${m.e ? 'EMA' : 'MA'}${m.n} ${m.v[j] != null ? m.v[j].toFixed(dp) : '–'}`)).join(' · ')}</div>`
-    + `<div class="mu">${esc(chTime(b.t, CH.tf, 1))}${CH.sel >= 0 ? ` · ${CH.tf === '1W' ? '' : `O ${b.o.toFixed(dp)} `}H ${b.h.toFixed(dp)} L ${b.l.toFixed(dp)} C ${b.c.toFixed(dp)}` : ''} · Vol ${chVol(b.v)}${pct != null ? ` (${pct}% of 20-bar avg${j === B.length - 1 ? ', bar still open' : ''})` : ''}${Math.round(CH.off) >= 1 ? ' · <a href="#" data-chend="1">latest ›</a>' : ''}</div>`;
+    + `<div class="mu">${esc(chTime(b.t, CH.tf, 1))}${CH.sel >= 0 ? ` · ${CH.tf === '1W' ? '' : `O ${b.o.toFixed(dp)} `}H ${b.h.toFixed(dp)} L ${b.l.toFixed(dp)} C ${b.c.toFixed(dp)}` : ''} · ${chGt(CH.pid) && CH.lf[CH.pid + ':' + (CH_TF[CH.tf] || {}).g] ? 'Manifest vol $' : 'Vol '}${chVol(b.v)}${pct != null ? ` (${pct}% of 20-bar avg${j === B.length - 1 ? ', bar still open' : ''})` : ''}${Math.round(CH.off) >= 1 ? ' · <a href="#" data-chend="1">latest ›</a>' : ''}</div>`;
 }
 /* v2.44c (Jeff: "put our logo on the chart ... a save or can you put your finger in it to save it? Would be great marketing"):
    faint logo watermark; Save button or hold a finger on the chart ~0.65 s = a branded picture through the phone's share sheet (save to photos, X, Telegram...), else a download */
@@ -17892,7 +17907,7 @@ async function chLoad(full) {
 }
 function chLoop() {
   clearTimeout(CH.timer); const k = CH.k;
-  CH.timer = setTimeout(async () => { if (cur !== k || CH.k !== k) return; if (CH.on && document.visibilityState === 'visible') await chLoad(false); chLoop(); }, chGt(CH.pid) && GTQ.until > Date.now() && !(CH.bars || []).length ? GTQ.until - Date.now() + 1500 : ['1D', '1W'].includes(CH.tf) || chGt(CH.pid) ? 60000 : 20000);
+  CH.timer = setTimeout(async () => { if (cur !== k || CH.k !== k) return; if (CH.on && document.visibilityState === 'visible') await chLoad(false); chLoop(); }, chGt(CH.pid) && GTQ.until > Date.now() && !(CH.bars || []).length ? GTQ.until - Date.now() + 1500 : ['1D', '1W'].includes(CH.tf) || (chGt(CH.pid) && !CH.lf[CH.pid + ':' + (CH_TF[CH.tf] || {}).g]) ? 60000 : 20000);
 }
 /* called from drawTrade / drawXTrade / drawSTrade: k = screen name, pid = Coinbase product (null hides the chart) */
 function chShow(k, pid) {
@@ -19351,7 +19366,7 @@ const GEO = { at: 0, us: false, known: false, busy: null, err: '' };
 function geoCheck(force) {
   if (!force && GEO.at && Date.now() - GEO.at < 600000) return Promise.resolve(GEO); if (GEO.busy) return GEO.busy;
   const u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '');
-  GEO.busy = fetch(u + '/geo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(async (r) => { const j = await r.json().catch(() => ({}));
+  GEO.busy = fetch(u + '/geo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined }).then(async (r) => { const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(r.status === 404 ? 'old server' : j.error || 'error'); Object.assign(GEO, { at: Date.now(), us: !!j.us, known: !!j.known, err: '' }); return GEO; })
     .catch((e) => { GEO.at = 0; GEO.err = e.message === 'old server' ? 'old' : 'net'; return GEO; }).finally(() => { GEO.busy = null; });
   return GEO.busy;
@@ -22320,14 +22335,19 @@ async function homeChg() {   /* Coinbase 24h change for the coins that move (pub
   if (got) { try { if (cur === 'bots') homeCoins(); } catch (e) {} try { for (const k of Object.keys(TKT)) { const f = { trade: () => drawTradeBook(), xtrade: () => xtQuote(), strade: () => stQuote() }[k]; if (cur === k && f) f(); } } catch (e) {} }
   return got > 0;
 }
+/* v2.50n (Jeff: "the XRP/XLM on Stellar" isn't on the coin list): Stellar tokens of other chains' coins that you hold on purpose get their
+   own Home row ("XRP on Stellar"), never merged with the real coin, never counted as it. Exact issuers only (look-alikes stay in Other tokens). */
+const ST_WRAP = [{ code: 'XRP', issuer: 'GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5' }];
+const stWrap = (b) => ST_WRAP.find((k) => k.code === b.asset_code && k.issuer === b.asset_issuer);
 function homeCoinRows() {
   const M = {}, NN = { st: 'Stellar', xr: 'XRP Ledger', so: 'Solana' };
-  const add = (c, net, amt, usd, wname, addr, kind) => { if (!(amt > 0) && !(usd > 0)) return; const x = M[c] || (M[c] = { c, amt: 0, usd: 0, nets: new Set(), w: [] }); x.amt += amt || 0; x.usd += usd || 0; x.nets.add(net); x.w.push({ name: wname, net, amt, usd, addr, kind }); };
+  const add = (c, net, amt, usd, wname, addr, kind, ic) => { if (!(amt > 0) && !(usd > 0)) return; const x = M[c] || (M[c] = { c, ic: ic || c, amt: 0, usd: 0, nets: new Set(), w: [] }); x.amt += amt || 0; x.usd += usd || 0; x.nets.add(net); x.w.push({ name: wname, net, amt, usd, addr, kind }); };
   let tot = 0;
   const st = [...persAccts().map((p) => ({ name: p.name, addr: p.addr, a: ACC[p.addr], kind: 'st' })), ...watched().map((b) => ({ name: b.name, addr: b.addr, a: (BOT[b.addr] || {}).a, kind: 'bot' }))];
   for (const w of st) { if (!w.a) continue; tot += usdVal(w.a); for (const b of w.a.balances) {
     if (b.asset_type === 'liquidity_pool_shares' || isNFT(b)) continue;
-    const v = balUsd(b) || 0, code = b.asset_type === 'native' ? 'XLM' : b.asset_code, ok = b.asset_type === 'native' || isTrusted(b.asset_code, b.asset_issuer);
+    const v = balUsd(b) || 0, code = b.asset_type === 'native' ? 'XLM' : b.asset_code, ok = b.asset_type === 'native' || isTrusted(b.asset_code, b.asset_issuer), wr = !ok && stWrap(b);
+    if (wr) { add(wr.code + ' on Stellar', 'st', +b.balance, v, w.name, w.addr, w.kind, wr.code); continue; }
     add(ok ? code : 'Other tokens', 'st', ok ? +b.balance : 0, v, w.name, w.addr, w.kind); } }
   for (const w of xrList()) { const d = XRA[w.addr]; if (!d || !d.a) continue; tot += xrUsd(d);
     add('XRP', 'xr', xrXrp(d), xrXrp(d) * (XRPX.px || 0), w.name, w.addr, 'xr');
@@ -22349,7 +22369,7 @@ function homeCoins() {
   const usdLike = (c) => /^(USDC|USDT|PYUSD|RLUSD|USDG|JupUSD)$/.test(c);
   const h = L.map((x, i) => { const ch = HCHG.d[x.c], sub = x.earn ? 'Pools, lending and open orders' : x.c === 'Other tokens' ? `${x.w.length} token${x.w.length > 1 ? 's' : ''} not on the built-in list` : [...x.nets].map((n) => NN[n]).join(' · ') + (x.w.length > 1 ? ` · ${x.w.length} wallets` : '');
     const right2 = ch != null && !usdLike(x.c) ? `<span class="mono ${ch >= 0 ? 'buy' : 'sell'}" style="font-size:13px">${ch >= 0 ? '+' : '−'}${Math.abs(ch).toFixed(2)}%</span>` : x.amt > 0 && !x.earn ? `<span class="mu mono" style="font-size:13px">${hAmt(x.amt)}</span>` : '';
-    const ico = x.earn ? '<span class="wic cic" aria-hidden="true" style="background:#1F6B47;color:#fff;font-size:12px">%</span>' : x.c === 'Other tokens' ? '<span class="wic cic" aria-hidden="true" style="background:#3A4352;color:#fff;font-size:12px">…</span>' : cic(x.c);
+    const ico = x.earn ? '<span class="wic cic" aria-hidden="true" style="background:#1F6B47;color:#fff;font-size:12px">%</span>' : x.c === 'Other tokens' ? '<span class="wic cic" aria-hidden="true" style="background:#3A4352;color:#fff;font-size:12px">…</span>' : cic(x.ic || x.c);
     return `<div class="hcoin" data-hcoin="${i}">${ico}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:16px">${esc(x.c)}</b><span class="mu" style="font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(sub)}</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><b class="mono" style="font-size:15px">$${fx(x.usd)}</b>${right2}</span></div>`; }).join('');
   if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
   el.style.display = ''; HOMEC = L;
@@ -22368,7 +22388,7 @@ function homeCoinSheet(i) {
   const x = HOMEC[+i]; if (!x) return;
   if (x.earn) return go('earn');
   const NN = { st: 'Stellar', xr: 'XRP Ledger', so: 'Solana' };
-  sheet(`<h2 style="display:flex;align-items:center;gap:10px">${x.c === 'Other tokens' ? '' : cic(x.c)}${esc(x.c)}</h2>
+  sheet(`<h2 style="display:flex;align-items:center;gap:10px">${x.c === 'Other tokens' ? '' : cic(x.ic || x.c)}${esc(x.c)}</h2>
     <div class="mu" style="font-size:14px">$${fx(x.usd)}${x.amt > 0 ? ` · ${hAmt(x.amt)} ${esc(x.c)}` : ''}${HCHG.d[x.c] != null ? ` · ${HCHG.d[x.c] >= 0 ? '+' : '−'}${Math.abs(HCHG.d[x.c]).toFixed(2)}% today` : ''}</div>
     <span class="lbl">Held in</span>
     <div class="card csum">${x.w.map((w) => `<div style="cursor:pointer" data-hwal="${esc(w.kind + '|' + w.addr)}"><span style="display:flex;flex-direction:column"><b>${esc(w.name)}</b><span class="mu" style="font-size:12.5px">${NN[w.net]}${w.kind === 'bot' ? ' · watch only' : ''}</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><span class="mono">${w.amt > 0 ? hAmt(w.amt) : ''}</span><span class="mu mono" style="font-size:12.5px">$${fx(w.usd || 0)}</span></span></div>`).join('')}</div>
