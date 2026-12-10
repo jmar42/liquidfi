@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50r</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50t</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50r</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50t</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50r · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50t · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13904,9 +13904,10 @@ async function quoteSym(w) {
     return;
   }
   const got = [];
-  await Promise.all(['cb', 'kr', 'bn'].map(async (k) => { const s = vSym(k, w.b, w.q); if (!s) return; try { got.push({ k, ...PARSE[k].pk(await getJ(vUrls(k, s).tk())) }); } catch (e) {} }));
+  await Promise.all(['cb', 'kr', 'bn'].map(async (k) => { const s = vSym(k, w.b, w.q); if (!s) return; try { const g = { k, ...PARSE[k].pk(await getJ(vUrls(k, s).tk())) }; if (g.b > 0 || g.a > 0) got.push(g); } catch (e) {} }));   /* v2.50s (Jeff: "XMR is not looking correct"): a delisted market answers with bid 0 / ask 0 (Binance XMR): not a market */
   if (!got.length) { Q[key] = { ...(Q[key] || {}), err: 'no data' }; return; }
-  const bb = got.reduce((x, y) => (y.b > x.b ? y : x)), ba = got.reduce((x, y) => (y.a && y.a < x.a ? y : x)), lt = got.find((g) => g.lt) || got.find((g) => g.l) || got[0];
+  const GB = got.filter((g) => g.b > 0), GA = got.filter((g) => g.a > 0);
+  const bb = GB.length ? GB.reduce((x, y) => (y.b > x.b ? y : x)) : { b: null }, ba = GA.length ? GA.reduce((x, y) => (y.a < x.a ? y : x)) : { a: null }, lt = got.find((g) => g.lt) || got.find((g) => g.l) || got[0];
   Q[key] = { b: bb.b, a: ba.a, l: lt.l, lt: lt.lt, src: got.length > 1 ? got.length + ' markets' : VN[got[0].k].name, err: '' };
 }
 // 24-hour change: the price 24 h ago (refreshed once a minute)
@@ -13921,7 +13922,7 @@ async function refOpen(w) {
     if (vSym('xl', w.b, w.q) && w.b !== 'XRP') return;   /* RLUSD/USDC: no reference open */
     const sj = vSym('sj', w.b, w.q); if (sj && USDQ.includes(w.q)) { try { await sjPrices([sj.A[0]]); const p = SJP[sj.A[0]]; if (p && p.chg != null && p.usd > 0) { REF[key].open = p.usd / (1 + p.chg / 100); return; } } catch (e) {} }
     const cb = vSym('cb', w.b, w.q); if (cb) { try { const j = await getJ(`https://api.exchange.coinbase.com/products/${cb.id}/stats`); if (+j.open) { REF[key].open = +j.open; return; } } catch (e) {} }
-    const bn = vSym('bn', w.b, w.q); if (bn) { try { const j = await getJ(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${bn.id}`); if (+j.openPrice) { REF[key].open = +j.openPrice; return; } } catch (e) {} }
+    const bn = vSym('bn', w.b, w.q); if (bn) { try { const j = await getJ(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${bn.id}`); if (+j.openPrice && +j.bidPrice > 0 && +j.askPrice > 0 && +j.count > 10) { REF[key].open = +j.openPrice; return; } } catch (e) {} }   /* v2.50s: a delisted pair keeps answering with its last price from long ago */
     const kr = vSym('kr', w.b, w.q); if (kr) { try { const r2 = krRes(await getJ(vUrls('kr', kr).tk())); if (+r2.o) REF[key].open = +r2.o; } catch (e) {} }
   } catch (e) {}
 }
@@ -13934,7 +13935,9 @@ async function loadL2() {
     if (k === 'sj') { if ((vTick % 4) !== 1 && L2.d.sj) return; try { const B = await sjBook(s); L2.d.sj = { ...B, tr: [], at: Date.now(), pair: s.pair, nosales: 1 }; } catch (e) { L2.d.sj = { bids: [], asks: [], tr: [], err: 'no data', pair: s.pair, nosales: 1 }; } return; }
     if (k === 'xl') { if ((vTick % 2) && L2.d.xl) return; try { const B = await xlBook(s); xlTradesStart(s, symKey(w), B.amm); L2.d.xl = { ...B, tr: XLT.key === symKey(w) ? XLT.list.slice() : [], at: Date.now(), pair: s.pair }; } catch (e) { L2.d.xl = { bids: [], asks: [], tr: [], err: 'no data', pair: s.pair }; } return; }
     const u = vUrls(k, s), get = k === 'st' || k === 'sp' ? (x) => H(x.replace(HZ(), '')) : getJ;
-    try { const [b, t] = await Promise.all([get(u.book()), get(u.tr())]); const [bids, asks] = PARSE[k].pb(b); L2.d[k] = { bids, asks, tr: PARSE[k].pt(t), at: Date.now(), pair: s.pair || w.b + '/' + w.q }; }
+    try { const [b, t] = await Promise.all([get(u.book()), get(u.tr())]); const [bids, asks] = PARSE[k].pb(b);
+      if (!bids.length && !asks.length && k !== 'st' && k !== 'sp') { L2.d[k] = { bids: [], asks: [], tr: [], err: 'not trading', pair: s.pair || w.b + '/' + w.q }; return; }   /* v2.50s: delisted (Binance XMR): no book, so its old trades don't show as sales */
+      L2.d[k] = { bids, asks, tr: PARSE[k].pt(t), at: Date.now(), pair: s.pair || w.b + '/' + w.q }; }
     catch (e) { L2.d[k] = { bids: [], asks: [], tr: [], err: 'no data', pair: s.pair || '' }; }
   }));
 }
@@ -16347,7 +16350,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50r';
+const APP_VER = 'v2.50t';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17462,10 +17465,8 @@ function mfParse(b64, baseDec, quoteDec) {
 }
 async function stLoadClob() {
   const Q = stQ(), key = 'mf:' + ST.q; ST.bk = ST.bk || {};
-  if (!ST.mfKey || !ST.mfKey[key]) {   // the Manifest market for this pair, from a Jupiter quote limited to Manifest
-    const q = await getJ(`${JUP}/quote?inputMint=${WSOL}&outputMint=${Q.mint}&amount=100000000&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);
-    const k = q && q.routePlan && q.routePlan[0] && q.routePlan[0].swapInfo.ammKey; ST.mfKey = ST.mfKey || {}; ST.mfKey[key] = k || 'none'; }
-  const mk = ST.mfKey[key]; if (!mk || mk === 'none') { ST.bk.mf = { none: 1, at: Date.now() }; return; }
+  const mk = await mfKeyFor(ST.q);   /* v2.50t: built in / from the chain, not from a Jupiter quote (Jupiter stopped quoting Manifest) */
+  if (!mk || mk === 'none') { if (MF_LOOKERR) throw new Error('market lookup'); ST.bk.mf = { none: 1, at: Date.now() }; return; }
   const r = await solRpc('getAccountInfo', [mk, { encoding: 'base64', commitment: 'confirmed' }]); const v = r && r.value; if (!v || !v.data) throw new Error('no market');
   const B = mfParse(v.data[0]), mid = cxRef().mid, ok = (x) => x.px > 0 && x.sz > 0 && (!mid || Math.abs(x.px / mid - 1) < 0.1);
   const lv = (L, bid) => { const m = new Map(); for (const x of L.filter(ok)) { const k = Math.round(x.px * 1000) / 1000, o = m.get(k) || { px: k, sz: 0, n: 0 }; o.sz += x.sz; o.n++; m.set(k, o); }
@@ -18261,17 +18262,30 @@ const mfSymQ = (q) => (mfIsStk(q) ? ((SOL_MINTS.mainnet[q.slice(4)] || {}).c || 
 const mfKq = (q) => (mfIsStk(q) ? solK(q.slice(4)) : 1);   /* shares per token */
 const mfBase = (q, tok) => (mfIsStk(q) ? `${stkN(tok * mfKq(q))} ${mfSymQ(q)}` : `${solAmt(tok)} SOL`);   /* base amount in words (shares for stocks) */
 const mfPxS = (q, px) => (mfIsStk(q) ? px / mfKq(q) : px);   /* price per token → per share */
-async function mfKeyFor(q) {   /* the Manifest SOL/q market, from a Jupiter quote limited to Manifest (kept once found) */
-  if (mfIsStk(q)) { const mint = q.slice(4), t = SOL_MINTS.mainnet[mint]; if (!t || !t.stock) return 'none';
-    if (!STK.mfKey[mint]) { const r = await getJ(`${JUP}/quote?inputMint=${mint}&outputMint=${STK_USDC}&amount=${10 ** t.d}&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);
-      const a = r && r.routePlan && r.routePlan[0] && r.routePlan[0].swapInfo.ammKey; if (a) STK.mfKey[mint] = a; else return 'none'; }
-    return STK.mfKey[mint]; }
-  ST.mfKey = ST.mfKey || {}; const k = 'mf:' + q; if (ST.mfKey[k]) return ST.mfKey[k];
-  const r = await getJ(`${JUP}/quote?inputMint=${WSOL}&outputMint=${MF_Q[q]}&amount=100000000&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);
-  const a = r && r.routePlan && r.routePlan[0] && r.routePlan[0].swapInfo.ammKey; if (a) ST.mfKey[k] = a; return a || 'none';
+/* v2.50t (Jeff, Dec 9: "The solana is not working. Its getting a manifest error"): Jupiter stopped quoting Manifest ("No routes found"
+   for every pair), and the market's address came from a Jupiter quote. Now: SOL's markets are built in (checked on-chain Dec 9: Manifest
+   accounts, SOL base, USDC / USDT quote); a stock's market comes from the Liquidfi server, which searches Manifest on the chain; a Jupiter
+   quote is only the last try. Found addresses are kept on this phone. "No market" is said only when the chain says so. */
+const MF_BUILTIN = { 'mf:USDC': 'ENhU8LsaR7vDD2G1CsWcsuSGNrih9Cv5WZEk7q9kPapQ', 'mf:USDT': 'BCn7bK9AURs4dVunxgRjjBnn6kGwGjEc1v7dQDrSQY88' };
+let MF_LOOKERR = '';
+async function mfKeyFor(q) {
+  MF_LOOKERR = '';
+  if (!mfIsStk(q)) { if (MF_BUILTIN['mf:' + q]) return MF_BUILTIN['mf:' + q]; ST.mfKey = ST.mfKey || {}; if (ST.mfKey['mf:' + q]) return ST.mfKey['mf:' + q]; }
+  const isStk = mfIsStk(q), base = isStk ? q.slice(4) : WSOL, quote = isStk ? STK_USDC : MF_Q[q];
+  if (isStk) { const t = SOL_MINTS.mainnet[base]; if (!t || !t.stock) return 'none'; }
+  const kept = (S.mfKeys = S.mfKeys || {}), kk = base + ':' + quote;
+  if (isStk && STK.mfKey[base]) return STK.mfKey[base];
+  if (kept[kk] && Date.now() - kept[kk].at < 7 * 864e5) { if (isStk) STK.mfKey[base] = kept[kk].mk; return kept[kk].mk || 'none'; }
+  const keep = (mk) => { kept[kk] = { mk: mk || '', at: mk ? Date.now() : Date.now() - 7 * 864e5 + 1800000 }; saveS(); if (mk) { if (isStk) STK.mfKey[base] = mk; else (ST.mfKey = ST.mfKey || {})['mf:' + q] = mk; } else if (isStk) STK.mfKey[base] = 'none'; return mk || 'none'; };   /* "none" kept 30 min */
+  try { const u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '') + `/mf/market?base=${base}&quote=${quote}`;
+    const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
+    if (r.ok) { const j = await r.json(); return keep(j.market); } } catch (e) {}
+  const r2 = await getJ(`${JUP}/quote?inputMint=${base}&outputMint=${quote}&amount=${isStk ? 10 ** SOL_MINTS.mainnet[base].d : 100000000}&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);   /* the old way, last */
+  const a = r2 && r2.routePlan && r2.routePlan[0] && r2.routePlan[0].swapInfo.ammKey; if (a) return keep(a);
+  MF_LOOKERR = 'lookup'; return 'none';
 }
 async function mfLoad(q = ST.q, fresh) {   /* fresh read of a pair's Manifest market (SOL must be the base, the dollar coin the quote) */
-  const mk = await mfKeyFor(q); if (!mk || mk === 'none') throw new Error(mfIsStk(q) ? `No Manifest market for ${mfSymQ(q)} right now.` : `No Manifest market for SOL/${q}.`);
+  const mk = await mfKeyFor(q); if (!mk || mk === 'none') throw new Error(MF_LOOKERR ? `Couldn't reach Manifest's market list right now. Try again in a minute.` : mfIsStk(q) ? `No Manifest market for ${mfSymQ(q)} right now.` : `No Manifest market for SOL/${q}.`);
   /* v2.42x: right after our own order the Liquidfi server's 10 s cache can still hold the old book; a tiny minContextSlot (always met) makes it a new request */
   const r = await solRpc('getAccountInfo', [mk, { encoding: 'base64', commitment: 'confirmed', ...(fresh || mfFreshUntil > Date.now() ? { minContextSlot: 1 + (Date.now() % 997) } : {}) }]); const v = r && r.value; if (!v || !v.data) throw new Error("Couldn't read the Manifest market.");
   if (v.owner && v.owner !== MNF_PROG) throw new Error('That market is not a Manifest market. Stopped.');
