@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50t</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50v</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -577,7 +577,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- TRADE -->
 <section class="scr" id="s-trade">
-  <div class="top" style="min-height:40px"><div class="l" style="gap:6px"><button class="ico back" data-act="scrBack" aria-label="Back">‹</button><button class="b-out sm" id="tPair" data-act="tPairPick" style="font-weight:700;font-size:16px;padding:6px 12px">XLM/USDC ▾</button><button class="ico" data-act="pxSheet" data-c="trade" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="tFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div class="top" style="min-height:40px"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-act="scrBack" aria-label="Back">‹</button><button class="b-out sm" id="tPair" data-act="tPairPick" style="font-weight:700;font-size:16px;padding:6px 10px;white-space:nowrap">XLM/USDC ▾</button><button class="ico" data-act="tPairSwap" aria-label="Flip the pair" title="Flip the pair" style="width:32px;height:38px;font-size:17px;flex:none">⇄</button><button class="ico" data-act="pxSheet" data-c="trade" aria-label="Price alert" style="width:32px;height:38px;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="tFrom" data-act="tWalPick" style="font-size:14px;padding:6px 10px;max-width:40%;flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
   <div class="card" style="padding:10px 14px"><div class="book" id="tBook"></div></div>
   <div class="card" style="padding:10px 14px;gap:6px"><div class="top"><span class="lbl" style="font-size:12px">Last sales</span><span class="grn" style="font-size:12px;font-weight:700">streaming</span></div><div id="tLast" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"></div></div>
   <div class="trow"><div class="seg tsm" id="tSide"><button class="on" data-v="buy" id="tSideB">Buy</button><button data-v="sell" id="tSideS">Sell</button></div>
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50t</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50v</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50t · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50v · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16350,7 +16350,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50t';
+const APP_VER = 'v2.50v';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -23527,7 +23527,8 @@ function tPairAssets() {   // XLM, the known tokens, extra known, and every toke
 function tPairSheet() {
   const L = tPairAssets(), p = TP(), nm = (k) => (L.find((x) => x.k === k) || { lbl: kName(k) }).lbl, has = (k) => L.some((x) => x.k === k);
   const ok = L.filter((x) => x.k !== 'XLM' && x.k !== uKey() && !/unverified/.test(x.lbl));   // look-alikes stay out of the quick list
-  const quick = [['XLM', uKey()], ...ok.map((x) => ['XLM', x.k]), ...ok.map((x) => [x.k, uKey()])].filter(([b, q]) => has(b) && has(q) && b !== q);
+  const kn = new Set((KNOWN[S.net] || []).map((t) => t.code + ':' + t.issuer)), coinLike = ok.filter((x) => !kn.has(x.k));   /* v2.50u: a coin token (XRP on Stellar) is quoted in XLM too: XRP/XLM */
+  const quick = [['XLM', uKey()], ...ok.map((x) => ['XLM', x.k]), ...coinLike.map((x) => [x.k, 'XLM']), ...ok.map((x) => [x.k, uKey()])].filter(([b, q]) => has(b) && has(q) && b !== q);
   const opts = (sel) => L.map((x) => `<option value="${esc(x.k)}"${x.k === sel ? ' selected' : ''}>${esc(x.lbl)}</option>`).join('');
   pending = null;
   sheet(`<h2>Pick a market</h2>
@@ -23539,6 +23540,7 @@ function tPairSheet() {
 }
 function tPairSet(b, q) {
   if (!b || !q || b === q) return toast('Pick two different tokens.');
+  if (T.replace) { T.replace = null; toast('Pair changed, so editing that stop ended. Your stop is unchanged.', 5000); }   /* v2.50v: a stop edit must not replace onto another pair */
   NS().tPair = { b, q }; saveS(); $('#tPx').value = ''; $('#tAmt').value = ''; T.pxTyped = false;
   if (!stopPairOK() && T.mode === 'stop') T.mode = 'mkt';
   closeSheet(); drawTrade();
@@ -24916,7 +24918,8 @@ document.addEventListener('click', async (e) => {
     xtReview, xtEditOk: () => xtEditOk(+t.dataset.seq),
     xrWatchTrade: () => { pending = null; sheet(`<h2>This wallet is watch only</h2><div class="mu" style="font-size:15px">Liquidfi has its address but not its key, so it can show balances but can't trade or send. To trade from it, add it with its key: Accounts → + Add wallet → XRP Ledger → Import, and paste its secret (s…). The screen shows "✓ Opens r…" so you can check it's this wallet. Then remove this watch-only copy.</div><div class="addr">${esc(xrSel)}</div><button class="b-light big" data-act="closeSheet">OK</button>`); },
     xrRemoveMe: () => { const i = (K.xr || []).findIndex((o) => o.w && o.w.classicAddress === xrSel); if (i < 0) return; t.dataset.i = i; A.rmXr(); },
-    tPairPick: () => symSearch('trade'), tPairSet: () => tPairSet(t.dataset.b, t.dataset.q), tPairUse: () => tPairSet($('#tpB').value, $('#tpQ').value), tPairFlip: () => { const b = $('#tpB'), q = $('#tpQ'), x = b.value; b.value = q.value; q.value = x; },
+    tPairPick: () => symSearch('trade'), tPairSet: () => tPairSet(t.dataset.b, t.dataset.q), tPairUse: () => tPairSet($('#tpB').value, $('#tpQ').value), tPairSwap: () => { const p = TP(); tPairSet(p.q, p.b); },   /* v2.50u (Jeff: "Shouldn't we have a XRP/XLM button or a flip button?") */
+    tPairFlip: () => { const b = $('#tpB'), q = $('#tpQ'), x = b.value; b.value = q.value; q.value = x; },
     vanCancel: () => { const sol = VAN.run && VAN.run.sol; vanStop(); closeSheet(); toast(sol ? 'Stopped.' : 'Stopped. Nothing was paid.'); }, vanPay: () => vanPay(), vanDrop: () => { VANHIT = null; closeSheet(); toast('Discarded.'); },
     clOpen: () => closeWallet(), clReview: () => closeReview(),
     homeRemove: () => { const i = K.x.findIndex((o) => o.kp.publicKey() === homeAddr); if (i < 0) return; t.dataset.i = i; A.rmAcct(); },
