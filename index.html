@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50v</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50w</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50v</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50w</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50v · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50w · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16350,7 +16350,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50v';
+const APP_VER = 'v2.50w';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16695,49 +16695,89 @@ async function solSwapCore(F, T, amt, btn, btnTxt, title, opts = {}) {   /* shar
     const fc = { mint: F.mint, d: F.d, t22: F.t22, ata: F.ata, sol: F.v === 'SOL', sym: F.c };
     let FP = await solFeePlan(o, d, fc, units);
     if (F.v === 'SOL' && !FP.ix && SOL_FEE.owner && SOL_FEE.owner !== o.addr && solNet() === 'mainnet') { units -= units * BigInt(SOL_FEE.bps) / 10000n + 1n; FP = await solFeePlan(o, d, fc, units); }   /* Max SOL: the fee comes out of the amount */
-    const feeIx = FP.ix;
-    const sw = F.v === 'SOL' ? units : units - FP.tok;
-    // one plain transaction holds ~1232 bytes: if Jupiter's best route is too big, ask again for a simpler one (fewer accounts, then one hop)
-    let q, ixs, lastErr = null;
-    /* v2.40w best execution: Jupiter's route isn't always the best price (Nov 14: $100 sell paid 69.459 by route vs 69.469 straight at ZeroFi).
-       Also price the two tightest venues directly (from the Trade screen's venue quotes, when fresh) and try the best-paying one first. */
-    const slip = opts.slip || 50, base = `/quote?inputMint=${F.mint}&outputMint=${T.mint}&amount=${sw}&slippageBps=${slip}&asLegacyTransaction=true&restrictIntermediateTokens=true`;
-    let tries = ['maxAccounts=40', 'maxAccounts=26', 'maxAccounts=20&onlyDirectRoutes=true'];
-    if (solNet() === 'mainnet' && [F.mint, T.mint].includes(WSOL)) {   /* v2.40x: priced at order time, the market makers that usually lead plus Orca */
-      const top = ['ZeroFi', 'BisonFi', 'HumidiFi', 'SolFi V2', 'GoonFi V2', 'Whirlpool'].map((dx) => 'onlyDirectRoutes=true&dexes=' + encodeURIComponent(dx));
-      const Qs = await Promise.all(['maxAccounts=40', ...top].map((l) => jupGet(base + '&' + l).then((q) => ({ l, out: +q.outAmount || 0 })).catch(() => ({ l, out: 0 }))));
-      const best = Qs.reduce((m, x) => (x.out > m.out ? x : m), Qs[0]);
-      if (best.l !== 'maxAccounts=40' && best.out > Qs[0].out) tries = [best.l, ...tries];
+    const slip = opts.slip || 50;
+    /* v2.50w: the Jupiter part is built by jBuild(units) so it can be rebuilt for what's left after Manifest (or for all of it, if Manifest's part didn't land) */
+    const jBuild = async (U, FPx) => {
+      const swx = F.v === 'SOL' ? U : U - FPx.tok, feeIx = FPx.ix;
+      // one plain transaction holds ~1232 bytes: if Jupiter's best route is too big, ask again for a simpler one (fewer accounts, then one hop)
+      let q, ixs, lastErr = null;
+      /* v2.40w best execution: Jupiter's route isn't always the best price (Nov 14: $100 sell paid 69.459 by route vs 69.469 straight at ZeroFi).
+         Also price the two tightest venues directly (from the Trade screen's venue quotes, when fresh) and try the best-paying one first. */
+      const base = `/quote?inputMint=${F.mint}&outputMint=${T.mint}&amount=${swx}&slippageBps=${slip}&asLegacyTransaction=true&restrictIntermediateTokens=true`;
+      let tries = ['maxAccounts=40', 'maxAccounts=26', 'maxAccounts=20&onlyDirectRoutes=true'];
+      if (solNet() === 'mainnet' && [F.mint, T.mint].includes(WSOL)) {   /* v2.40x: priced at order time, the market makers that usually lead plus Orca */
+        const top = ['ZeroFi', 'BisonFi', 'HumidiFi', 'SolFi V2', 'GoonFi V2', 'Whirlpool'].map((dx) => 'onlyDirectRoutes=true&dexes=' + encodeURIComponent(dx));
+        const Qs = await Promise.all(['maxAccounts=40', ...top].map((l) => jupGet(base + '&' + l).then((q) => ({ l, out: +q.outAmount || 0 })).catch(() => ({ l, out: 0 }))));
+        const best = Qs.reduce((m, x) => (x.out > m.out ? x : m), Qs[0]);
+        if (best.l !== 'maxAccounts=40' && best.out > Qs[0].out) tries = [best.l, ...tries];
+      }
+      for (const lim of tries) {
+        try {
+          q = await jupGet(base + '&' + lim);
+          const r = await fetch(JUP + '/swap-instructions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quoteResponse: q, userPublicKey: o.addr, wrapAndUnwrapSol: true, asLegacyTransaction: true }) });
+          const j = await r.json().catch(() => ({})); if (!r.ok || !j.swapInstruction) throw new Error(j.error || "Jupiter couldn't build this swap.");
+          if ((j.addressLookupTableAddresses || []).length) throw new Error('too big');
+          ixs = [...(feeIx ? [feeIx] : []), ...(j.setupInstructions || []).map((x) => jupIx(x, o.addr)), jupIx(j.swapInstruction, o.addr), ...(j.cleanupInstruction ? [jupIx(j.cleanupInstruction, o.addr)] : [])];
+          await solSim(o, ixs); lastErr = null; break;
+        } catch (e) { lastErr = e; ixs = null; if (!/too big|too large/i.test(e.message || '')) break; }
+      }
+      if (lastErr) throw (/too big|too large/i.test(lastErr.message || '') ? new Error('No route small enough for one transaction right now. Try a smaller amount or swap through USDC first.') : lastErr);
+      return { q, ixs, FP: FPx, sw: swx };
+    };
+    let J = await jBuild(units, FP); let { q, ixs } = J; const sw = J.sw;
+    /* v2.50w Manifest first (Trade SOL and stock market orders): take Manifest's orders priced at or better than Jupiter's quote for the
+       whole amount, in one exact transaction; Jupiter then fills what's left. A wallet with no Manifest spot yet uses Manifest only if it
+       saves more than the spot's one-time cost. */
+    let MT = null, JR = null;
+    if (opts.mfq && solNet() === 'mainnet') {
+      try { const M = await mfLoad(opts.mfq, true), buy = F.mint === M.quoteMint, bm = buy ? T.mint : F.mint;
+        if (bm === M.baseMint && (buy || F.mint === M.baseMint)) {
+          const qb = (buy ? +q.outAmount : +q.inAmount) / 10 ** M.bd, qq = (buy ? +q.inAmount : +q.outAmount) / 10 ** M.qd, pJ = qq / qb;
+          const W = mfTakeWalk(M, buy, pJ, o.addr, buy ? { quote: sw } : { base: sw });
+          if (W.quote >= MNF_MIN_USD) {   /* Manifest's Swap needs no seat: every wallet gets its prices */
+            const used = buy ? W.q : W.atoms, left = units - used;
+            MT = { M, W, buy };
+            const leftUsd = buy ? Number(left) / 10 ** M.qd : Number(left) / 10 ** M.bd * pJ;
+            if (left > 0n && leftUsd >= MNF_MIN_USD) { const FP2 = await solFeePlan(o, d, fc, left); JR = await jBuild(left, FP2); }
+          } } } catch (e) { MT = null; JR = null; }
     }
-    for (const lim of tries) {
-      try {
-        q = await jupGet(base + '&' + lim);
-        const r = await fetch(JUP + '/swap-instructions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quoteResponse: q, userPublicKey: o.addr, wrapAndUnwrapSol: true, asLegacyTransaction: true }) });
-        const j = await r.json().catch(() => ({})); if (!r.ok || !j.swapInstruction) throw new Error(j.error || "Jupiter couldn't build this swap.");
-        if ((j.addressLookupTableAddresses || []).length) throw new Error('too big');
-        ixs = [...(feeIx ? [feeIx] : []), ...(j.setupInstructions || []).map((x) => jupIx(x, o.addr)), jupIx(j.swapInstruction, o.addr), ...(j.cleanupInstruction ? [jupIx(j.cleanupInstruction, o.addr)] : [])];
-        await solSim(o, ixs); lastErr = null; break;
-      } catch (e) { lastErr = e; ixs = null; if (!/too big|too large/i.test(e.message || '')) break; }
-    }
-    if (lastErr) throw (/too big|too large/i.test(lastErr.message || '') ? new Error('No route small enough for one transaction right now. Try a smaller amount or swap through USDC first.') : lastErr);
-    const out = solUi(T.mint, T.d, +q.outAmount), min = solUi(T.mint, T.d, +q.otherAmountThreshold), imp = Math.abs(+q.priceImpactPct || 0) * 100;
-    const via = [...new Set((q.routePlan || []).map((x) => (x.swapInfo || {}).label).filter(Boolean))].slice(0, 3).join(', ');
+    const qJ = MT ? (JR ? JR.q : null) : q;   /* the Jupiter part's quote (none: Manifest fills it all) */
+    const mOut = MT ? (MT.buy ? MT.W.base : MT.W.quote) : 0, mMin = MT ? (MT.buy ? MT.W.base : Number(MT.W.q - MT.W.q / MF_TAKE_BUF - 2n) / 10 ** MT.M.qd) : 0;
+    const out = mOut + (qJ ? solUi(T.mint, T.d, +qJ.outAmount) : 0), min = mMin + (qJ ? solUi(T.mint, T.d, +qJ.otherAmountThreshold) : 0), imp = qJ ? Math.abs(+qJ.priceImpactPct || 0) * 100 : 0;
+    const via = qJ ? [...new Set((qJ.routePlan || []).map((x) => (x.swapInfo || {}).label).filter(Boolean))].slice(0, 3).join(', ') : '';
     const opens = T.v !== 'SOL' && !d.toks.some((t) => t.mint === T.mint);
-    const items = [{ k: 'Pay', v: `${solAmt(solUi(F.mint, F.d, sw))} ${F.c}`, hl: 1 }, { k: 'Get about', v: `${m2(out)} ${T.c}`, n: `at least ${m2(min)} ${T.c} or nothing trades` },
-      ...(FP.ix ? [{ k: 'Liquidfi fee', v: FP.show, n: `${(SOL_FEE.bps / 100).toFixed(2)}%${FP.usd >= 0.01 ? ' · about $' + FP.usd.toFixed(2) : ''}` }] : []),
-      ...(imp >= 0.01 ? [{ k: 'Price impact', v: imp.toFixed(2) + '%' }] : []), ...(via ? [{ k: 'Route', v: via }] : []), { k: 'Network fee', v: 'about 0.00003 SOL' },
+    const fee = MT ? null : FP, feeUsd = MT ? SOL_FEE.bps / 1e4 * (MT.buy ? solUi(F.mint, F.d, units) : out) : 0;
+    const mfRow = MT ? [{ k: '① Manifest', v: MT.buy ? `get ${mfBase(MT.M.q, MT.W.base)}` : `sell ${mfBase(MT.M.q, MT.W.base)}`, n: `${MT.W.n} order${MT.W.n > 1 ? 's' : ''} on its book at or better than Jupiter's price, about ${(mfIsStk(MT.M.q) ? mfPxS(MT.M.q, MT.W.px) : MT.W.px).toFixed(mfIsStk(MT.M.q) ? 2 : 3)}${mfIsStk(MT.M.q) ? ' per share' : ''} · exact size or nothing` },
+      { k: '② Jupiter', v: qJ ? `the rest · ${via || 'best route'}` : 'nothing left', n: qJ ? 'if Manifest’s book moves first, Jupiter takes all of it instead' : '' }] : [];
+    const items = [{ k: 'Pay', v: `${solAmt(solUi(F.mint, F.d, MT ? units : sw))} ${F.c}`, hl: 1 }, ...mfRow, { k: 'Get about', v: `${m2(out)} ${T.c}`, n: `at least ${m2(min)} ${T.c} or nothing trades` },
+      ...(fee && fee.ix ? [{ k: 'Liquidfi fee', v: fee.show, n: `${(SOL_FEE.bps / 100).toFixed(2)}%${fee.usd >= 0.01 ? ' · about $' + fee.usd.toFixed(2) : ''}` }] : []),
+      ...(MT && SOL_FEE.owner && SOL_FEE.owner !== o.addr ? [{ k: 'Liquidfi fee', v: `${(SOL_FEE.bps / 100).toFixed(2)}% on each part`, n: feeUsd >= 0.01 ? `about $${feeUsd.toFixed(2)} · Manifest itself charges nothing` : 'Manifest itself charges nothing' }] : []),
+      ...(imp >= 0.01 ? [{ k: 'Price impact', v: imp.toFixed(2) + '%' }] : []), ...(via && !MT ? [{ k: 'Route', v: via }] : []), { k: 'Network fee', v: MT && qJ ? 'about 0.00006 SOL (two transactions)' : 'about 0.00003 SOL' },
       ...(opens ? [{ foot: `This wallet has never held ${T.c}, so this also opens a ${T.c} account: ${SOL_RENT.tok / 1e9} SOL deposit, refundable if you close it later.` }] : []),
       ...(imp >= 1 ? [{ foot: `⚠ Price impact is ${imp.toFixed(1)}%: this trade moves the price. Consider a smaller amount.` }] : [])];
     back();
-    confirmSheet(title || `Swap ${m2(amt)} ${F.c} → ${T.c}`, `Solana · ${esc(o.name)} · through Jupiter`, items, title ? 'Confirm' : 'Swap', async () => {
+    confirmSheet(title || `Swap ${m2(amt)} ${F.c} → ${T.c}`, `Solana · ${esc(o.name)} · ${MT ? 'Manifest first, then Jupiter' : 'through Jupiter'}`, items, title ? 'Confirm' : 'Swap', async () => {
       const qm = [F.mint, T.mint].find((x) => x !== WSOL), side = T.mint === WSOL ? 'buy' : 'sell', fq = [F.mint, T.mint].includes(WSOL) && ['EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'].includes(qm);
-      let E = null; if (fq) { const qsol = (side === 'buy' ? +q.outAmount : +q.inAmount) / 1e9, qd = (side === 'buy' ? +q.inAmount : +q.outAmount) / 1e6;
-        E = { t: Date.now(), w: o.addr, side, qm, qsol, qpx: qd / qsol, cap: slip, via, lit: cxVwap(side, qsol), test: !!opts.test, st: 'sent' }; FQ.push(E); fqSave(); }
-      const pb = cur === 'strade' ? tPend(title || `Swap ${m2(amt)} ${F.c} → ${T.c}`, 'strade', o.addr) : null;   /* v2.42x: Trade SOL market orders use the banner */
-      try { const r = await solSendIxs(o, ixs, solWaitLabel);
-        if (pb) { tPendSet(pb, r.state === 'ok' ? '✓ Sent' : r.state === 'pending' ? 'Not confirmed yet' : 'Not done', r.state === 'ok' ? 'grn' : r.state === 'pending' ? 'amb' : 'red', r.state === 'ok' ? 'filled on Solana' : r.state === 'expired' ? 'it expired before Solana took it; nothing moved' : r.state === 'pending' ? 'check the wallet in a minute before trying again' : solTxErr(r.err), true); }
-        if (E) { E.sig = r.sig; E.st = r.state; if (r.state === 'ok') await fqFill(E, o.addr, Number(FP.lam || 0n), Number(FP.tok || 0n) / 10 ** 6).catch(() => {}); fqSave(); if (cur === 'strade') fqPaint(); }
-        if (cur === 'strade' && r.state === 'ok') { closeSheet(); delete SOLA[solSel]; if (!pb) toast('Trade done.'); return drawSTrade(); } solResult(r, title ? 'Trade' : 'Swap'); } catch (e) { if (pb) tPendSet(pb, 'Failed', 'red', e.message || String(e), true); closeSheet(); toast(e.message || String(e), 6000); } }, false, 'b-acc', 'Swapping…', true);
+      const sendJ = async (Jx) => {   /* one Jupiter transaction, kept in the trade history like before */
+        const qx = Jx.q, vx = [...new Set((qx.routePlan || []).map((x) => (x.swapInfo || {}).label).filter(Boolean))].slice(0, 3).join(', ');
+        let E = null; if (fq) { const qsol = (side === 'buy' ? +qx.outAmount : +qx.inAmount) / 1e9, qd = (side === 'buy' ? +qx.inAmount : +qx.outAmount) / 1e6;
+          E = { t: Date.now(), w: o.addr, side, qm, qsol, qpx: qd / qsol, cap: slip, via: vx, lit: cxVwap(side, qsol), test: !!opts.test, st: 'sent' }; FQ.push(E); fqSave(); }
+        const r = await solSendIxs(o, Jx.ixs, solWaitLabel);
+        if (E) { E.sig = r.sig; E.st = r.state; if (r.state === 'ok') await fqFill(E, o.addr, Number(Jx.FP.lam || 0n), Number(Jx.FP.tok || 0n) / 10 ** 6).catch(() => {}); fqSave(); if (cur === 'strade') fqPaint(); }
+        return r; };
+      const ttl = title || `Swap ${m2(amt)} ${F.c} → ${T.c}`, pb = cur === 'strade' || cur === 'stk' ? tPend(ttl, cur, o.addr) : null;   /* v2.42x: Trade SOL market orders use the banner (v2.50w: stock ones too) */
+      const say = (r) => (r.state === 'ok' ? 'filled on Solana' : r.state === 'expired' ? 'it expired before Solana took it; nothing moved' : r.state === 'pending' ? 'check the wallet in a minute before trying again' : solTxErr(r.err));
+      try {
+        let r, note = '';
+        if (MT) { MF_BUSY++;
+          try { let m = { ok: false }; try { m = await mfTakeSend(o, MT.M, MT.buy, MT.W, (t) => { if (pb) tPendSet(pb, t, 'amb'); }); } catch (e) { m = { ok: false }; }
+            if (m.ok && !JR) r = m.r;
+            else if (m.ok) { if (pb) tPendSet(pb, 'Jupiter: the rest…', 'amb'); r = await sendJ(JR); note = r.state === 'ok' ? `${mfBase(MT.M.q, MT.W.base)} on Manifest, the rest through Jupiter` : `${mfBase(MT.M.q, MT.W.base)} filled on Manifest; Jupiter's part: ${say(r)}`; if (r.state !== 'ok') r = { ...r, part: 1 }; }
+            else { if (pb) tPendSet(pb, 'Manifest moved: Jupiter takes all of it…', 'amb'); const d2 = await solLoad(o.addr, true); const FP3 = await solFeePlan(o, d2, fc, units); r = await sendJ(await jBuild(units, FP3)); note = r.state === 'ok' ? "Manifest's book moved first, so Jupiter filled all of it" : ''; }
+          } finally { MF_BUSY--; mfAfterTx(o.addr); } }
+        else r = await sendJ(J);
+        if (pb) tPendSet(pb, r.state === 'ok' ? '✓ Sent' : r.part ? 'Partly done' : r.state === 'pending' ? 'Not confirmed yet' : 'Not done', r.state === 'ok' ? 'grn' : r.state === 'pending' || r.part ? 'amb' : 'red', note || say(r), true);
+        if ((cur === 'strade' || cur === 'stk') && (r.state === 'ok' || r.part)) { closeSheet(); delete SOLA[solSel]; if (!pb) toast('Trade done.'); if (cur === 'stk') { stkLoad(); return; } return drawSTrade(); } solResult(r, title ? 'Trade' : 'Swap'); } catch (e) { if (pb) tPendSet(pb, 'Failed', 'red', e.message || String(e), true); closeSheet(); toast(e.message || String(e), 6000); } }, false, 'b-acc', 'Swapping…', true);
   } catch (e) { back(); toast(e.message || String(e), 6000); }
 }
 
@@ -16962,7 +17002,7 @@ async function stkGo(btn) {
   let slip = 50; if (P.lim > 0 && P.est > 0) {   /* the limit is the price per share before Liquidfi's fee, which comes off the amount first */
     const minOut = (buy ? P.amt / P.lim : P.amt * P.lim) * (1 - SOL_FEE.bps / 1e4), room = 1 - minOut / (P.est * (1 - SOL_FEE.bps / 1e4));
     if (room <= 0) return toast('The price is right at your limit. Try again in a moment, or adjust the limit.'); slip = Math.max(1, Math.min(50, Math.floor(room * 1e4))); }
-  return solSwapCore(F, To, P.amt, btn, buy ? 'Review Buy Order' : 'Review Sell Order', `${buy ? 'Buy' : 'Sell'} ${P.t.c} · ${P.t.iss}`, { slip });
+  return solSwapCore(F, To, P.amt, btn, buy ? 'Review Buy Order' : 'Review Sell Order', `${buy ? 'Buy' : 'Sell'} ${P.t.c} · ${P.t.iss}`, { slip, mfq: skQ(P.t) });
 }
 /* ---------- v2.50b Limit on stocks (Jeff: "Why not route like we already do with SOL? We need to be consistant." · "We still
    routing as before so it will still sweep the AMM's then post"): the same order types as Trade SOL. Limit takes everything shown at
@@ -16986,7 +17026,7 @@ function skEqHtml(t) {
   return B.bid || B.ask || B.last ? c3('Bid', B.bid, 'buy') + c3('Ask', B.ask, 'sell') + c3('Last', B.last, B.lastBuy ? 'buy' : 'sell') : '<div style="grid-column:1/-1">Loading market…</div>';
 }
 const stkModeSeg = (m) => `<div class="seg" id="ktMode"><button data-act="stkMode" data-v="mkt" class="${m === 'mkt' ? 'on' : ''}">Market</button><button data-act="stkMode" data-v="lim" class="${m === 'lim' ? 'on' : ''}">Limit</button><button data-act="stkMode" data-v="stop" class="${m === 'stop' ? 'on' : ''}">Stop</button></div>`;
-const SK_NOTE = { lim: 'Takes everything shown at or better than your price across Solana now (each venue fill or kill), then posts the rest on Manifest at your price.', ioc: 'Takes everything shown at or better than your price now; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' };
+const SK_NOTE = { lim: 'Takes Manifest’s book first, then everything else shown at or better than your price across Solana (each piece fill or kill), then posts the rest on Manifest at your price.', ioc: 'Takes Manifest’s book first, then everything else shown at or better than your price; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' };
 function skLimSheet(side, c, px0, sh0) {
   if (solNet() !== 'mainnet') return toast('Stock tokens trade on Solana Mainnet only.');
   if (!usStockGate()) return;
@@ -17045,8 +17085,7 @@ const skQsh = (t, q, buy) => solUi(t.mint, t.d, buy ? +q.outAmount : +q.inAmount
 const skQpx = (t, q, buy) => { if (!q || !(+q.outAmount > 0) || !(+q.inAmount > 0)) return 0; const sh = skQsh(t, q, buy), dol = (buy ? +q.inAmount : +q.outAmount) / 1e6; return sh > 0 ? dol / sh : 0; };
 function skVen(t) {   /* the venues that quoted this token in the book just now (from the routes), plus Manifest */
   const V = []; for (const r of [...STK.rows.bids, ...STK.rows.asks].filter((r) => r.c === t.c)) for (const v of r.all || []) if (v && !V.includes(v)) V.push(v);
-  if (STK.mfKey[t.mint] && STK.mfKey[t.mint] !== 'none' && !V.includes('Manifest')) V.push('Manifest');
-  return V.slice(0, 8);
+  return V.filter((v) => v !== 'Manifest').slice(0, 8);   /* v2.50w: Manifest is taken directly first, not through Jupiter */
 }
 async function skSweepPlan(t, buy, sh, lim, skip = []) {   /* → [{ dx, sh, est }] best first; each sized so its marginal price stays at or under (over, selling) the limit */
   const ok = (p) => p > 0 && (buy ? p <= lim + 1e-9 : p >= lim - 1e-9), small = Math.max(MNF_MIN_USD * 4, 20), amtFor = (s) => (buy ? s * lim : s);
@@ -17118,23 +17157,28 @@ async function skReview(btn) {
     let M = null, plan = [], fokQ = null; const needPost = ltPost(lt);
     if (needPost) { M = await mfLoad(q); const opp = (buy ? M.asks : M.bids).filter((x) => x.sz > 0), best = opp.length ? mfPxS(q, buy ? Math.min(...opp.map((x) => x.px)) : Math.max(...opp.map((x) => x.px))) : null;
       if (lt === 'post' && best != null && (buy ? lim >= best : lim <= best)) { back(); return toast(`Post-only: ${lim} would trade against Manifest's ${buy ? 'offer' : 'bid'} at ${best.toFixed(2)}. Use Limit, or a ${buy ? 'lower' : 'higher'} price.`, 6000); } }
-    const sweepMax = Math.min(sh, buy ? usdc / lim : held);
-    if (ltSweep(lt) && sweepMax * lim >= MNF_MIN_USD) plan = await skSweepPlan(t, buy, sweepMax, lim);
+    const sweepMax = Math.min(sh, buy ? usdc / lim : held), kk = solK(t.mint);
+    let mfT = null;   /* v2.50w: Manifest's book first, exact (the core works in tokens: shares ÷ k, price × k) */
+    if (ltSweep(lt) && sweepMax * lim >= MNF_MIN_USD) { try { M = M || await mfLoad(q); const W = mfTakeWalk(M, buy, lim * kk, o.addr, { base: BigInt(Math.floor(sweepMax / kk * 10 ** M.bd)) }); if (W.quote >= MNF_MIN_USD) mfT = W; } catch (e) {} }
+    const mfSh = mfT ? mfT.base * kk : 0, jMax = sweepMax - mfSh;
+    if (ltSweep(lt) && jMax * lim >= MNF_MIN_USD) plan = await skSweepPlan(t, buy, jMax, lim);
     if (lt === 'fok') { fokQ = await skQt(t, buy, buy ? sh * lim : sh, null, 50); const p = skQpx(t, fokQ, buy), s2 = fokQ ? skQsh(t, fokQ, buy) : 0;
       if (!(p > 0) || (buy ? p > lim : p < lim) || (buy && s2 < sh * 0.999)) { back(); return toast(`FOK: all ${stkN(sh)} ${t.c} can't fill at ${buy ? 'or under' : 'or over'} ${lim} right now (${p > 0 ? 'about ' + p.toFixed(2) : 'no price'}). Nothing sent.`, 6000); } }
-    const take = plan.reduce((a, x) => a + x.sh, 0), rest = Math.max(0, sh - take);
+    const take = plan.reduce((a, x) => a + x.sh, 0) + mfSh, rest = Math.max(0, sh - take);
     const items = [{ k: buy ? 'Buy' : 'Sell', v: `${stkN(sh)} ${t.c} · ${t.iss}`, hl: 1 }, { k: buy ? 'Limit (at most)' : 'Limit (at least)', v: `$${lim} per share` }, { k: 'Order type', v: ST_LT[lt] }];
     if (lt === 'fok') items.push({ k: 'Take now', v: `all ${stkN(sh)} ${t.c} or nothing`, n: `quoted about ${skQpx(t, fokQ, buy).toFixed(2)} · Jupiter route` });
-    if (plan.length) items.push(...plan.map((x) => ({ k: 'Take now', v: `${stkN(x.sh)} ${t.c} · ${x.dx}`, n: `quoted about ${x.est.toFixed(2)} · fill or kill, capped at its quote` })));
+    if (mfT) items.push({ k: '① Take now · Manifest', v: `${stkN(mfSh)} ${t.c}`, n: `${mfT.n} order${mfT.n > 1 ? 's' : ''} on Manifest's book, about $${(mfT.px / kk).toFixed(2)} · exact size or nothing` });
+    if (plan.length) items.push(...plan.map((x) => ({ k: `${mfT ? '② ' : ''}Take now`, v: `${stkN(x.sh)} ${t.c} · ${x.dx}`, n: `quoted about ${x.est.toFixed(2)} · fill or kill, capped at its quote` })));
+    else if (mfT) {}
     else if (ltSweep(lt) && sweepMax * lim < MNF_MIN_USD) items.push({ k: 'Take now', v: 'nothing', n: `taking now spends wallet funds and this wallet has little ${buy ? 'USDC' : t.c} free; the order uses your Manifest balance` });
     else if (ltSweep(lt)) items.push({ k: 'Take now', v: 'nothing', n: `no venue shows a price ${buy ? 'at or under' : 'at or over'} ${lim} right now` });
     if (lt === 'lim' && rest > 1e-9) items.push({ k: 'Post on Manifest', v: `${stkN(rest)} ${t.c} at ${lim}`, n: 'rests on the book until it fills or you cancel · no Liquidfi fee' });
     if (lt === 'post') items.push({ k: 'Post on Manifest', v: `${stkN(sh)} ${t.c} at ${lim}`, n: 'post-only: never trades on arrival · no Liquidfi fee' });
     if (lt === 'ioc' && rest > 1e-9) items.push({ k: 'Not filled', v: `${stkN(rest)} ${t.c}`, n: 'cancelled (immediate or cancel)' });
-    if (lt === 'fok' || plan.length) items.push({ k: 'Liquidfi fee', v: `${(SOL_FEE.bps / 100).toFixed(2)}% of what's taken now`, n: 'same as a market order' });
-    if (needPost && M && !mfSeat(M, o.addr)) items.push({ foot: `First Manifest order for ${t.c} from this wallet: it also opens your spot on that Manifest market, a one-time storage cost of about 0.0006 SOL paid to Solana (not refunded).` });
+    if (lt === 'fok' || plan.length || mfT) items.push({ k: 'Liquidfi fee', v: `${(SOL_FEE.bps / 100).toFixed(2)}% of what's taken now`, n: 'same as a market order' });
+    if (needPost && rest > 1e-9 && M && !mfSeat(M, o.addr)) items.push({ foot: `First Manifest order for ${t.c} from this wallet: it also opens your spot on that Manifest market, a one-time storage cost of about 0.0006 SOL paid to Solana (not refunded).` });
     items.push({ foot: 'If a venue moves before its piece lands, that piece fills nothing (fill or kill). The app looks once more, then takes less or posts it.' });
-    if (!plan.length && lt === 'ioc') { back(); return toast(`IOC: nothing is available ${buy ? 'at or under' : 'at or over'} ${lim} right now. Nothing sent.`, 6000); }
+    if (!plan.length && !mfT && lt === 'ioc') { back(); return toast(`IOC: nothing is available ${buy ? 'at or under' : 'at or over'} ${lim} right now. Nothing sent.`, 6000); }
     back();
     const title = `${ST_LT[lt]} ${buy ? 'buy' : 'sell'} ${stkN(sh)} ${t.c} @ ${lim}`;
     confirmSheet(title, `Solana · ${esc(o.name)} · ${esc(t.c)}/USDC`, items, 'Send', async () => {
@@ -17156,7 +17200,11 @@ async function skRun(o, t, buy, sh, lim, lt, capBps) {
     const r = await solSendIxs(o, b.ixs); return r.state === 'ok' ? `FOK filled: ${stkN(b.sh)} ${t.c}.` : 'FOK killed: the price moved before it landed. Nothing traded.';
   }
   let got = 0, note = '';
-  if (ltSweep(lt)) { const d0 = SOLA[solSel] || await solLoad(o.addr, true), mx = Math.min(sh, buy ? skUsdc(d0) / lim : skHeld(d0, t)); if (mx * lim >= MNF_MIN_USD) { const s = await skSweepRun(o, t, buy, mx, lim, capBps, step); got = s.got; if (s.fails) note = ` (${s.fails} piece${s.fails > 1 ? 's' : ''} faded)`; } }
+  if (ltSweep(lt)) { const d0 = SOLA[solSel] || await solLoad(o.addr, true), mx = Math.min(sh, buy ? skUsdc(d0) / lim : skHeld(d0, t));
+    if (mx * lim >= MNF_MIN_USD) {
+      try { const M0 = await mfLoad(q, true), W = mfTakeWalk(M0, buy, lim * k, o.addr, { base: BigInt(Math.floor(mx / k * 10 ** M0.bd)) });   /* ① Manifest first */
+        if (W.quote >= MNF_MIN_USD) { const r = await mfTakeSend(o, M0, buy, W, step); if (r.ok) { got += r.base * k; note = ` (${stkN(r.base * k)} on Manifest)`; if (STK.M) delete STK.M[t.mint]; } else note = ' (Manifest moved before it landed: nothing traded there)'; } } catch (e) {}
+      if ((mx - got) * lim >= MNF_MIN_USD) { const s = await skSweepRun(o, t, buy, mx - got, lim, capBps, step); got += s.got; if (s.fails) note += ` (${s.fails} piece${s.fails > 1 ? 's' : ''} faded)`; } } }   /* ② Jupiter for the rest */
   const rest = Math.max(0, sh - got);
   if (lt === 'ioc' || rest * lim < 0.01) return `${lt === 'ioc' ? 'IOC' : 'Limit'}: took ${stkN(got)} ${t.c} now${note}.${lt === 'ioc' && rest > 1e-9 ? ` ${stkN(rest)} ${t.c} cancelled.` : ''}`;
   step('Posting on Manifest…');
@@ -17672,7 +17720,7 @@ function stPaintForm() {
   $$('#stSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.side)); $$('#stMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.mode)); $$('#stQ button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.q));
   const h = stHave(), g = $('#stGo'); g.textContent = ST.mode === 'stop' ? `Review ${ST.side === 'buy' ? 'Buy' : 'Sell'} Stop` : ST.mode === 'lim' ? `Review ${ST_LT[ST.lt] || 'Limit'} ${ST.side === 'buy' ? 'Buy' : 'Sell'}` : ST.side === 'buy' ? 'Review Buy Order' : 'Review Sell Order'; g.className = (ST.side === 'buy' ? 'b-grn' : 'b-red') + ' big'; g.disabled = false; sstPaintForm();
   { const w = $('#stLimW'); if (w) w.style.display = ST.mode === 'lim' ? 'flex' : 'none'; const pw = $('#stPxW'); if (pw) pw.style.display = ST.mode === 'lim' ? '' : 'none'; { const ls = $('#stLtSel'); if (ls && ls.value !== ST.lt) ls.value = ST.lt; } const pq = $('#stPxQ'); if (pq) pq.textContent = ST.q;
-    const ln = $('#stLtNote'); if (ln) ln.textContent = { lim: 'Takes everything shown at or better than your price across Solana now (each venue fill or kill), then posts the rest on Manifest at your price.', law: 'Fee-aware: takes now only where a venue pays enough better than your price to cover the 0.25% fee, so you never net worse than your price. The rest posts on Manifest at your price, no fee.', ioc: 'Takes everything shown at or better than your price now; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' }[ST.lt] || ''; }
+    const ln = $('#stLtNote'); if (ln) ln.textContent = { lim: 'Takes Manifest’s book first, then everything else shown at or better than your price across Solana (each piece fill or kill), then posts the rest on Manifest at your price.', law: 'Fee-aware: takes now only where a venue pays enough better than your price to cover the 0.25% fee, so you never net worse than your price. The rest posts on Manifest at your price, no fee.', ioc: 'Takes Manifest’s book first, then everything else shown at or better than your price; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' }[ST.lt] || ''; }
   { const mf = ST.mode === 'lim' && ST.mfFree && ST.mfFree.q === ST.q ? ST.mfFree : null, onM = mf ? (ST.side === 'buy' ? (mf.quote >= 0.01 ? ` + ${m2(mf.quote)} on Manifest` : '') : (mf.base >= 0.000001 ? ` + ${solAmt(mf.base)} on Manifest` : '')) : '';
     $('#stHave').textContent = ST.side === 'buy' ? `You have ${m2(h.q)} ${ST.q}${onM} to buy with` : `You have ${m2(h.sol)} SOL${onM} to sell (${SOL_KEEP} SOL stays for fees)`; }
   const n = $('#stModeNote'); n.style.display = 'none'; n.textContent = '';
@@ -18238,7 +18286,7 @@ const ST_LT = { lim: 'Limit', law: 'Limit AW', ioc: 'IOC', fok: 'FOK', post: 'Po
 const stFeeRate = (o) => (SOL_FEE.owner && o && SOL_FEE.owner !== o.addr && solNet() === 'mainnet' ? SOL_FEE.bps / 1e4 : 0);
 const stSweepLim = (lt, buy, lim, o) => { if (lt !== 'law') return lim; const f = stFeeRate(o); return buy ? lim / (1 + f) : lim * (1 + f); };
 const ltPost = (lt) => lt === 'lim' || lt === 'law' || lt === 'post', ltSweep = (lt) => lt === 'lim' || lt === 'law' || lt === 'ioc';
-const ST_SWEEP_V = ['HumidiFi', 'ZeroFi', 'BisonFi', 'SolFi V2', 'GoonFi V2', 'TesseraV', 'Whirlpool', 'Raydium CLMM', 'Meteora DLMM', 'Manifest'];
+const ST_SWEEP_V = ['HumidiFi', 'ZeroFi', 'BisonFi', 'SolFi V2', 'GoonFi V2', 'TesseraV', 'Whirlpool', 'Raydium CLMM', 'Meteora DLMM'];   /* v2.50w: Manifest is taken directly first (mfTake…), not through Jupiter */
 const MNF_MAX_CHUNKS = 4, MNF_MIN_USD = 1;
 const optNone = Uint8Array.of(0);
 const i8b = (v) => Uint8Array.of(v & 255);
@@ -18338,6 +18386,66 @@ async function mfWithdrawIxs(o, d, M, cancel = []) {   /* cancel these orders an
   if (s.quote > 0n) { const t = d.toks.find((x) => x.mint === M.quoteMint), a = (t && t.ata) || await solAta(o.addr, M.quoteMint); if (!t || !t.ata) ixs.push(ixAtaOpen(o.addr, a, o.addr, M.quoteMint)); ixs.push(ixMfWd(o.addr, M.key, a, M.quoteVault, M.quoteMint, s.quote)); }
   return ixs;
 }
+/* ---------- v2.50w Manifest first (Jeff, Dec 10: "do the Manifest 1st routing then Jupiter then back to Manifest"): Jupiter stopped
+   routing through Manifest, so its book is taken here directly. Read the book on the chain (exact sizes), take every order at your price
+   or better in ONE transaction with Manifest's own Swap (no seat needed). The minimum received is exactly what the book showed, so if
+   the book moved the whole transaction fails and nothing trades (then Jupiter, then post).
+   Stops before your own resting orders (no trading with yourself) and before "global" orders (they need extra accounts). Liquidfi's
+   0.25% on this part, same as any taken part; Manifest itself charges nothing. ---------- */
+const MF_TAKE_BUF = 10000n;   /* selling: the minimum out is 0.01% under what the book showed, for rounding */
+const mfLimA = (P) => (P.e >= 0 ? BigInt(P.m) * 10n ** BigInt(P.e + 18) : P.e >= -18 ? BigInt(P.m) * 10n ** BigInt(18 + P.e) : BigInt(P.m) / 10n ** BigInt(-18 - P.e));   /* Manifest's D18 price */
+function mfTakeWalk(M, buy, lim, me, cap) {   /* cap = { base: atoms } or { quote: atoms } → { atoms, cost (buy) / got (sell) in quote atoms, px, P, n } */
+  const P = mfPrice(lim, M.bd, M.qd, buy), LA = mfLimA(P), seat = mfSeat(M, me), my = seat ? seat.i : -1;
+  const side = (buy ? M.asks : M.bids).filter((o) => o.atoms > 0n).sort((a, b) => (buy ? (a.pxA < b.pxA ? -1 : a.pxA > b.pxA ? 1 : 0) : (a.pxA > b.pxA ? -1 : a.pxA < b.pxA ? 1 : 0)));
+  let atoms = 0n, q = 0n, n = 0; const E18 = 10n ** 18n;
+  for (const o of side) {
+    if (buy ? o.pxA > LA : o.pxA < LA) break; if (o.ti === my || o.t === 3) break;   /* past your price · your own order · a global order */
+    let a = o.atoms;
+    if (cap.base != null) { const left = cap.base - atoms; if (left <= 0n) break; if (a > left) a = left; }
+    else { const left = cap.quote - q; if (left <= 0n) break; const fit = left * E18 / o.pxA; if (fit <= 0n) break; if (a > fit) a = fit; }
+    const qa = buy ? (a * o.pxA + E18 - 1n) / E18 : a * o.pxA / E18;   /* buying: rounded up (what it can cost) · selling: down (what you surely get) */
+    atoms += a; q += qa; n++;
+  }
+  return { atoms, q, n, P, base: Number(atoms) / 10 ** M.bd, quote: Number(q) / 10 ** M.qd, px: atoms > 0n ? (Number(q) / 10 ** M.qd) / (Number(atoms) / 10 ** M.bd) : 0 };
+}
+/* Manifest's own Swap instruction (the one Jupiter used): coins go in from the wallet and come straight back; a wallet with no seat gets one for
+   this transaction only (nothing left behind, no storage cost). Exact-in with a minimum out = what the book showed, so if the book got worse
+   the whole transaction fails and nothing trades. Accounts as Manifest's SwapContext reads them (checked against its code, Dec 10):
+   payer, market, system, your base account, your quote account, base vault, quote vault, base token program, [base mint if Token-2022],
+   quote token program. Data: 4, in (u64), min out (u64), base in (bool), exact in (bool). */
+const ixMfSwap = (me, M, tb, tq, inA, outA, baseIn) => sIx(MNF_PROG, [{ k: me, s: 1, w: 1 }, { k: M.key, w: 1 }, { k: SOL_PROG.sys }, { k: tb, w: 1 }, { k: tq, w: 1 }, { k: M.baseVault, w: 1 }, { k: M.quoteVault, w: 1 },
+  { k: M.t22 ? SOL_PROG.tok22 : SOL_PROG.tok }, ...(M.t22 ? [{ k: M.baseMint }] : []), { k: SOL_PROG.tok }], u8cat(Uint8Array.of(4), u64le(inA), u64le(outA), Uint8Array.of(baseIn ? 1 : 0, 1)));
+async function mfTakeIxs(o, d, M, buy, W) {   /* one transaction: Liquidfi fee, then Manifest's Swap for exactly what the book showed */
+  const ixs = [], isSol = M.baseMint === WSOL, C = solCoins(d);
+  const F = buy ? C.find((c) => c.mint === M.quoteMint) : isSol ? C.find((c) => c.v === 'SOL') : C.find((c) => c.mint === M.baseMint);
+  if (!F) throw new Error(buy ? `No ${M.qn} in this wallet.` : `No ${M.sym} in this wallet.`);
+  const FP = await solFeePlan(o, d, { mint: F.mint, d: F.d, t22: F.t22, ata: F.ata, sol: F.v === 'SOL', sym: F.c }, buy ? W.q : W.atoms);
+  if (FP.ix) ixs.push(FP.ix);
+  const tq = await solAta(o.addr, M.quoteMint), tb = isSol ? await solAta(o.addr, WSOL) : await solAta(o.addr, M.baseMint, M.t22);
+  if (buy) { const t = d.toks.find((x) => x.mint === M.quoteMint); if (!t || !t.ata) throw new Error(`No ${M.qn} in this wallet.`);
+    if (Number(W.q + FP.tok) / 10 ** M.qd > t.amt + 1e-9) throw new Error(`That needs ${m2(Number(W.q + FP.tok) / 10 ** M.qd)} ${M.qn}; you have ${m2(t.amt)}.`);
+    ixs.push(ixAtaOpen(o.addr, tb, o.addr, isSol ? WSOL : M.baseMint, isSol ? 0 : M.t22));
+    ixs.push(ixMfSwap(o.addr, M, tb, t.ata, W.q, W.atoms, false));
+    if (isSol) ixs.push(ixTokClose(tb, o.addr, o.addr)); }   /* the SOL comes out as plain SOL */
+  else { if (isSol) { if (Number(W.atoms + FP.lam) / 1e9 > d.sol - SOL_KEEP + 1e-9) throw new Error(`That needs ${solAmt(Number(W.atoms) / 1e9)} SOL; you can use ${solAmt(Math.max(0, d.sol - SOL_KEEP))}.`);
+      ixs.push(ixAtaOpen(o.addr, tb, o.addr, WSOL), ixSolPay(o.addr, tb, Number(W.atoms)), ixSyncNative(tb)); }
+    else { const t = d.toks.find((x) => x.mint === M.baseMint); if (!t || !t.ata) throw new Error(`No ${M.sym} in this wallet.`);
+      if (W.atoms + FP.tok > BigInt(t.raw || 0)) throw new Error(`That needs ${mfBase(M.q, Number(W.atoms) / 10 ** M.bd)}; you have ${stkN(t.amt)} ${M.sym}.`); }
+    const out = W.q - W.q / MF_TAKE_BUF - 2n; if (out <= 0n) throw new Error('Order too small.');
+    ixs.push(ixAtaOpen(o.addr, tq, o.addr, M.quoteMint), ixMfSwap(o.addr, M, isSol ? tb : (d.toks.find((x) => x.mint === M.baseMint) || {}).ata || tb, tq, W.atoms, out, true));
+    if (isSol) ixs.push(ixTokClose(tb, o.addr, o.addr)); }
+  return { ixs, FP };
+}
+async function mfTakeSend(o, M, buy, W, onStep) {   /* → { ok, base (tokens), r } · the history entry is kept like every other SOL trade */
+  const d = SOLA[o.addr] || await solLoad(o.addr, true), B = await mfTakeIxs(o, d, M, buy, W);
+  if (onStep) onStep(`Taking ${mfBase(M.q, W.base)} on Manifest…`);
+  const fq = !mfIsStk(M.q), E = fq ? { t: Date.now(), w: o.addr, side: buy ? 'buy' : 'sell', qm: M.quoteMint, qsol: W.base, qpx: W.px, cap: 0, via: 'Manifest', lit: cxVwap(buy ? 'buy' : 'sell', W.base), st: 'sent', lt: ST.lt } : null;
+  if (E) { FQ.push(E); fqSave(); }
+  let r; try { r = await solSendIxs(o, B.ixs); } catch (e) { r = { state: 'failed', err: e.message || String(e) }; }
+  if (E) { E.sig = r.sig; E.st = r.state === 'ok' ? 'ok' : 'failed'; if (r.state === 'ok') await fqFill(E, o.addr, Number(B.FP.lam || 0n), Number(B.FP.tok || 0n) / 10 ** (buy ? M.qd : M.bd)).catch(() => {}); fqSave(); }
+  if (r.state === 'ok') { mfFreshUntil = Date.now() + 20000; delete SOLA[o.addr]; }
+  return { ok: r.state === 'ok', base: r.state === 'ok' ? W.base : 0, r };
+}
 /* price check: what each venue shows at or under the limit */
 const stQt = (inM, outM, amt, dx, slip, legacy, lim) => getJ(`${JUP}/quote?inputMint=${inM}&outputMint=${outM}&amount=${Math.max(1, Math.round(amt))}&slippageBps=${slip == null ? 10 : slip}${dx ? '&onlyDirectRoutes=true&dexes=' + encodeURIComponent(dx) : '&restrictIntermediateTokens=true'}${legacy ? '&asLegacyTransaction=true&' + (lim || 'maxAccounts=40') : ''}`).catch(() => null);
 const stQpx = (q, buy, Q) => { if (!q || !(+q.outAmount > 0) || !(+q.inAmount > 0)) return 0; const sol = (buy ? +q.outAmount : +q.inAmount) / 1e9, dol = (buy ? +q.inAmount : +q.outAmount) / 10 ** Q.d; return dol / sol; };
@@ -18420,22 +18528,27 @@ async function stLimitReview(btn) {
     if (needPost) { M = await mfLoad(); const bestOpp = buy ? Math.min(...M.asks.filter((x) => x.sz > 0).map((x) => x.px), Infinity) : Math.max(...M.bids.filter((x) => x.sz > 0).map((x) => x.px), 0);
       if (lt === 'post' && (buy ? lim >= bestOpp : lim <= bestOpp)) { back(); return toast(`Post-only: ${lim} would trade against Manifest's ${buy ? 'offer' : 'bid'} at ${bestOpp.toFixed(3)}. Use Limit, or a ${buy ? 'lower' : 'higher'} price.`, 6000); } }
     const sweepMax = Math.min(amt, buy ? h.q / lim : h.sol);   // taking now spends wallet funds; Manifest funds only back the posted part
-    if (ltSweep(lt) && sweepMax * lim >= MNF_MIN_USD) plan = await stSweepPlan(buy, sweepMax, sLim);
+    let mfT = null;   /* v2.50w: Manifest's book first, exact */
+    if (ltSweep(lt) && sweepMax * lim >= MNF_MIN_USD) { try { M = M || await mfLoad(); const W = mfTakeWalk(M, buy, sLim, o.addr, { base: BigInt(Math.floor(sweepMax * 1e9)) }); if (W.quote >= MNF_MIN_USD) mfT = W; } catch (e) {} }
+    const jMax = sweepMax - (mfT ? mfT.base : 0);
+    if (ltSweep(lt) && jMax * lim >= MNF_MIN_USD) plan = await stSweepPlan(buy, jMax, sLim);
     if (lt === 'fok') { fokQ = await stQt(buy ? Q.mint : WSOL, buy ? WSOL : Q.mint, buy ? amt * lim * 10 ** Q.d : amt * 1e9, null); const p = stQpx(fokQ, buy, Q), s = fokQ ? stQsol(fokQ, buy) : 0;
       if (!(p > 0) || (buy ? p > lim : p < lim) || (buy && s < amt * 0.999)) { back(); return toast(`FOK: all ${solAmt(amt)} SOL can't fill at ${buy ? 'or under' : 'or over'} ${lim} right now (${p > 0 ? 'about ' + p.toFixed(3) : 'no price'}). Nothing sent.`, 6000); } }
-    const take = plan.reduce((a, x) => a + x.sol, 0), rest = Math.max(0, amt - take);
+    const take = plan.reduce((a, x) => a + x.sol, 0) + (mfT ? mfT.base : 0), rest = Math.max(0, amt - take);
     const items = [{ k: buy ? 'Buy' : 'Sell', v: `${solAmt(amt)} SOL`, hl: 1 }, { k: buy ? 'Limit (at most)' : 'Limit (at least)', v: `${lim} ${ST.q}` }, { k: 'Order type', v: ST_LT[lt] }];
+    if (mfT) items.push({ k: '① Take now · Manifest', v: `${solAmt(mfT.base)} SOL`, n: `${mfT.n} order${mfT.n > 1 ? 's' : ''} on Manifest's book, about ${mfT.px.toFixed(3)} · exact size or nothing` });
     if (lt === 'fok') items.push({ k: 'Take now', v: `all ${solAmt(amt)} SOL or nothing`, n: `quoted about ${stQpx(fokQ, buy, Q).toFixed(3)} · Jupiter route` });
-    if (plan.length) items.push(...plan.map((x) => ({ k: 'Take now', v: `${solAmt(x.sol)} SOL · ${x.dx}`, n: `quoted about ${x.est.toFixed(3)} · fill or kill, capped at its quote` })));
+    if (plan.length) items.push(...plan.map((x) => ({ k: `${mfT ? '② ' : ''}Take now`, v: `${solAmt(x.sol)} SOL · ${x.dx}`, n: `quoted about ${x.est.toFixed(3)} · fill or kill, capped at its quote` })));
+    else if (mfT) {}
     else if (ltSweep(lt) && sweepMax * lim < MNF_MIN_USD) items.push({ k: 'Take now', v: 'nothing', n: `taking now spends wallet funds and this wallet has little ${buy ? ST.q : 'SOL'} free; the order uses your Manifest balance` });
     else if (ltSweep(lt)) items.push({ k: 'Take now', v: 'nothing', n: lt === 'law' ? `no venue pays enough better than ${lim} to cover the fee right now` : `no venue shows a price ${buy ? 'at or under' : 'at or over'} ${lim} right now` });
     if ((lt === 'lim' || lt === 'law') && rest > 1e-9) items.push({ k: 'Post on Manifest', v: `${solAmt(rest)} SOL at ${lim}`, n: 'rests on the book until it fills or you cancel · no Liquidfi fee' });
     if (lt === 'post') items.push({ k: 'Post on Manifest', v: `${solAmt(amt)} SOL at ${lim}`, n: 'post-only: never trades on arrival · no Liquidfi fee' });
     if (lt === 'ioc' && rest > 1e-9) items.push({ k: 'Not filled', v: `${solAmt(rest)} SOL`, n: 'cancelled (immediate or cancel)' });
-    if (lt === 'fok' || plan.length) items.push({ k: 'Liquidfi fee', v: `${(SOL_FEE.bps / 100).toFixed(2)}% of what's taken now`, n: 'same as a market order' });
-    if (needPost && M && !mfSeat(M, o.addr)) items.push({ foot: 'First Manifest order from this wallet: it also opens your spot on the Manifest market, a one-time storage cost of about 0.0006 SOL paid to Solana (not refunded). New orders can add a similar tiny storage cost when the market needs room.' });
+    if (lt === 'fok' || plan.length || mfT) items.push({ k: 'Liquidfi fee', v: `${(SOL_FEE.bps / 100).toFixed(2)}% of what's taken now`, n: 'same as a market order' });
+    if (needPost && rest > 1e-9 && M && !mfSeat(M, o.addr)) items.push({ foot: 'First Manifest order from this wallet: it also opens your spot on the Manifest market, a one-time storage cost of about 0.0006 SOL paid to Solana (not refunded). New orders can add a similar tiny storage cost when the market needs room.' });
     items.push({ foot: 'If a venue moves before its piece lands, that piece fills nothing (fill or kill). The app looks once more, then takes less or posts it.' });
-    if (!plan.length && lt === 'ioc') { back(); return toast(`IOC: nothing is available ${buy ? 'at or under' : 'at or over'} ${lim} right now. Nothing sent.`, 6000); }
+    if (!plan.length && !mfT && lt === 'ioc') { back(); return toast(`IOC: nothing is available ${buy ? 'at or under' : 'at or over'} ${lim} right now. Nothing sent.`, 6000); }
     back();
     confirmSheet(`${ST_LT[lt]} ${buy ? 'buy' : 'sell'} ${solAmt(amt)} SOL @ ${lim}`, `Solana · ${esc(o.name)} · SOL/${ST.q}`, items, 'Send', async () => {
       /* v2.42x (Jeff: "where did the Sending, Sent screen go?"): the sheet closes on the tap and the big banner at the top shows each
@@ -18458,7 +18571,11 @@ async function stLimitRun(o, buy, amt, lim, lt, capBps, fokQ) {
     const r = await stChunkSend(o, b, buy); return r.ok ? `FOK filled: ${solAmt(r.sol)} SOL.` : 'FOK killed: the price moved before it landed. Nothing traded.';
   }
   let got = 0, note = '';
-  if (ltSweep(lt)) { const h0 = stHave(), mx = Math.min(amt, buy ? h0.q / lim : h0.sol); if (mx * lim >= MNF_MIN_USD) { const s = await stSweepRun(o, buy, mx, stSweepLim(lt, buy, lim, o), capBps, step); got = s.got; if (s.fails) note = ` (${s.fails} piece${s.fails > 1 ? 's' : ''} faded)`; } }
+  if (ltSweep(lt)) { const h0 = stHave(), mx = Math.min(amt, buy ? h0.q / lim : h0.sol), sl = stSweepLim(lt, buy, lim, o);
+    if (mx * lim >= MNF_MIN_USD) {
+      try { const M0 = await mfLoad(ST.q, true), W = mfTakeWalk(M0, buy, sl, o.addr, { base: BigInt(Math.floor(mx * 1e9)) });   /* ① Manifest first */
+        if (W.quote >= MNF_MIN_USD) { const t = await mfTakeSend(o, M0, buy, W, step); if (t.ok) { got += t.base; note = ` (${solAmt(t.base)} on Manifest)`; } else note = ' (Manifest moved before it landed: nothing traded there)'; } } catch (e) {}
+      if ((mx - got) * lim >= MNF_MIN_USD) { const s = await stSweepRun(o, buy, mx - got, sl, capBps, step); got += s.got; if (s.fails) note += ` (${s.fails} piece${s.fails > 1 ? 's' : ''} faded)`; } } }   /* ② Jupiter for the rest */
   const rest = Math.floor((amt - got) * 1e9) / 1e9;
   if (lt === 'ioc' || rest * lim < 0.01) return `${lt === 'ioc' ? 'IOC' : lt === 'law' ? 'Limit AW' : 'Limit'}: took ${solAmt(got)} SOL now${note}.${lt === 'ioc' && rest > 1e-9 ? ` ${solAmt(rest)} SOL cancelled.` : ''}`;
   step('Posting on Manifest…');
@@ -18738,9 +18855,9 @@ async function stReview(btn) {
   const Q = stQ(), C = solCoins(d), T = solTargets(), qc = C.find((c) => c.mint === Q.mint), sc = C.find((c) => c.v === 'SOL');
   if (ST.side === 'buy') { const px = cxRef().ask || SOLPX.sol, pay = Math.ceil(amt * px * 1.0 * 1e6) / 1e6;
     if (!qc) return toast(`No ${ST.q} in this wallet. Buy or swap some first.`); if (pay > qc.a + 1e-9) return toast(`That needs about ${m2(pay)} ${ST.q}; you have ${m2(qc.a)}.`);
-    return solSwapCore(qc, T.find((c) => c.v === 'SOL'), pay, btn, 'Review Buy Order', `Buy about ${solAmt(amt)} SOL`); }
+    return solSwapCore(qc, T.find((c) => c.v === 'SOL'), pay, btn, 'Review Buy Order', `Buy about ${solAmt(amt)} SOL`, { mfq: ST.q }); }
   if (amt > sc.a + 1e-12) return toast(`At most ${m2(sc.a)} SOL: ${SOL_KEEP} stays for fees.`);
-  return solSwapCore(sc, T.find((c) => c.mint === Q.mint), amt, btn, 'Review Sell Order', `Sell ${solAmt(amt)} SOL`);
+  return solSwapCore(sc, T.find((c) => c.mint === Q.mint), amt, btn, 'Review Sell Order', `Sell ${solAmt(amt)} SOL`, { mfq: ST.q });
 }
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#stQ button, #stSide button, #stMode button, #stLt button, #stBk button, #stSk button, [data-spct]'); if (!b || cur !== 'strade') return;
   if (b.parentElement.id === 'stBk') { ST.bkv = b.dataset.v; return stPaint(); }
