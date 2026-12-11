@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51a</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51c</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -558,7 +558,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 </section>
 
 <section class="scr" id="s-stk">
-  <div class="top"><div class="l"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div><h1 id="kTitle">SpaceX</h1><span class="mu" style="font-size:13px" id="kSub"></span></div></div><div style="display:flex;gap:8px;align-items:center"><span class="mu" style="font-size:11.5px" id="kUpd"></span><button class="b-out sm" data-act="stkRm" style="min-height:36px;font-size:14px;padding:0 12px">Remove</button></div></div>
+  <div class="top"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div style="min-width:0"><h1 id="kTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">SpaceX</h1><div class="mu" style="font-size:13px"><span id="kSub"></span> <span id="kUpd" style="font-size:12px"></span></div></div></div><button class="b-out sm" id="kFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto"></button></div>
   <div class="ustabs" id="kShow"></div>
   <div class="card" style="gap:6px;padding:10px 10px 8px"><div class="ktop" id="kTop"></div><div id="kBook"></div></div>
   <div class="tbar"><button class="tb" data-act="stkBuy">Buy</button><button class="ts2" data-act="stkSell">Sell</button></div>
@@ -568,6 +568,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <span class="lbl">Time &amp; sales</span>
   <div class="card" style="padding:4px 10px"><div id="kTs"></div></div>
   <button class="b-out sm" data-deep="1" style="min-height:34px;font-size:13.5px">More ▾ · 10 deep</button>
+  <button class="b-out sm" id="kRm" data-act="stkRm" style="min-height:34px;font-size:13.5px;color:var(--red);margin-top:6px">Remove from Markets</button>   <!-- v2.51c: moved down from the top right (the wallet sits there now, like the other Trade screens) -->
 </section>
 <section class="scr" id="s-result">
   <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:40px"><div id="rIco"></div><h1 id="rTitle" style="text-align:center"></h1></div>
@@ -728,7 +729,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51a</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51c</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +762,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51a · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51c · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13995,7 +13996,9 @@ function l2Trade() {
   if (k === 'sol') { const L = solList(); if (!L.length) return toast('Add a Solana wallet first (Accounts → Add wallet).'); if (solNet() !== 'mainnet') return toast('Trading runs on Solana Mainnet only.');
     if (!L.some((x) => x.addr === solSel)) solSel = L[0].addr; { const q = kName(w.q) === 'USDT' ? 'USDT' : 'USDC'; if (ST.q !== q) { ST.q = q; ST.jin = null; ST.bk = {}; ST.tops = null; ST.sales = []; ST.salesAt = 0; ST.at = 0; } } return go('strade'); }
   if (k === 'xrp') { const L = xrList().filter((x) => x.own); if (!L.length) return toast('Add an XRP wallet first (Accounts → Add wallet).');
-    if (!L.some((x) => x.addr === xrSel)) xrSel = L[0].addr; XT.rv = kName(w.b) === 'RLUSD'; if (!XT.rv) try { xtUseQ(kName(w.q) === 'USDC' ? 'uc' : 'rl'); } catch (e) {} return go('xtrade'); }
+    if (!L.some((x) => x.addr === xrSel)) xrSel = L[0].addr; const xk = kName(w.b) === 'RLUSD' ? 'rv' : kName(w.q) === 'USDC' ? 'uc' : 'rl';
+    if (cur === 'xtrade') return xtSetQ(xk);   /* v2.51a: already on Trade XRP: switch in place (loads the new book right away, remembered for this wallet) */
+    XT.rv = xk === 'rv'; if (!XT.rv) { try { xtUseQ(xk); } catch (e) {} const N = NS(); N.xtq = { ...(N.xtq || {}), [xrSel]: xk }; saveS(); } return go('xtrade'); }
   if (!firstWallet()) return toast('Add a Stellar wallet first (Accounts → Add wallet).');
   if (kName(w.q) === 'USDC') NS().tPair = { b: 'XLM', q: uKey() }; go('trade');
 }
@@ -16381,7 +16384,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51a';
+const APP_VER = 'v2.51c';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16926,9 +16929,13 @@ async function stkLoad(first) {
   try { await Promise.all([stkLoadBook().catch((e) => { if (!(STK.rows.bids.length || STK.rows.asks.length)) STK.err = e.message || 'no quotes'; }), stkLoadMf()]); if (STK.rows.bids.length || STK.rows.asks.length) STK.err = ''; } catch (e) {}
   STK.busy = 0; if (cur === 'stk') { stkPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); }
 }
+/* v2.51c (Jeff: "How do I change the wallet? Theres no wallet on the top rt corner"): the Solana wallet these orders use, top right, like the Trade screens */
+function stkFromPaint() { const b = $('#kFrom'); if (!b) return; const L = solNet() === 'mainnet' ? solList() : []; if (!L.length) { b.style.display = 'none'; return; }
+  if (!L.some((x) => x.addr === solSel)) solSel = L[0].addr; b.style.display = ''; b.textContent = (L.find((x) => x.addr === solSel) || L[0]).name + ' ▾'; }
 function drawStk() {
   if (!STK.name) STK.name = stkGroups()[0]; const T = stkToks(STK.name);
-  $('#kTitle').textContent = STK.name; $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`;
+  $('#kTitle').textContent = STK.name; $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
+  { const rm = $('#kRm'); if (rm) { const on = watch().some((x) => x.stk === STK.name); rm.style.display = on ? '' : 'none'; rm.textContent = `Remove ${STK.name} from Markets`; } }
   if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.M = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
   { const db = $('#s-stk [data-deep]'); if (db) db.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; }   /* same saved 5 / 10 setting as the other books */
   stkPaint(); solKLoad().catch(() => {}); geoCheck().catch(() => {}); stkLoad(true); stkChart().catch(() => {});
@@ -16957,7 +16964,7 @@ function stkPaint() {
     h += `<div class="krow">${b ? `<span data-act="stkRow" data-s="bids" data-i="${i}" class="kl">${who(b)}</span><span class="mono mu" data-act="stkRow" data-s="bids" data-i="${i}">${stkN(b.n)}</span><span class="mono buy${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="bids" data-i="${i}">${stkP(b.px)}</span>` : '<span></span><span></span><span></span>'}
       ${a ? `<span class="mono sell${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="asks" data-i="${i}">${stkP(a.px)}</span><span class="mono mu" data-act="stkRow" data-s="asks" data-i="${i}">${stkN(a.n)}</span><span data-act="stkRow" data-s="asks" data-i="${i}" class="kr">${who(a)}</span>` : '<span></span><span></span><span></span>'}</div>`; }
   $('#kBook').innerHTML = n ? h : `<div class="mu" style="padding:8px">${STK.err ? 'Couldn\'t get prices right now (' + esc(STK.err) + '). Retrying…' : STK.show === 'mf' ? 'No Manifest orders for these tokens right now.' : 'Loading…'}</div>`;
-  $('#kUpd').textContent = STK.at ? 'updated ' + new Date(STK.at).toLocaleTimeString() : '';
+  $('#kUpd').textContent = STK.at ? '· updated ' + new Date(STK.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
   { const eq = $('#eqLine'); if (eq && /^stk:/.test(eq.dataset.src || '')) { const t = T.find((x) => x.mint === eq.dataset.src.slice(4)); if (t) eq.innerHTML = skEqHtml(t); } }
   const S2 = STK.sales.filter((s) => STK.show === 'all' || STK.show === 'mf' || s.c === STK.show).slice(0, deep);
   $('#kTs').innerHTML = S2.length ? S2.map((s) => `<div class="kts"><span class="mono mu">${new Date(s.t).toLocaleTimeString([], { hour12: false })}</span>${T.length > 1 ? stkTag(s.c, T) : '<span></span>'}<span class="mono">${stkN(s.sh)}</span><span class="mono ${s.buy ? 'buy' : 'sell'}">${s.px.toFixed(2)}</span><span class="mu">${esc(s.v)}</span></div>`).join('')
@@ -16984,7 +16991,7 @@ function stkTicket(side, iss, preset) {
     <div class="card" id="ktEst" style="gap:4px;font-size:14px"></div>
     <button class="b-light big" style="background:var(--${buy ? 'buy' : 'sell'});color:#0B0E13" id="ktGo" data-act="stkGo" disabled>${buy ? 'Review Buy Order' : 'Review Sell Order'}</button>
     <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
-  const w = $('#ktW'); if (w) w.onchange = () => { solSel = w.value; stkHave(); stkEst(); };
+  const w = $('#ktW'); if (w) w.onchange = () => { solSel = w.value; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); stkHave(); stkEst(); };
   $('#ktAmt').oninput = stkEst; $('#ktLim').oninput = stkEst;
   if (preset) $('#ktAmt').value = preset;
   stkHave(); if (!SOLA[solSel]) solLoad(solSel).then(() => { stkHave(); stkEst(); }).catch(() => {}); stkEst();
@@ -17088,7 +17095,7 @@ function skLimSheet(side, c, px0, sh0) {
     <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
   const ls = $('#kxLt'); ls.value = SKL.lt in SK_NOTE ? SKL.lt : 'lim'; SKL.lt = ls.value; ls.onchange = () => { SKL.lt = ls.value; skLimPaint(); };
   $('#kxPx').oninput = skLimPaint; $('#kxSh').oninput = skLimPaint;
-  const w = $('#kxW'); if (w) w.onchange = () => { solSel = w.value; SKL.mfFree = null; skLimPaint(); skLimLoad(); };
+  const w = $('#kxW'); if (w) w.onchange = () => { solSel = w.value; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); SKL.mfFree = null; skLimPaint(); skLimLoad(); };
   skLimPaint(); skLimLoad();
 }
 async function skLimLoad() {   /* the wallet, and what it already has sitting on this token's Manifest market */
@@ -17285,7 +17292,7 @@ function skStopSheet(side, c) {
     <button class="b-light big" style="background:var(--${buy ? 'buy' : 'sell'});color:#0B0E13" data-act="skSReview">Review ${buy ? 'Buy' : 'Sell'} Stop</button>
     <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
   $('#ksStop').oninput = skStopPaint; $('#ksSh').oninput = skStopPaint; const l = $('#ksLim'); if (l) l.oninput = skStopPaint;
-  const w = $('#ksW'); if (w) w.onchange = () => { solSel = w.value; skStopPaint(); if (!SOLA[solSel]) solLoad(solSel).then(skStopPaint).catch(() => {}); };
+  const w = $('#ksW'); if (w) w.onchange = () => { solSel = w.value; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); skStopPaint(); if (!SOLA[solSel]) solLoad(solSel).then(skStopPaint).catch(() => {}); };
   if (!SOLA[solSel]) solLoad(solSel).then(skStopPaint).catch(() => {});
   skStopPaint();
 }
@@ -17949,6 +17956,16 @@ function chPaint() {
   x.fillStyle = '#9AA4B2'; x.textAlign = 'center'; const step = Math.max(1, Math.round(V.length / 4));
   for (let i = e - 1 - Math.floor(step / 2); i >= s; i -= step) { const tx = X(i); if (tx > 24 && tx < pW - 24) x.fillText(chTime(B[i].t, CH.tf), tx, H - 3); }
   x.textAlign = 'left';
+  /* v2.51b crosshair (Jeff: "put our finger on the chart to move around and see exact prices", like TradingView): hold, then slide.
+     Vertical line snaps to the bar under the finger; the horizontal line is the exact price (or volume, low in the chart) at the finger. */
+  CH.geo = { s, e, sp, pW, pH, vT, vH, hi, lo, vMax };
+  if (CH.xh && CH.sel >= s && CH.sel < e) { const cx = X(CH.sel), cy = Math.max(0, Math.min(H - TA, CH.xh.y)), inV = cy > pH + 3;
+    x.save(); x.setLineDash([4, 3]); x.strokeStyle = 'rgba(233,237,242,.75)'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(Math.round(cx) + 0.5, 0); x.lineTo(Math.round(cx) + 0.5, H - TA); x.moveTo(0, Math.round(cy) + 0.5); x.lineTo(pW, Math.round(cy) + 0.5); x.stroke(); x.restore();
+    const val = inV ? chVol(Math.max(0, (vT + vH - cy) / (vH || 1) * (vMax || 0))) : (hi - (cy - 4) / (pH - 8) * (hi - lo)).toFixed(dp);
+    x.fillStyle = '#E9EDF2'; x.fillRect(pW + 1, cy - 8, AX - 1, 16); x.fillStyle = '#0B0E13'; x.fillText(val, pW + 3, cy + 3.5);
+    const tl = chTime(B[CH.sel].t, CH.tf, 1), tw = x.measureText(tl).width + 10, tx0 = Math.max(0, Math.min(pW - tw, cx - tw / 2));
+    x.fillStyle = '#E9EDF2'; x.fillRect(tx0, H - TA, tw, TA); x.fillStyle = '#0B0E13'; x.fillText(tl, tx0 + 5, H - 3); }
   /* legend: the tapped bar, else the latest */
   const j = CH.sel >= 0 && CH.sel < B.length ? CH.sel : B.length - 1, b = B[j], va = VA[j], pct = va ? Math.round(b.v / va * 100) : null;
   const sw = (c, t) => `<span style="color:${c};white-space:nowrap">${t}</span>`;
@@ -17956,9 +17973,10 @@ function chPaint() {
     + `<div class="mu">${esc(chTime(b.t, CH.tf, 1))}${CH.sel >= 0 ? ` · ${CH.tf === '1W' ? '' : `O ${b.o.toFixed(dp)} `}H ${b.h.toFixed(dp)} L ${b.l.toFixed(dp)} C ${b.c.toFixed(dp)}` : ''} · ${chGt(CH.pid) && CH.lf[CH.pid + ':' + (CH_TF[CH.tf] || {}).g] ? 'Manifest vol $' : 'Vol '}${chVol(b.v)}${pct != null ? ` (${pct}% of 20-bar avg${j === B.length - 1 ? ', bar still open' : ''})` : ''}${Math.round(CH.off) >= 1 ? ' · <a href="#" data-chend="1">latest ›</a>' : ''}</div>`;
 }
 /* v2.44c (Jeff: "put our logo on the chart ... a save or can you put your finger in it to save it? Would be great marketing"):
-   faint logo watermark; Save button or hold a finger on the chart ~0.65 s = a branded picture through the phone's share sheet (save to photos, X, Telegram...), else a download */
+   faint logo watermark; Save button (v2.51b: holding the chart now opens the crosshair) = a branded picture through the phone's share sheet (save to photos, X, Telegram...), else a download */
 function chLogo() { if (CH.logo !== undefined) return CH.logo; const el = document.querySelector('.logoimg'); if (!el || !el.src) return (CH.logo = null); const I = new Image(); I.onload = () => { if (CH.k && cur === CH.k) chPaint(); }; I.src = el.src; return (CH.logo = I); }
 async function chSave() {
+  if (CH.xh) { CH.xh = null; CH.sel = -1; chPaint(); }   /* v2.51c: the saved picture is the clean chart, not your crosshair */
   const root = CH.k && $('#ch-' + CH.k), cv = root && root.querySelector('.chcv'); if (!cv || !CH.bars || !CH.bars.length) return toast('Chart is still loading.');
   const sc = cv.width / cv.clientWidth, W = cv.width, P = Math.round(18 * sc), hdr = Math.round(64 * sc), leg = Math.round(64 * sc), ft = Math.round(30 * sc);
   const o = document.createElement('canvas'); o.width = W + P * 2; o.height = hdr + cv.height + leg + ft + P; const x = o.getContext('2d');
@@ -18001,27 +18019,35 @@ function chLoop() {
 /* called from drawTrade / drawXTrade / drawSTrade: k = screen name, pid = Coinbase product (null hides the chart) */
 function chShow(k, pid) {
   const root = $('#ch-' + k); if (!root) return; root.style.display = pid ? '' : 'none'; if (!pid) { if (CH.k === k) { CH.k = null; clearTimeout(CH.timer); } return; }
-  const same = CH.k === k && CH.pid === pid; CH.k = k; if (!same) { CH.pid = pid; CH.off = 0; CH.sel = -1; CH.bars = []; CH.err = ''; }
+  const same = CH.k === k && CH.pid === pid; CH.k = k; if (!same) { CH.pid = pid; CH.off = 0; CH.sel = -1; CH.xh = null; CH.bars = []; CH.err = ''; }
   if (CH.on) { chCalc(); chPaint(); chLoad(true); } chLoop();
 }
 function chInit() {
   for (const [k, after] of [['trade', '#s-trade > .top'], ['xtrade', '#xtQ'], ['strade', '#stQ'], ['l2', '#lPx'], ['stk', '#s-stk > .top']]) { const a = $(after); if (a && !$('#ch-' + k)) a.insertAdjacentHTML('afterend', chHtml(k)); }
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest && ev.target.closest('[data-chtf],[data-chtog],[data-chend],[data-chsave],[data-chsty]'); if (!t || !t.closest('.chc')) return; ev.preventDefault(); ev.stopPropagation();
-    if (t.dataset.chend) { CH.off = 0; CH.sel = -1; return chPaint(); }
+    if (t.dataset.chend) { CH.off = 0; CH.sel = -1; CH.xh = null; return chPaint(); }
     if (t.dataset.chsave) return chSave();
     if (t.dataset.chsty) { CH.sty = CH.sty === 'l' ? 'c' : 'l'; chPut('ksw_chsty', CH.sty); $$('[data-chsty]').forEach((b) => { b.textContent = CH.sty === 'l' ? 'Candles' : 'Line'; }); return chPaint(); }
     if (t.dataset.chtog) { CH.on = !CH.on; chPut('ksw_chon', CH.on ? '1' : '0');
       $$('.chc').forEach((c) => { c.querySelector('.chb').style.display = CH.on ? 'flex' : 'none'; c.querySelector('[data-chtog]').textContent = CH.on ? 'Hide' : 'Show chart'; c.querySelector('[data-chsave]').style.display = CH.on ? '' : 'none'; const sb = c.querySelector('[data-chsty]'); if (sb) sb.style.display = CH.on ? '' : 'none'; });
       if (CH.on && CH.k) { chCalc(); chPaint(); chLoad(true); } return; }
-    CH.tf = t.dataset.chtf; chPut('ksw_chtf', CH.tf); CH.off = 0; CH.sel = -1;
+    CH.tf = t.dataset.chtf; chPut('ksw_chtf', CH.tf); CH.off = 0; CH.sel = -1; CH.xh = null;
     $$('.chtf button').forEach((b) => b.classList.toggle('on', b.dataset.chtf === CH.tf)); chCalc(); chPaint(); chLoad(true); chLoop();
   }, true);
   /* drag sideways to scroll back in time; tap a bar to read it */
   let d = null;
-  document.addEventListener('pointerdown', (ev) => { const cv = ev.target.closest && ev.target.closest('.chcv'); if (!cv) return; d = { cv, x0: ev.clientX, y0: ev.clientY, off0: CH.off, mv: false }; const me = d; me.lp = setTimeout(() => { if (d === me && !me.mv && !me.no) { me.done = true; chSave(); } }, 650); }, { passive: true });
-  document.addEventListener('pointermove', (ev) => { if (!d) return; const dx = ev.clientX - d.x0; const dy = Math.abs(ev.clientY - d.y0); if (dy > 12 && !d.mv) { d.no = true; } if (Math.abs(dx) > 8 || dy > 8) clearTimeout(d.lp); if (!d.no && (d.mv || (Math.abs(dx) > 14 && Math.abs(dx) > 2 * dy))) { d.mv = true; CH.off = Math.max(0, Math.round(d.off0 + dx / (CH.tf === '1W' ? 8 : 7))); CH.sel = -1; chPaint(); } }, { passive: true });
-  document.addEventListener('pointerup', (ev) => { if (!d) return; const D = d; d = null; clearTimeout(D.lp); if (D.done || D.mv || D.no || !CH.bars || !CH.bars.length) return;
+  /* v2.51b: hold ~0.3 s = crosshair (slide to move it; it stays when you lift; a tap clears it). The Save button makes the picture
+     (the old hold-to-save gesture is now the crosshair, as on TradingView). */
+  const xhAt = (D, ev) => { const r = D.cv.getBoundingClientRect(), G = CH.geo; if (!G || !CH.bars || !CH.bars.length) return; const px = Math.max(0, Math.min(G.pW - 1, ev.clientX - r.left));
+    const i = Math.max(G.s, Math.min(G.e - 1, G.e - 1 - Math.floor((G.pW - px) / G.sp))); CH.sel = i; CH.xh = { y: ev.clientY - r.top }; chPaint(); };
+  document.addEventListener('pointerdown', (ev) => { const cv = ev.target.closest && ev.target.closest('.chcv'); if (!cv) return; d = { cv, x0: ev.clientX, y0: ev.clientY, off0: CH.off, mv: false, had: !!CH.xh }; const me = d;
+    me.lp = setTimeout(() => { if (d === me && !me.mv && !me.no) { me.xh = true; try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} xhAt(me, { clientX: me.lx ?? me.x0, clientY: me.ly ?? me.y0 }); } }, 300); }, { passive: true });
+  document.addEventListener('touchmove', (ev) => { if (d && d.xh) ev.preventDefault(); }, { passive: false });   /* while the crosshair is out the page must not scroll */
+  document.addEventListener('pointermove', (ev) => { if (!d) return; d.lx = ev.clientX; d.ly = ev.clientY; if (d.xh) return xhAt(d, ev); const dx = ev.clientX - d.x0; const dy = Math.abs(ev.clientY - d.y0); if (dy > 12 && !d.mv) { d.no = true; } if (Math.abs(dx) > 8 || dy > 8) clearTimeout(d.lp); if (!d.no && (d.mv || (Math.abs(dx) > 14 && Math.abs(dx) > 2 * dy))) { d.mv = true; CH.off = Math.max(0, Math.round(d.off0 + dx / (CH.tf === '1W' ? 8 : 7))); CH.sel = -1; CH.xh = null; chPaint(); } }, { passive: true });
+  document.addEventListener('pointerup', (ev) => { if (!d) return; const D = d; d = null; clearTimeout(D.lp); if (D.xh) return;   /* lifting leaves the crosshair where it is */
+    if (D.had && !D.mv && !D.no) { CH.xh = null; CH.sel = -1; return chPaint(); }   /* a tap clears it */
+    if (D.done || D.mv || D.no || !CH.bars || !CH.bars.length) return;
     const r = D.cv.getBoundingClientRect(), sp = CH.tf === '1W' ? 8 : 7, pW = r.width - 50, px = ev.clientX - r.left; if (px > pW) { CH.sel = -1; return chPaint(); }
     const e = CH.bars.length - Math.round(CH.off), i = e - 1 - Math.floor((pW - px) / sp); CH.sel = i === CH.sel || i < 0 ? -1 : i; chPaint(); }, { passive: true });
   document.addEventListener('pointercancel', () => { if (d) clearTimeout(d.lp); d = null; }, { passive: true });
@@ -25028,13 +25054,13 @@ document.addEventListener('click', async (e) => {
     },
     accTradeGo: () => { homeAddr = t.dataset.addr; closeSheet(); go('trade'); },
     tWalPick: () => {   /* compact wallet list: name, value, a check on the one in use */
-      const L = OWN(), XL = xrList().filter((w) => w.own), SL = solNet() === 'mainnet' ? solList() : [], cu = cur === 'xtrade' ? xrSel : cur === 'strade' ? solSel : tradeAddr, nW = L.length + XL.length + SL.length; if (nW < 2) return toast(nW ? 'This is your only wallet.' : 'Add a wallet first.');   /* v2.41e: Solana wallets in Trade from too */
+      const stk = cur === 'stk', L = stk ? [] : OWN(), XL = stk ? [] : xrList().filter((w) => w.own), SL = solNet() === 'mainnet' ? solList() : [], cu = cur === 'xtrade' ? xrSel : cur === 'strade' || stk ? solSel : tradeAddr, nW = L.length + XL.length + SL.length; if (nW < 2) return toast(nW ? (stk ? 'This is your only Solana wallet.' : 'This is your only wallet.') : 'Add a wallet first.');   /* v2.51c: on a stock, Solana wallets only */   /* v2.41e: Solana wallets in Trade from too */
       const row = (addr, name, val, k) => { const on = addr === cu; return `<button data-act="tWalGo" data-addr="${addr}" data-k="${k}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)"><span style="font-weight:${on ? 700 : 500}">${on ? '✓ ' : ''}${esc(name)}</span><span class="mu mono" style="font-size:14px">${val}</span></button>`; };
       pending = null; sheet(`<h2>Trade from</h2>${L.length ? `<span class="lbl">Stellar</span><div class="card" style="padding:0 14px;gap:0">${L.map((x) => { const a = ACC[x.addr]; return row(x.addr, x.name, a ? '$' + fx(usdVal(a)) : a === null ? 'not funded' : '', 'xlm'); }).join('')}</div>` : ''}
         ${XL.length ? `<span class="lbl">XRP Ledger</span><div class="card" style="padding:0 14px;gap:0">${XL.map((w) => { const d = XRA[w.addr]; return row(w.addr, w.name, d && d.a ? '$' + fx(xrUsd(d)) : d && d.a === null ? 'not activated' : '', 'xrp'); }).join('')}</div>` : ''}
         ${SL.length ? `<span class="lbl">Solana</span><div class="card" style="padding:0 14px;gap:0">${SL.map((w) => { const d = SOLA[w.addr]; return row(w.addr, w.name, d ? '$' + fx(solUsd(d)) : '', 'sol'); }).join('')}</div>` : ''}<button class="b-out" data-act="closeSheet">Close</button>`);
     },
-    l2Trade: () => l2Trade(), sstCancel: () => sstCancelSheet(t.dataset.ss), sstHide: () => { const x = sstAll().find((y) => y.id === t.dataset.ss); if (x && !sstLive(x)) { x.hid = 1; saveS(); sstPaint(); } }, tWalGo: () => { closeSheet(); if (t.dataset.k === 'sol') { solSel = t.dataset.addr; return cur === 'strade' ? drawSTrade() : go('strade'); } if (t.dataset.k === 'xrp') { xrSel = t.dataset.addr; return cur === 'xtrade' ? drawXTrade() : go('xtrade'); }
+    l2Trade: () => l2Trade(), sstCancel: () => sstCancelSheet(t.dataset.ss), sstHide: () => { const x = sstAll().find((y) => y.id === t.dataset.ss); if (x && !sstLive(x)) { x.hid = 1; saveS(); sstPaint(); } }, tWalGo: () => { closeSheet(); if (t.dataset.k === 'sol') { solSel = t.dataset.addr; if (cur === 'stk') { SKL.mfFree = null; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); return; } return cur === 'strade' ? drawSTrade() : go('strade'); } if (t.dataset.k === 'xrp') { xrSel = t.dataset.addr; return cur === 'xtrade' ? drawXTrade() : go('xtrade'); }
       homeAddr = t.dataset.addr; S.tradeLast = homeAddr; saveS(); return cur === 'trade' ? drawTrade() : go('trade'); },
     fundOpen: phGate(() => fundSheet()), fundReview: () => fundReview(),
     pinChange: () => pinChangeSheet(), pinChangeOk: () => pinChangeOk(),
