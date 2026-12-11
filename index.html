@@ -261,7 +261,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 .mrow .mlast{font-size:17px}
 .mchg{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px!important;font-weight:500!important}
 [data-glist]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pressing{background:var(--s2)!important;transition:background .9s}.mrow.drag,.wrow.drag{z-index:3}.wrow.drag>.acct{border-color:var(--acc)}
-.mrow.mh>span:nth-child(1){text-align:left}
+.mrow.mh>span:nth-child(1){text-align:left}.mrow.mh>span[data-act]{cursor:pointer}.msort{color:var(--acc);margin-left:3px;font-size:10px}.msortbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0 2px}.msortbar button{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
 .mrow.mh>span{font-size:12px!important;font-weight:600!important}
 .pchip{display:inline-block;min-width:64px;text-align:center;padding:4px 6px;border-radius:7px;font-size:14.5px;background:color-mix(in srgb,currentColor 14%,transparent)}
 .mrow.mh{font-size:12px;color:var(--mu);font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 0 6px}
@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50x</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50y</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50x</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50y</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50x · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.50y · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13952,13 +13952,35 @@ const pxL = (v) => (v ? v.toFixed(v < 1 ? 6 : v < 100 ? 4 : 2) : '–');   // Le
 const px6 = (v) => (v ? v.toFixed(v < 1 ? 5 : v < 100 ? 4 : 2) : '–');
 const agoMs = (t) => { if (!t) return ''; const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? Math.round(s) + 's' : s < 3600 ? Math.round(s / 60) + 'm' : Math.round(s / 3600) + 'h'; };
 function drawMkt() { mktsOn(); paintMkt(); }
+const MSORT = { key: '', at: 0, ord: null };
+const mSortOn = () => (S.mSort && ['sym', 'last', 'chg'].includes(S.mSort.k) && (S.mSort.d === 1 || S.mSort.d === -1) ? S.mSort : null);
+function mSortOrder(W, V) {   /* indexes into watch() in the order to show; your own order when no sort is on */
+  const so = mSortOn(), idx = W.map((_, i) => i); if (!so) { MSORT.ord = null; return idx; }
+  const key = so.k + so.d + ':' + W.map((w) => symKey(w)).join(',');
+  if (MSORT.ord && MSORT.key === key && Date.now() - MSORT.at < 5000) return MSORT.ord;   /* live prices: re-order at most every 5 s */
+  const cmp = (a, b) => { const x = V[a][so.k], y = V[b][so.k]; if (x == null && y == null) return a - b; if (x == null) return 1; if (y == null) return -1;   /* no price yet: always last */
+    const c = so.k === 'sym' ? x.localeCompare(y) : x - y; return (so.k === 'sym' ? c : -c) * (so.k === 'sym' ? so.d : -so.d) || a - b; };
+  MSORT.ord = idx.sort(cmp); MSORT.key = key; MSORT.at = Date.now(); return MSORT.ord;
+}
+function mSortTap(k) {   /* each header cycles: numbers biggest first → smallest first → your order; Symbol A→Z → Z→A → your order */
+  const so = mSortOn(), first = k === 'sym' ? 1 : -1;
+  S.mSort = !so || so.k !== k ? { k, d: first } : so.d === first ? { k, d: -first } : null;
+  MSORT.ord = null; saveS(); paintMkt();
+}
 function paintMkt() {
   if (drag || press) return;   // don't redraw under a finger (or while a hold is starting)
   const W = watch();
   W.forEach((w) => { if (isMain(w)) { const b = MK.bids[0], a = MK.asks[0]; Q[symKey(w)] = { b: b && b[0], a: a && a[0], l: MK.last, lt: MK.lastT ? Date.parse(MK.lastT) : 0, src: 'Stellar DEX' }; } });
-  $('#mGrid').innerHTML = `<div class="mrow mh"><span>Symbol</span><span>Last</span><span>24h Chg</span></div>` + W.map((w, i) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0);
+  /* v2.50y (Jeff: "Should we have sorting in the markets?" · "just dont custom sort if youre on one of the sort features"): tap a header to sort
+     (biggest first, smallest first, then your own order again). Your order is never changed by a sort; while a sort is on, rows can't be
+     dragged (tap My order first). Live sorts re-order at most every 5 s so a row doesn't jump under your finger. */
+  const so = mSortOn(), vals = W.map((w) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0); return { sym: String(w.stk || symKey(w)).toUpperCase(), last: last || null, chg: last && o ? (last - o) / o * 100 : null }; });
+  const ord = mSortOrder(W, vals), ar = (k) => (so && so.k === k ? `<span class="msort">${so.d > 0 ? '▲' : '▼'}</span>` : '');
+  const row = (w, i) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0);
     const ch = last && o ? last - o : null, pc = ch != null ? (ch / o) * 100 : null, cls = ch == null ? 'mu' : ch > 0 ? 'buy' : ch < 0 ? 'sell' : 'mu', sg = ch > 0 ? '+' : '';
-    return `<div class="mrow" data-wi="${i}" data-row="${i}" data-glist="mkt"><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(w.stk || symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; }).join('')
+    return `<div class="mrow" data-wi="${i}" ${so ? '' : `data-row="${i}" data-glist="mkt"`}><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(w.stk || symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; };
+  $('#mGrid').innerHTML = (so ? `<div class="msortbar"><span class="mu">Sorted by ${{ sym: 'Symbol', last: 'Last', chg: '24h Chg' }[so.k]} · ${so.d > 0 ? (so.k === 'sym' ? 'A→Z' : 'smallest first') : (so.k === 'sym' ? 'Z→A' : 'biggest first')}</span><button data-act="mSortOff">My order</button></div>` : '')
+    + `<div class="mrow mh"><span data-act="mSort" data-k="sym" role="button">Symbol${ar('sym')}</span><span data-act="mSort" data-k="last" role="button">Last${ar('last')}</span><span data-act="mSort" data-k="chg" role="button">24h Chg${ar('chg')}</span></div>` + ord.map((i) => row(W[i], i)).join('')
     + `<button class="madd" data-act="addSym">+ Add symbol</button>`;
   $('#mUpd').textContent = 'Live · ' + new Date().toLocaleTimeString();
 }
@@ -16350,7 +16372,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50x';
+const APP_VER = 'v2.50y';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -25160,7 +25182,7 @@ document.addEventListener('click', async (e) => {
     saveBots: () => { const bad = []; $$('[data-baddr]').forEach((i) => { const v = i.value.trim(); if (v && !SDK.StrKey.isValidEd25519PublicKey(v)) bad.push(NS().bots[+i.dataset.baddr].name); else NS().bots[+i.dataset.baddr].addr = v; }); saveS(); toast(bad.length ? 'Not valid: ' + bad.join(', ') : 'Saved.'); },
     mnOk: () => switchMainnet(),
     editOk: () => editOk(t.dataset.id),
-    addSym: () => symSearch('add'), ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
+    addSym: () => symSearch('add'), mSort: () => mSortTap(t.dataset.k), mSortOff: () => { S.mSort = null; MSORT.ord = null; saveS(); paintMkt(); }, ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
     stkShow: () => { STK.show = t.dataset.v; stkPaint(); stkChart().catch(() => {}); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => (STKT.mode === 'lim' ? skLimSheet('buy', SKL.c) : STKT.mode === 'stop' ? skStopSheet('buy', SKS.c) : stkTicket('buy')), stkSell: () => (STKT.mode === 'lim' ? skLimSheet('sell', SKL.c) : STKT.mode === 'stop' ? skStopSheet('sell', SKS.c) : stkTicket('sell')),
     stkMode: () => { const sd = STKT.side || 'buy', c0 = STKT.mode === 'stop' ? SKS.c : STKT.mode === 'lim' ? SKL.c : (STKT.iss !== 'auto' ? STKT.iss : null); if (t.dataset.v === 'lim') skLimSheet(sd, c0 || SKL.c); else if (t.dataset.v === 'stop') skStopSheet(sd, c0 || SKS.c); else stkTicket(sd, c0 || 'auto'); },
     skSTok: () => { SKS.c = t.dataset.v; const tk = skTokOf(SKS.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skStopPaint(); }, skSKind: () => { SKS.kind = t.dataset.v; skStopPaint(); }, skSReview: () => skStopReview(t),
