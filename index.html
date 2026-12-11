@@ -261,7 +261,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 .mrow .mlast{font-size:17px}
 .mchg{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px!important;font-weight:500!important}
 [data-glist]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pressing{background:var(--s2)!important;transition:background .9s}.mrow.drag,.wrow.drag{z-index:3}.wrow.drag>.acct{border-color:var(--acc)}
-.mrow.mh>span:nth-child(1){text-align:left}.mrow.mh>span[data-act]{cursor:pointer}.msort{color:var(--acc);margin-left:3px;font-size:10px}.msortbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0 2px}.msortbar button{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.mrow.mh>span:nth-child(1){text-align:left}.mrow.mh>span[data-act]{cursor:pointer}.msort{color:var(--acc);margin-left:3px;font-size:10px}.mrow[data-wi]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.msortbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0 2px}.msortbar button{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
 .mrow.mh>span{font-size:12px!important;font-weight:600!important}
 .pchip{display:inline-block;min-width:64px;text-align:center;padding:4px 6px;border-radius:7px;font-size:14.5px;background:color-mix(in srgb,currentColor 14%,transparent)}
 .mrow.mh{font-size:12px;color:var(--mu);font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 0 6px}
@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.50y</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51a</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -471,8 +471,8 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- TRADE XRP (XRP Ledger DEX) -->
 <section class="scr" id="s-xtrade">
-  <div class="top"><div class="l"><button class="ico back" data-go="xrp" aria-label="Back">‹</button><h2>Trade XRP</h2><button class="ico" data-act="pxSheet" data-c="XRP" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="xtFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
-  <div class="seg" id="xtQ"><button class="on" data-v="rl">XRP / RLUSD</button><button data-v="uc">XRP / USDC</button><button data-v="rv">RLUSD / USDC</button></div>
+  <div class="top"><div class="l"><button class="ico back" data-go="xrp" aria-label="Back">‹</button><button id="xtPairBtn" class="b-out sm" data-act="tPairPick" style="white-space:nowrap;padding:6px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis">XRP/RLUSD ▾</button><button class="ico" data-act="pxSheet" data-c="XRP" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="xtFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div class="seg" id="xtQ" style="display:none"><button class="on" data-v="rl">XRP / RLUSD</button><button data-v="uc">XRP / USDC</button><button data-v="rv">RLUSD / USDC</button></div>
   <div id="rvP" style="display:none;flex-direction:column;gap:12px">
     <div class="card"><div class="top"><span class="lbl">RLUSD / USDC · XRP Ledger DEX</span><span class="grn" style="font-size:12px;font-weight:700" id="rvUpd"></span></div>
       <div class="book" id="rvBook"></div><div class="mu" id="rvMid" style="font-size:13px"></div></div>
@@ -516,8 +516,8 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- TRADE ON SOLANA (v2.40t): book = Jupiter's best price at several sizes; last sales = the biggest pool for the pair -->
 <section class="scr" id="s-strade">
-  <div class="top"><div class="l"><button class="ico back" data-go="sol" aria-label="Back">‹</button><h2>Trade SOL</h2><button class="ico" data-act="pxSheet" data-c="SOL" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="stFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
-  <div class="seg" id="stQ"><button class="on" data-v="USDC">SOL / USDC</button><button data-v="USDT">SOL / USDT</button></div>
+  <div class="top"><div class="l"><button class="ico back" data-go="sol" aria-label="Back">‹</button><button id="stPairBtn" class="b-out sm" data-act="tPairPick" style="white-space:nowrap;padding:6px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis">SOL/USDC ▾</button><button class="ico" data-act="pxSheet" data-c="SOL" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="stFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div class="seg" id="stQ" style="display:none"><button class="on" data-v="USDC">SOL / USDC</button><button data-v="USDT">SOL / USDT</button></div>
   <div class="card"><div class="top"><span class="lbl" id="stPairL">Order book · SOL / USDC</span><span class="mu" style="font-size:12px" id="stBkUpd"></span></div>
     <div class="seg" id="stBk"><button class="on" data-v="cex">ALL</button><button data-v="cbs">CBS</button><button data-v="krk">KRK</button><button data-v="mf">MNF</button></div>
     <div id="stBook" style="display:grid;gap:2px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div><div class="mu" id="stSpread" style="font-size:13px"></div></div>
@@ -728,7 +728,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.50y</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51a</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -761,7 +761,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.50y · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51a · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13989,13 +13989,13 @@ function drawL2() { L2.d = {}; mktsOn(); paintL2();
      the symbol page shows the same chart (no wallet needed), plus a Trade button that opens that coin's Trade screen */
   const w = L2.sym; if (!w) return; const cs = kName(w.b) === 'cbBTC' ? { id: 'BTC-USD' } : kName(w.b) === 'JTO' ? { id: 'JTO-USD' } : vSym('cb', kName(w.b), kName(w.q)); chShow('l2', cs ? cs.id : null);   /* v2.49v: cbBTC charts as BTC/USD */
   const tb = $('#lTrade'), tk = l2TradeKind(w); if (tb) { tb.style.display = tk ? '' : 'none'; tb.textContent = tk ? `Trade ${kName(w.b)}` : 'Trade'; } }
-function l2TradeKind(w) { const b = kName(w.b), q = kName(w.q); if (b === 'SOL' && ['USDC', 'USDT', 'USD'].includes(q)) return 'sol'; if (b === 'XRP' && ['RLUSD', 'USDC', 'USD'].includes(q)) return 'xrp'; if (b === 'XLM' && USDQ.includes(q)) return 'xlm'; return null; }
+function l2TradeKind(w) { const b = kName(w.b), q = kName(w.q); if (b === 'SOL' && ['USDC', 'USDT', 'USD'].includes(q)) return 'sol'; if (b === 'XRP' && ['RLUSD', 'USDC', 'USD'].includes(q)) return 'xrp'; if (b === 'RLUSD' && q === 'USDC') return 'xrp'; if (b === 'XLM' && USDQ.includes(q)) return 'xlm'; return null; }
 function l2Trade() {
   const w = L2.sym, k = w && l2TradeKind(w); if (!k) return;
   if (k === 'sol') { const L = solList(); if (!L.length) return toast('Add a Solana wallet first (Accounts → Add wallet).'); if (solNet() !== 'mainnet') return toast('Trading runs on Solana Mainnet only.');
     if (!L.some((x) => x.addr === solSel)) solSel = L[0].addr; { const q = kName(w.q) === 'USDT' ? 'USDT' : 'USDC'; if (ST.q !== q) { ST.q = q; ST.jin = null; ST.bk = {}; ST.tops = null; ST.sales = []; ST.salesAt = 0; ST.at = 0; } } return go('strade'); }
   if (k === 'xrp') { const L = xrList().filter((x) => x.own); if (!L.length) return toast('Add an XRP wallet first (Accounts → Add wallet).');
-    if (!L.some((x) => x.addr === xrSel)) xrSel = L[0].addr; try { xtUseQ(kName(w.q) === 'USDC' ? 'uc' : 'rl'); } catch (e) {} return go('xtrade'); }
+    if (!L.some((x) => x.addr === xrSel)) xrSel = L[0].addr; XT.rv = kName(w.b) === 'RLUSD'; if (!XT.rv) try { xtUseQ(kName(w.q) === 'USDC' ? 'uc' : 'rl'); } catch (e) {} return go('xtrade'); }
   if (!firstWallet()) return toast('Add a Stellar wallet first (Accounts → Add wallet).');
   if (kName(w.q) === 'USDC') NS().tPair = { b: 'XLM', q: uKey() }; go('trade');
 }
@@ -14091,7 +14091,13 @@ const endDrag = (e) => {
   if (d.list === 'mkt') paintMkt(); else drawBots(false);
 };
 document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
-document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-row][data-glist]')) e.preventDefault(); });
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-row][data-glist], .mrow[data-wi]')) e.preventDefault(); });
+/* v2.50y: holding a Markets row while a sort is on doesn't move it; say how to rearrange instead */
+let mHold = null;
+document.addEventListener('pointerdown', (e) => { if (e.button > 0 || !mSortOn()) return; const r = e.target.closest('#mGrid .mrow[data-wi]'); if (!r || r.hasAttribute('data-row')) return;
+  clearTimeout(mHold && mHold.t); mHold = { x: e.clientX, y: e.clientY, id: e.pointerId, t: setTimeout(() => { if (mHold) mHold.fired = 1; dragTap = Date.now(); toast('Sorted lists can’t be rearranged. Tap My order first, then hold and drag.'); }, HOLD_MS) }; });
+document.addEventListener('pointermove', (e) => { if (mHold && !mHold.fired && e.pointerId === mHold.id && (Math.abs(e.clientY - mHold.y) > 10 || Math.abs(e.clientX - mHold.x) > 10)) { clearTimeout(mHold.t); mHold = null; } });
+['pointerup', 'pointercancel'].forEach((ev) => document.addEventListener(ev, (e) => { if (mHold && e.pointerId === mHold.id) { clearTimeout(mHold.t); if (mHold.fired) dragTap = Date.now(); mHold = null; } }));   /* letting go after the hint is not a tap */
 // letting go after a move is never a tap on the row
 document.addEventListener('click', (e) => { if (Date.now() - dragTap < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 
@@ -15325,7 +15331,7 @@ function xtWalk(side, qty) {   // RLUSD to buy qty XRP (asks) or received for se
 }
 async function drawXTrade() {
   const o = xrOwn(xrSel); if (!o) return go('xrp');
-  $('#xtFrom').textContent = o.name + ' ▾';
+  $('#xtFrom').textContent = o.name + ' ▾'; $('#xtPairBtn').textContent = (XT.rv ? 'RLUSD/USDC' : `XRP/${xtC().tok}`) + ' ▾';   /* v2.51a: the pair picker, like Stellar's Trade */
   $('#s-xtrade').classList.toggle('rvon', !!XT.rv); $('#rvP').style.display = XT.rv ? 'flex' : 'none';
   if (XT.rv) { $$('#xtQ button').forEach((b) => b.classList.toggle('on', b.dataset.v === 'rv')); return rvDraw(); }
   chShow('xtrade', 'XRP-USD');
@@ -16283,10 +16289,13 @@ async function solKLoad() {   /* the stock mints' multipliers, once an hour (one
       if (c && c.state) SKM[m] = { m: +c.state.multiplier || 1, nm: +c.state.newMultiplier || +c.state.multiplier || 1, eff: +c.state.newMultiplierEffectiveTimestamp || 0 }; else if (v) SKM[m] = { m: 1, nm: 1, eff: 0 }; });
   } catch (e) { SKM_AT = Date.now() - 3300000; }   /* try again in 5 minutes */
 }
-async function solLoad(addr, force) {
+/* v2.50z (Jeff: "I got the pop up notification faster than the activity update"): the Liquidfi server keeps Solana answers ~10 s.
+   After new activity, a read asks with a tiny minContextSlot (always met), which makes it a new request, so the new balance shows at once. */
+const solFresh = () => ({ minContextSlot: 1 + (Date.now() % 997) });
+async function solLoad(addr, force, fresh) {
   const c = SOLA[addr]; if (c && !force && Date.now() - c.at < 15000) return c;
-  const tk = (prog) => solRpc('getTokenAccountsByOwner', [addr, { programId: prog }, { encoding: 'jsonParsed', commitment: 'confirmed' }]).then((r) => r.value || []).catch(() => []);
-  const [bal, a, b] = await Promise.all([solRpc('getBalance', [addr, { commitment: 'confirmed' }]), tk(SOL_PROG.tok), tk(SOL_PROG.tok22)]);
+  const F = fresh ? solFresh() : {}, tk = (prog) => solRpc('getTokenAccountsByOwner', [addr, { programId: prog }, { encoding: 'jsonParsed', commitment: 'confirmed', ...F }]).then((r) => r.value || []).catch(() => []);
+  const [bal, a, b] = await Promise.all([solRpc('getBalance', [addr, { commitment: 'confirmed', ...F }]), tk(SOL_PROG.tok), tk(SOL_PROG.tok22)]);
   const MM = solMints(), toks = [...a.map((x) => ({ x, t22: 0 })), ...b.map((x) => ({ x, t22: 1 }))].map(({ x, t22 }) => { const i = x.account.data.parsed.info, ta = i.tokenAmount;
     if (t22 && +ta.amount > 0 && !(SKM[i.mint] && SKM[i.mint].eff >= 0 && SKM_AT)) { const k = +ta.uiAmountString / (+ta.amount / 10 ** ta.decimals); if (k > 0.5 && k < 2 && Math.abs(k - 1) > 1e-9) SKM[i.mint] = { m: k, nm: k, eff: 0 }; }   /* v2.50b: a held balance tells the multiplier right away */
     return { ata: x.pubkey, mint: i.mint, t22, raw: ta.amount, amt: +ta.uiAmountString, d: ta.decimals, c: (MM[i.mint] || {}).c || null }; });
@@ -16372,7 +16381,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.50y';
+const APP_VER = 'v2.51a';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16394,14 +16403,20 @@ setTimeout(() => updCheck(true), 5000);
 const SW = { ws: null, addr: null, live: false, last: 0, i: 0, tries: 0, wd: 0, deb: 0, retryAt: 0, top: null, pt: 0 };
 function solWsList() { const me = myCfg('sol'), mine = me && me.url ? [me.url.replace(/^http/, 'ws')] : [];
   return me && me.only ? mine : [...mine, solNet() === 'devnet' ? 'wss://api.devnet.solana.com' : 'wss://api.mainnet-beta.solana.com']; }
-function swStop() { clearInterval(SW.wd); clearTimeout(SW.deb); clearTimeout(SW.pt); SW.wd = SW.pt = 0; SW.live = false; const ws = SW.ws; SW.ws = null; SW.addr = null; if (ws) { ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null; try { ws.close(); } catch (e) {} } liveTag('#soLive', ''); }
-function solQuiet(addr) {   // new activity: reload balances + Recent without blanking the page
-  clearTimeout(SW.deb); SW.deb = setTimeout(async () => { if (cur !== 'sol' || solSel !== addr) return;
-    try { await solLoad(addr, true); } catch (e) { return; } if (cur !== 'sol' || solSel !== addr) return;
-    const keep = SW.addr; drawSolQuiet(addr); if (keep === addr) {} }, 1200);
+function swStop() { clearInterval(SW.wd); clearTimeout(SW.deb); clearTimeout(SW.deb2); clearTimeout(SW.pt); SW.wd = SW.pt = 0; SW.live = false; const ws = SW.ws; SW.ws = null; SW.addr = null; if (ws) { ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null; try { ws.close(); } catch (e) {} } liveTag('#soLive', ''); }
+function solQuiet(addr) {   // new activity: reload balances + Recent without blanking the page (fresh reads; once more 8 s later in case Solana's node lagged)
+  /* at most one refresh every 4 s (a busy bot wallet can see a transaction every second; the server allows 150 reads a minute per phone),
+     and a steady stream of transactions can't hold the refresh off forever */
+  const now = Date.now(); if (!SW.qAt) SW.qAt = now; clearTimeout(SW.deb); clearTimeout(SW.deb2);
+  const run = async (second) => { if (cur !== 'sol' || solSel !== addr) return; if (second && Date.now() - (SW.qRun || 0) < 6000) return;
+    SW.qAt = 0; SW.qRun = Date.now();
+    try { await solLoad(addr, true, true); } catch (e) { return; } if (cur !== 'sol' || solSel !== addr) return;
+    drawSolQuiet(addr, true); };
+  const wait = Math.max(now - SW.qAt > 3000 ? 0 : 600, (SW.qRun || 0) + 4000 - now);
+  SW.deb = setTimeout(() => run(false), wait); SW.deb2 = setTimeout(() => run(true), wait + 8000);
 }
-function drawSolQuiet(addr) { const w = solList().find((x) => x.addr === addr); if (!w) return; const d = SOLA[addr]; if (!d) return;
-  $('#soTot').textContent = '$' + fx(solAllUsd(addr)); SOLPAINT && SOLPAINT(); solRecent(addr); }
+function drawSolQuiet(addr, fresh) { const w = solList().find((x) => x.addr === addr); if (!w) return; const d = SOLA[addr]; if (!d) return;
+  $('#soTot').textContent = '$' + fx(solAllUsd(addr)); SOLPAINT && SOLPAINT(); solRecent(addr, fresh); }
 let SOLPAINT = null;
 function solWatch(addr) {
   if (SW.addr === addr && (SW.ws || SW.pt)) return;
@@ -16429,13 +16444,13 @@ function solPollStart(addr) {
   liveTag('#soLive', 'poll'); clearTimeout(SW.pt);
   const step = async () => {
     if (cur !== 'sol' || solSel !== addr || !K) return swStop();
-    try { const L = await solRpc('getSignaturesForAddress', [addr, { limit: 1, commitment: 'confirmed' }]); const t = L && L[0] && L[0].signature;
+    try { const L = await solRpc('getSignaturesForAddress', [addr, { limit: 1, commitment: 'confirmed', ...solFresh() }]); const t = L && L[0] && L[0].signature;
       if (t && SW.top && t !== SW.top) solQuiet(addr); if (t) SW.top = t; } catch (e) {}
     if (cur !== 'sol' || solSel !== addr) return;
     if (Date.now() >= SW.retryAt && SW.tries > 0) { SW.pt = 0; SW.addr = null; return solWatch(addr); }   // try the socket again now and then
-    SW.pt = setTimeout(step, 15000);
+    SW.pt = setTimeout(step, 6000);   /* v2.50z: every 6 s (was 15) when the live socket can't open */
   };
-  SW.pt = setTimeout(step, SW.top ? 15000 : 0);
+  SW.pt = setTimeout(step, SW.top ? 6000 : 0);
 }
 /* v2.40o (Jeff: "Wheres the details? Like xlm"): each Solana transaction read and put in words, like the Stellar list.
    A transaction never changes once final, so each one is read once and kept (memory + this phone's storage). */
@@ -16514,9 +16529,9 @@ function solTxSum0(addr, t) {
     txt = dst && SOL_FEE.owner && dst === SOL_FEE.owner && !solOwn(dst) ? `Liquidfi fee ${out.map(f).join(' + ')}` : `Sent ${out.map(f).join(' + ')}${dst ? ' to ' + solWho(dst) : ''}`; }
   return { txt, fee: payer ? fee : 0, err: !!m.err };
 }
-async function solRecent(addr) {
+async function solRecent(addr, fresh) {
   const el = $('#soRec'); if (!el.querySelector('.recrow')) el.innerHTML = '<div><span class="mu">Loading…</span></div>';
-  try { const L = await solRpc('getSignaturesForAddress', [addr, { limit: 15, commitment: 'confirmed' }]);
+  try { const L = await solRpc('getSignaturesForAddress', [addr, { limit: 15, commitment: 'confirmed', ...(fresh ? solFresh() : {}) }]);
     if (solSel !== addr) return;
     const LL = [...(L || []), ...mfFillRows(addr)].sort((a, b) => (b.blockTime || 0) - (a.blockTime || 0));
     const paint = () => { setTimeout(() => spmFill(el), 0); const STR = mfStory(L, addr), GR = solGroups(L, addr, STR), GH = {}; for (const g of Object.values(GR.G)) GH[g.last] = solGroupHtml(g, L, addr, STR);
@@ -18232,7 +18247,7 @@ function sstCancelSheet(id) {
 }
 async function drawSTrade() {
   const w = solList().find((x) => x.addr === solSel); if (!w) return go('bots');
-  $('#stFrom').textContent = w.name + ' ▾'; stPaintForm(); stPaint(); stPaintSales(); stPaintVol(); $('#stEst').innerHTML = '';
+  $('#stFrom').textContent = w.name + ' ▾'; $('#stPairBtn').textContent = `SOL/${ST.q} ▾`; stPaintForm();   /* v2.51a: the pair picker, like Stellar's Trade */ stPaint(); stPaintSales(); stPaintVol(); $('#stEst').innerHTML = '';
   if (!SOLA[solSel]) solLoad(solSel).then(() => { if (cur === 'strade') stPaintForm(); }).catch(() => {});
   stLoop(); stFills(); cxStart(); chShow('strade', 'SOL-USD'); sstPaint().catch(() => {}); { const fw = $('#fqW'); if (fw) fw.style.display = DEV ? 'flex' : 'none'; } if (DEV) fqPaint(); mfMinePaint();
 }
@@ -23610,7 +23625,7 @@ function ssBase() {
   const pair = (b, q, net, sub, trade, extra) => L.push({ id: 'p:' + b + '/' + q, t: 'pair', b, q, name: b + '/' + q, sym: '', sub, net, words: [b, q, b + q, b + '/' + q, ...(extra || [])], trade, ico: b });
   pair('XLM', 'USDC', 'st', 'Stellar DEX', 1, ['stellar', 'lumens']); pair('XLM', 'EURC', 'st', 'Stellar DEX', 1, ['stellar']); pair('XLM', 'PYUSD', 'st', 'Stellar DEX', 1, ['stellar']);
   pair('EURC', 'USDC', 'st', 'Stellar DEX', 1); pair('PYUSD', 'USDC', 'st', 'Stellar DEX', 1);
-  pair('XRP', 'RLUSD', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('XRP', 'USDC', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('RLUSD', 'USDC', 'xr', 'XRP Ledger DEX', 0, ['ripple']);
+  pair('XRP', 'RLUSD', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('XRP', 'USDC', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('RLUSD', 'USDC', 'xr', 'XRP Ledger DEX', 1, ['ripple']);   /* v2.51a: tradeable from the pair picker (its tab button is gone) */
   pair('SOL', 'USDC', 'so', 'Solana · Jupiter', 1, ['solana']); pair('SOL', 'USDT', 'so', 'Solana · Jupiter', 1, ['solana']);
   for (const c of ['JUP', 'JTO']) pair(c, 'USDC', 'so', 'Solana · Jupiter', 0);
   pair('cbBTC', 'USDC', 'so', 'Solana · Jupiter · Bitcoin on Solana', 0, ['bitcoin', 'coinbase']);   /* v2.49v */   /* v2.49t: PYTH dropped (Jeff: "Toss it") */
@@ -23629,7 +23644,7 @@ function symSearch(mode) {
   sheet(`<h2>${mode === 'add' ? 'Add a symbol' : 'Pick a market'}</h2>
     <input id="ssQ" placeholder="Search: XLM, SOL, XRP, SpaceX, Anthropic…" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-size:17px">
     <div id="ssR" style="display:flex;flex-direction:column"></div>
-    ${mode === 'trade' ? '<button class="b-out sm" data-act="tPairAny" style="align-self:flex-start">Any Stellar pair ›</button>' : ''}
+    ${mode === 'trade' && cur === 'trade' ? '<button class="b-out sm" data-act="tPairAny" style="align-self:flex-start">Any Stellar pair ›</button>' : ''}
     <button class="b-out" data-act="closeSheet">Cancel</button>`);
   const i = $('#ssQ'); i.oninput = () => ssPaint(); i.onkeydown = (e) => { if (e.key === 'Enter') { const f = $('#ssR [data-act=ssPick]'); if (f) f.click(); } };
   setTimeout(() => { const e = $('#ssQ'); if (e) e.focus(); }, 50);
@@ -23652,7 +23667,7 @@ function ssPick(i) {
   if (x.net === 'st') { const A = tPairAssets(), k = (n) => (n === 'XLM' ? 'XLM' : n === 'USDC' ? uKey() : (A.find((y) => y.n === n && !/unverified/.test(y.lbl)) || {}).k);
     const b = k(x.b), qk = k(x.q); if (!b || !qk) return toast(`${x.name} isn't set up on this wallet yet.`);
     NS().tPair = { b, q: qk }; saveS(); return cur === 'trade' ? tPairSet(b, qk) : go('trade'); }
-  L2.sym = { b: x.b, q: x.q }; return l2Trade();
+  L2.sym = { b: x.b, q: x.q }; return l2TradeKind(L2.sym) ? l2Trade() : go('l2');   /* v2.51a: JUP/USDC, BTC/USD…: no Trade screen, so the symbol page (it was nothing) */
 }
 function tPairAssets() {   // XLM, the known tokens, extra known, and every token the Trade wallet holds
   const a = ACC[tradeAddr], L = [{ k: 'XLM', n: 'XLM' }];
@@ -25336,7 +25351,14 @@ async function notePending(drop) {
   try { if (!('caches' in window)) return; const c = await caches.open('lf-note'), r = await c.match('/__note'); if (!r) return; const j = await r.json(); await c.delete('/__note');
     if (!drop && j && j.tag && Date.now() - (+j.t || 0) < 600000) noteGo(String(j.tag)); } catch (e) {}
 }
-try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.liquidfiGo) { notePending(true); noteGo(e.data.liquidfiGo); } }); } catch (e) {}
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.liquidfiGo) { notePending(true); noteGo(e.data.liquidfiGo); }
+  if (e.data && e.data.liquidfiPush) pushLive(); }); } catch (e) {}
+/* v2.50z: an alert arrived while the app is open (sw.js tells the page): refresh what's on screen now, not on the next check */
+let PUSHLIVE = 0;
+function pushLive() { if (!K || Date.now() - PUSHLIVE < 1500) return; PUSHLIVE = Date.now();
+  try { if (cur === 'sol' && solSel) solQuiet(solSel); else if (cur === 'home' && homeAddr) homeQuiet(homeAddr); else if (cur === 'act' && !ACT.busy) { ACT.at = 0; drawAct(); } } catch (e) {} }
+async function homeQuiet(addr) {   /* Home without the "Loading…" flash */
+  try { const a = await refreshAcct(addr); if (cur !== 'home' || homeAddr !== addr || !a) return; $('#hBal').innerHTML = balRows(a); $('#hTot').textContent = '$' + fx(usdVal(a)); homeOrders(a); await homeRecent(addr); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => notePending(), 250); });
 setTimeout(() => notePending(), 300);
 setTimeout(noteHash, 0); window.addEventListener('hashchange', noteHash);

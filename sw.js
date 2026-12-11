@@ -8,7 +8,9 @@ self.addEventListener('push', (e) => {
   const title = String(d.t || 'Liquidfi').slice(0, 80), body = String(d.b || 'A stop order changed. Open Liquidfi to see it.').slice(0, 600), tag = String(d.tag || 'liquidfi');
   const o = { body, tag, renotify: !d.q, silent: !!d.q, icon: 'icon-192.png', badge: 'badge-96.png' };   /* v2.48t: q = an update of an alert already shown (more fills of the same group): replace it quietly */
   if (tag.startsWith('px-')) o.actions = [{ action: 'pxoff', title: 'Turn off price alerts' }];   /* v2.48a: price alerts can be turned off right from the alert */
-  e.waitUntil(self.registration.showNotification(title, o));
+  /* v2.50z: also tell an open Liquidfi page, so it refreshes balances and Recent right away */
+  const tell = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((L) => L.forEach((c) => { try { c.postMessage({ liquidfiPush: tag }); } catch (x) {} })).catch(() => {});
+  e.waitUntil(Promise.all([self.registration.showNotification(title, o), tell]));
 });
 /* tapping an alert opens what it's about. v2.48o (Jeff: "it just went to the app home when I clicked on it"): Android can reload a
    background tab when it comes to the front, and a message sent to it was lost. Now the tag is also left in a small note ("lf-note"
