@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51d</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51f</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -558,7 +558,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 </section>
 
 <section class="scr" id="s-stk">
-  <div class="top"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div style="min-width:0"><h1 id="kTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">SpaceX</h1><div class="mu" style="font-size:13px"><span id="kSub"></span> <span id="kUpd" style="font-size:12px"></span></div></div></div><button class="b-out sm" id="kFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto"></button></div>
+  <div class="top"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div style="min-width:0"><button id="kTitle" class="b-out sm" data-act="tPairPick" style="white-space:nowrap;padding:6px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis">SpaceX ▾</button><div class="mu" style="font-size:13px"><span id="kSub"></span> <span id="kUpd" style="font-size:12px"></span></div></div></div><button class="b-out sm" id="kFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto"></button></div>
   <div class="ustabs" id="kShow"></div>
   <div class="card" style="gap:6px;padding:10px 10px 8px"><div class="ktop" id="kTop"></div><div id="kBook"></div></div>
   <div class="tbar"><button class="tb" data-act="stkBuy">Buy</button><button class="ts2" data-act="stkSell">Sell</button></div>
@@ -729,7 +729,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51d</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51f</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -762,7 +762,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51d · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51f · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13872,7 +13872,15 @@ function gtGet(u) {
     if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(tm); } };
   const p = GTQ.chain.then(run, run); GTQ.chain = p.catch(() => {}); return p;
 }
-function watch() { if (!S.watch || !Array.isArray(S.watch)) S.watch = [{ b: 'XLM', q: 'USDC' }]; return S.watch; }
+/* v2.51e (Jeff: "lets start users with a fixed list then they can [add] more later" · "we dont trade [BTC/ETH] now"): a new phone's Markets
+   starts with what Liquidfi trades: XLM/USDC, XRP/RLUSD, SOL/USDC; outside the US (region checked) also the 10 most active stock tokens
+   (Jupiter 24 h volume, Dec 11 2026). Added once; users remove or reorder freely. Phones that already have a list keep it. */
+const MKT_SEED = ['XRP/RLUSD', 'SOL/USDC'], MKT_SEED_STK = ['Anthropic', 'SpaceX', 'NVIDIA', 'S&P 500', 'Alphabet', 'Tesla', 'Circle', 'Nasdaq 100', 'Gold ETF', 'Meta'];
+function watch() { if (!S.watch || !Array.isArray(S.watch)) { S.watch = [{ b: 'XLM', q: 'USDC' }]; for (const t of MKT_SEED) { try { const w = parseSym(t); if (w) S.watch.push(w); } catch (e) {} } S.wSeed = 1; } return S.watch; }
+function mktSeedStocks() {   /* once, when the region check says not-US; a US (or unknown) region gets no stocks */
+  if (S.wSeed !== 1) return; geoCheck().then((g) => { if (S.wSeed !== 1 || !g.at) return;
+    if (!geoBlocked()) { const have = new Set(watch().filter((x) => x.stk).map((x) => x.stk)), G = new Set(stkGroups()); for (const n of MKT_SEED_STK) if (G.has(n) && !have.has(n)) watch().push({ b: n, q: 'USD', stk: n }); }
+    S.wSeed = 2; saveS(); if (cur === 'mkt') { paintMkt(); try { pollMkts(); } catch (e) {} } }).catch(() => {}); }
 const Q = {};   // quotes for the grid, by symbol: {b, a, l, lt, src, err}
 const L2 = { sym: null, ven: 'all', d: {} };   // Level 2 data by market
 let vTimer = null, vBusy = false, vTick = 0;
@@ -13952,7 +13960,7 @@ function mktsOn() { clearInterval(vTimer); pollMkts(); vTimer = setInterval(() =
 const pxL = (v) => (v ? v.toFixed(v < 1 ? 6 : v < 100 ? 4 : 2) : '–');   // Level 2: one more digit, like a depth screen
 const px6 = (v) => (v ? v.toFixed(v < 1 ? 5 : v < 100 ? 4 : 2) : '–');
 const agoMs = (t) => { if (!t) return ''; const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? Math.round(s) + 's' : s < 3600 ? Math.round(s / 60) + 'm' : Math.round(s / 3600) + 'h'; };
-function drawMkt() { mktsOn(); paintMkt(); }
+function drawMkt() { mktsOn(); paintMkt(); mktSeedStocks(); }
 const MSORT = { key: '', at: 0, ord: null };
 const mSortOn = () => (S.mSort && ['sym', 'last', 'chg'].includes(S.mSort.k) && (S.mSort.d === 1 || S.mSort.d === -1) ? S.mSort : null);
 function mSortOrder(W, V) {   /* indexes into watch() in the order to show; your own order when no sort is on */
@@ -14174,7 +14182,7 @@ function go(name) {
   cur = name;
   $$('.scr').forEach((s) => s.classList.toggle('on', s.id === 's-' + name));
   $('#nav').classList.toggle('on', !['lock', 'setup', 'backup'].includes(name));
-  $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === name || (b.dataset.tab === 'trade' && ['trade', 'xtrade', 'strade'].includes(name)) || (['bot', 'home', 'send', 'receive', 'trust', 'port', 'swap', 'xswap', 'xrp', 'sol'].includes(name) && b.dataset.go === 'bots') || (name === 'set' && b.dataset.go === setFrom) || (name === 'l2' && b.dataset.go === 'mkt')));
+  $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === name || (b.dataset.tab === 'trade' && (['trade', 'xtrade', 'strade'].includes(name) || (name === 'stk' && ['trade', 'xtrade', 'strade'].includes(STK.back)))) || (['bot', 'home', 'send', 'receive', 'trust', 'port', 'swap', 'xswap', 'xrp', 'sol'].includes(name) && b.dataset.go === 'bots') || (name === 'set' && b.dataset.go === setFrom) || (name === 'l2' && b.dataset.go === 'mkt') || (name === 'stk' && (!STK.back || STK.back === 'mkt') && b.dataset.go === 'mkt') || (name === 'stk' && STK.back === 'sol' && b.dataset.go === 'bots')));
   window.scrollTo(0, 0);
   const f = { lock: drawLock, mkt: drawMkt, l2: drawL2, act: drawAct, earn: drawEarn, home: drawHome, bots: drawBots, bot: drawBot, trade: drawTrade, send: drawSend, receive: drawReceive, trust: drawTrust, set: drawSet, port: drawPort, swap: drawSwap, xswap: drawXSwap, xrp: drawXrp, xtrade: drawXTrade, sol: drawSol, strade: drawSTrade, stk: drawStk }[name];
   if (f) f();
@@ -16384,7 +16392,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51d';
+const APP_VER = 'v2.51f';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16934,7 +16942,7 @@ function stkFromPaint() { const b = $('#kFrom'); if (!b) return; const L = solNe
   if (!L.some((x) => x.addr === solSel)) solSel = L[0].addr; b.style.display = ''; b.textContent = (L.find((x) => x.addr === solSel) || L[0]).name + ' ▾'; }
 function drawStk() {
   if (!STK.name) STK.name = stkGroups()[0]; const T = stkToks(STK.name);
-  $('#kTitle').textContent = STK.name; $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
+  $('#kTitle').textContent = STK.name + ' ▾'; { const bk = $('#s-stk .back'); if (bk) bk.dataset.go = STK.back || 'mkt'; } $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
   { const rm = $('#kRm'); if (rm) { const on = watch().some((x) => x.stk === STK.name); rm.style.display = on ? '' : 'none'; rm.textContent = `Remove ${STK.name} from Markets`; } }
   if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.M = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
   { const db = $('#s-stk [data-deep]'); if (db) db.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; }   /* same saved 5 / 10 setting as the other books */
@@ -23689,7 +23697,7 @@ function ssPick(i) {
   S.symRecent = [x.id, ...(S.symRecent || []).filter((y) => y !== x.id)].slice(0, 8); saveS();
   if (SS.mode === 'add') return addSymOk(x.t === 'stk' ? x.key : x.name);
   closeSheet();
-  if (x.t === 'stk') { STK.name = x.key; return go('stk'); }
+  if (x.t === 'stk') { STK.name = x.key; if (SS.mode === 'trade') STK.back = ['trade', 'xtrade', 'strade'].includes(cur) ? cur : cur === 'stk' ? STK.back || 'mkt' : 'mkt'; return go('stk'); }   /* v2.51f: picked in Trade → back (and the Trade tab) stay in Trade */
   if (x.net === 'st') { const A = tPairAssets(), k = (n) => (n === 'XLM' ? 'XLM' : n === 'USDC' ? uKey() : (A.find((y) => y.n === n && !/unverified/.test(y.lbl)) || {}).k);
     const b = k(x.b), qk = k(x.q); if (!b || !qk) return toast(`${x.name} isn't set up on this wallet yet.`);
     NS().tPair = { b, q: qk }; saveS(); return cur === 'trade' ? tPairSet(b, qk) : go('trade'); }
@@ -25088,7 +25096,7 @@ document.addEventListener('click', async (e) => {
     acctGo: () => { const b = tradeAccts()[botSel]; if (!b) return; const f = () => { rcvWant = b.addr; go(t.dataset.to === 'receive' ? 'receive' : 'bots'); }; return t.dataset.to === 'receive' ? phGate(f)() : f(); },
     rcvHome: phGate(() => { rcvWant = homeAddr; go('receive'); }),
     homeBuy: phGate(() => homeAddr && onrBuySheet('stellar', homeAddr)), homeSwap: () => uSwap('st', homeAddr),
-    xrBuy: phGate(() => xrSel && onrBuySheet('xrp', xrSel)), solSwap: () => uSwap('so', solSel), solTrade: () => { if (solNet() !== 'mainnet') return toast('Trading runs on Solana Mainnet only.'); go('strade'); }, stReview: () => stReview(t), mfCancel: () => mfCancel(t.dataset.seq, t), mfEdit: () => mfEdit(t.dataset.seq, t), mfReGo: () => mfReplace(t), mfOpenOrders: () => { const q = t.dataset.q; if (mfIsStk(q)) { const m = SOL_MINTS.mainnet[q.slice(4)]; if (m && m.stock) { STK.name = m.stock; go('stk'); setTimeout(() => { const e = $('#kMine'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); }, 400); } return; } if (q && ST.q !== q) { ST.q = q; ST.jin = null; ST.bk = {}; ST.tops = null; ST.sales = []; ST.salesAt = 0; ST.at = 0; } go('strade'); setTimeout(() => { const e = $('#mfMine'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); }, 500); }, mfWithdraw: () => mfWithdraw(t), mfWalletMove: () => mfWithdraw(t, false, t.dataset.q), fqLadder: () => fqLadder(), fqSend: () => fqSend(t), solSwMax: () => solSwMax(), solSwGo: () => solSwapGo(t),
+    xrBuy: phGate(() => xrSel && onrBuySheet('xrp', xrSel)), solSwap: () => uSwap('so', solSel), solTrade: () => { if (solNet() !== 'mainnet') return toast('Trading runs on Solana Mainnet only.'); go('strade'); }, stReview: () => stReview(t), mfCancel: () => mfCancel(t.dataset.seq, t), mfEdit: () => mfEdit(t.dataset.seq, t), mfReGo: () => mfReplace(t), mfOpenOrders: () => { const q = t.dataset.q; if (mfIsStk(q)) { const m = SOL_MINTS.mainnet[q.slice(4)]; if (m && m.stock) { STK.name = m.stock; STK.back = cur === 'sol' ? 'sol' : 'mkt'; go('stk'); setTimeout(() => { const e = $('#kMine'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); }, 400); } return; } if (q && ST.q !== q) { ST.q = q; ST.jin = null; ST.bk = {}; ST.tops = null; ST.sales = []; ST.salesAt = 0; ST.at = 0; } go('strade'); setTimeout(() => { const e = $('#mfMine'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); }, 500); }, mfWithdraw: () => mfWithdraw(t), mfWalletMove: () => mfWithdraw(t, false, t.dataset.q), fqLadder: () => fqLadder(), fqSend: () => fqSend(t), solSwMax: () => solSwMax(), solSwGo: () => solSwapGo(t),
     rmWatch: () => { const i = NS().bots.indexOf(tradeAccts()[botSel]); if (i < 0) return; t.dataset.i = i; A.rmBot(); },
     addAcct: () => A.addWallet(),
     xrBackup: () => { const i = (K.xr || []).findIndex((o) => o.w && o.w.classicAddress === xrSel); if (i >= 0) walletKeySheet('xrp', i); },
@@ -25236,7 +25244,7 @@ document.addEventListener('click', async (e) => {
   };
   if (A[act]) A[act]();
 });
-document.addEventListener('click', (e) => { if (cur === 'mkt') { const r = e.target.closest('[data-sym]'); if (r) { const w = watch()[+r.dataset.sym]; if (w && w.stk) { STK.name = w.stk; go('stk'); return; } L2.sym = w; L2.ven = 'all'; go('l2'); return; } } const c = e.target.closest('[data-l2v]'); if (c) { L2.ven = c.dataset.l2v; paintL2(); return; } const pk = e.target.closest('[data-pick]'); if (pk) addSymOk(pk.dataset.pick); });
+document.addEventListener('click', (e) => { if (cur === 'mkt') { const r = e.target.closest('[data-sym]'); if (r) { const w = watch()[+r.dataset.sym]; if (w && w.stk) { STK.name = w.stk; STK.back = 'mkt'; go('stk'); return; } L2.sym = w; L2.ven = 'all'; go('l2'); return; } } const c = e.target.closest('[data-l2v]'); if (c) { L2.ven = c.dataset.l2v; paintL2(); return; } const pk = e.target.closest('[data-pick]'); if (pk) addSymOk(pk.dataset.pick); });
 document.addEventListener('click', (e) => { const t = e.target.closest('[data-pickaddr]'); if (t) { homeAddr = t.dataset.pickaddr; closeSheet(); drawHome(); } });
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
 $('#obn').addEventListener('click', obnHide); $('#xtAmt').addEventListener('input', xtEst); $('#xtPx').addEventListener('input', xtEst);
@@ -25352,7 +25360,7 @@ function noteGo(tag) {
   if (NOTE_LAST.tag === tag && Date.now() - NOTE_LAST.at < 4000) return; NOTE_LAST = { tag, at: Date.now() };   /* the note and the message can both bring the same tap */
   NOTE_GO = null; closeSheet();
   if (tag === 'pxoff') { const P = pxCfg(); P.on = false; saveS(); pxSync().catch(() => {}); go('mkt'); return toast('Big-move alerts off. Turn them back on with the bell in Markets.', 7000); }
-  if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); { const nm = !w && stkMatch(c); if (nm) { STK.name = nm; return go('stk'); } }   /* v2.50r: a stock's alert opens its screen */ if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
+  if (tag.startsWith('px-')) { const c = tag.slice(3), w = watch().find((x) => x.b === c); { const nm = !w && stkMatch(c); if (nm) { STK.name = nm; STK.back = 'mkt'; return go('stk'); } }   /* v2.50r: a stock's alert opens its screen */ if (w) { L2.sym = w; L2.ven = 'all'; L2.pxHit = { c, at: Date.now() }; go('l2'); pxBar(); pxSync().then(pxBar); return; } go('mkt'); return setTimeout(() => pxSheet(c), 300); }   /* v2.48a: a price alert opens that coin */
   const i = tag.indexOf('-'), kind = tag.slice(0, i), rest = tag.slice(i + 1);
   /* v2.49i (Jeff: "They just go straight to the activity list. Not necessarily to the exact activity"): fill / money-in tags are now
      <kind>-<wallet 12>-<order id or time>. An order id opens that exact line in Activity (o<offer> Stellar, s<sequence> XRP). */
