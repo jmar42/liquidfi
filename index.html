@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51f</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51g</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -729,7 +729,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51f</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51g</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -762,7 +762,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51f · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51g · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16392,7 +16392,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51f';
+const APP_VER = 'v2.51g';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -19580,14 +19580,24 @@ const geoBlocked = () => !!GEO.at && (GEO.us || !GEO.known);
 function geoBlockSheet() {
   sheet(`<div style="width:64px;height:64px;border-radius:50%;background:#B9A8F5;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
     <h2>Tokenized stocks unavailable</h2><div style="font-size:17px;line-height:1.4">${GEO.us ? 'Tokenized stocks are not available in your jurisdiction.' : "We couldn't confirm your region right now, so tokenized stocks aren't offered. Try again in a minute."}</div>
-    <button class="b-light big" data-act="closeSheet">Done</button>`);
+    <div class="mu" style="font-size:13.5px;line-height:1.4">This is decided by the internet connection the phone is using right now. Just changed networks or turned a VPN on? Tap Check again.</div>
+    <button class="b-out" data-act="geoRe">Check again</button><button class="b-light big" data-act="closeSheet">Done</button>`);
 }
+async function geoRe() {   /* v2.51g: the block sheet's Check again */
+  const b = $('[data-act=geoRe]'); if (b) { b.disabled = true; b.textContent = 'Checking…'; }
+  const g = await geoCheck(true); if (!g.at) { if (b) { b.disabled = false; b.textContent = 'Check again'; } return toast("Couldn't check your region. Check your connection and try again.", 6000); }
+  if (geoBlocked()) { geoBlockSheet(); return toast(GEO.us ? 'Still a US connection.' : "Still couldn't confirm your region.", 4000); }
+  closeSheet(); toast('Region checked. You can continue.'); }
 function usStockGate() {   /* tokenized stocks are not offered to US persons (the issuers' terms) */
   if (!GEO.at) {   /* not checked yet (or the check failed): check, then come back */
     toast(GEO.err === 'old' ? 'The stop server needs the update (stopd 4.1) for the region check: run Update-Stops-On-Vultr.bat.' : 'Checking your region…', GEO.err === 'old' ? 8000 : 2500);
     geoCheck(true).then((g) => { if (!g.at) { if (g.err !== 'old') toast("Couldn't check your region. Check your connection and try again.", 6000); return; } if (geoBlocked()) geoBlockSheet(); else if (!S.nonUS) usStockGate(); else toast('Region checked. Tap again to continue.'); });
     return false; }
   if (Date.now() - GEO.at > 600000) geoCheck().catch(() => {});   /* older than 10 min: refresh in the background (a trip into the US is caught on the next tap) */
+  /* v2.51g (Jeff: VPN in Mexico still got "not available in your jurisdiction"): a US answer was kept up to 10 min, so turning on a VPN
+     or changing networks didn't count until then. A blocked answer more than 15 s old is now checked again before the sheet shows. */
+  if (geoBlocked() && Date.now() - GEO.at > 15000) { toast('Checking your region…', 2500);
+    geoCheck(true).then((g) => { if (!g.at) return toast("Couldn't check your region. Check your connection and try again.", 6000); if (geoBlocked()) { PXS.gate = false; geoBlockSheet(); } else toast('Region checked. Tap again to continue.'); }); return false; }
   if (geoBlocked()) { PXS.gate = false; geoBlockSheet(); return false; }
   if (S.nonUS) return true;
   sheet(`<h2>Tokenized stocks</h2><div class="mu" style="font-size:14.5px;line-height:1.45">These are tokens on Solana issued by Backed (xStocks) or Backpack Securities that track the price of a share or ETF. They are not the shares themselves and give no shareholder rights. They are <b>not offered in the United States or to US persons</b>, or where local law doesn't allow them.</div>
@@ -25231,7 +25241,7 @@ document.addEventListener('click', async (e) => {
     saveBots: () => { const bad = []; $$('[data-baddr]').forEach((i) => { const v = i.value.trim(); if (v && !SDK.StrKey.isValidEd25519PublicKey(v)) bad.push(NS().bots[+i.dataset.baddr].name); else NS().bots[+i.dataset.baddr].addr = v; }); saveS(); toast(bad.length ? 'Not valid: ' + bad.join(', ') : 'Saved.'); },
     mnOk: () => switchMainnet(),
     editOk: () => editOk(t.dataset.id),
-    addSym: () => symSearch('add'), mSort: () => mSortTap(t.dataset.k), mSortOff: () => { S.mSort = null; MSORT.ord = null; saveS(); paintMkt(); }, ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
+    geoRe: () => geoRe(), addSym: () => symSearch('add'), mSort: () => mSortTap(t.dataset.k), mSortOff: () => { S.mSort = null; MSORT.ord = null; saveS(); paintMkt(); }, ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
     stkShow: () => { STK.show = t.dataset.v; stkPaint(); stkChart().catch(() => {}); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => (STKT.mode === 'lim' ? skLimSheet('buy', SKL.c) : STKT.mode === 'stop' ? skStopSheet('buy', SKS.c) : stkTicket('buy')), stkSell: () => (STKT.mode === 'lim' ? skLimSheet('sell', SKL.c) : STKT.mode === 'stop' ? skStopSheet('sell', SKS.c) : stkTicket('sell')),
     stkMode: () => { const sd = STKT.side || 'buy', c0 = STKT.mode === 'stop' ? SKS.c : STKT.mode === 'lim' ? SKL.c : (STKT.iss !== 'auto' ? STKT.iss : null); if (t.dataset.v === 'lim') skLimSheet(sd, c0 || SKL.c); else if (t.dataset.v === 'stop') skStopSheet(sd, c0 || SKS.c); else stkTicket(sd, c0 || 'auto'); },
     skSTok: () => { SKS.c = t.dataset.v; const tk = skTokOf(SKS.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skStopPaint(); }, skSKind: () => { SKS.kind = t.dataset.v; skStopPaint(); }, skSReview: () => skStopReview(t),
