@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51j</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51l</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -521,7 +521,8 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card"><div class="top"><span class="lbl" id="stPairL">Order book · SOL / USDC</span><span class="mu" style="font-size:12px" id="stBkUpd"></span></div>
     <div class="seg" id="stBk"><button class="on" data-v="cex">ALL</button><button data-v="cbs">CBS</button><button data-v="krk">KRK</button><button data-v="mf">MNF</button></div>
     <div id="stBook" style="display:grid;gap:2px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div><div class="mu" id="stSpread" style="font-size:13px"></div></div>
-  <div class="card"><div class="top"><span class="lbl">Last sales</span><span class="mu" style="font-size:12px" id="stLastSrc"></span></div><div id="stLast" style="display:grid;grid-template-columns:auto 1.3fr 1fr 1fr;gap:3px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"></div></div>
+  <div class="card"><div class="top"><span class="lbl">Last sales</span><span class="mu" style="font-size:12px" id="stLastSrc"></span></div>
+    <div class="seg" id="stLs"><button class="on" data-v="all">ALL</button><button data-v="cbs">CBS</button><button data-v="krk">KRK</button><button data-v="dex">DEX</button></div><div id="stLast" style="display:grid;grid-template-columns:auto 1.3fr 1fr 1fr;gap:3px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"></div></div>
   <div class="seg" id="stSide"><button class="on" data-v="buy">Buy SOL</button><button data-v="sell">Sell SOL</button></div>
   <div class="seg" id="stMode"><button class="on" data-v="mkt">Market</button><button data-v="lim">Limit</button><button data-v="stop">Stop</button></div>
   <div id="stModeNote" class="note" style="display:none"></div>
@@ -729,7 +730,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51j</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51l</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -762,7 +763,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51j · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51l · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16392,7 +16393,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51j';
+const APP_VER = 'v2.51l';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17781,16 +17782,26 @@ function stPaint() {
     : `Real resting limit orders on Manifest (${m.n} on the book; within 10% of the market).`);
 }
 function stQuote() {   /* best Solana bid / ask (the venues your order goes to), else Coinbase / Kraken; last = the newest print */
-  let b = 0, a = 0; try { const L = stL2(); b = (L.bids[0] || {}).px || 0; a = (L.asks[0] || {}).px || 0; } catch (e) {} if (!b || !a) { const r = cxRef(); b = b || r.bid; a = a || r.ask; }
+  let b = 0, a = 0; try { const L = stL2(); b = (L.bids[0] || {}).px || 0; a = (L.asks[0] || {}).px || 0; } catch (e) {}
+  /* v2.51k (Jeff's screenshot: "Bid 57.05 · Ask 57.96 · spread 157.5 bps" while Coinbase / Kraken were 57.90 / 57.91): the loop only reads Manifest now,
+     and a thin Manifest book showed as the market. Use the better of Manifest and Coinbase / Kraken on each side (that's what an order gets: Manifest first, then Jupiter at about the lit price). */
+  { const r = cxRef(); if (r.bid > b) b = r.bid; if (r.ask > 0 && (!a || r.ask < a)) a = r.ask; if (b && a && b >= a) { b = r.bid || b; a = r.ask || a; } }
   /* v2.45j (Jeff: "should we do last SOL DEX only?"): Last = the newest trade on Solana's busiest pools; Coinbase / Kraken only until those load */
   const D = (ST.sales || [])[0], P = D && Date.now() - D.t < 15 * 60000 ? D : [...CX.prints].sort((x, y) => y.t - x.t)[0]; qLine('#stQuote', b, a, P && P.px, P && P.buy, (v) => v.toFixed(2));
 }
 function stPaintSales() {
-  stQuote(); const el = $('#stLast'); if (!el) return; $('#stLastSrc').textContent = 'CBS · KRK live';
+  stQuote(); const el = $('#stLast'); if (!el) return;
+  /* v2.51l (Jeff: "Will we see the last sales coming from Jupiter, Phoenix, or the market makers?" → "Yes do #1"): Solana DEX trades join the list.
+     They're the 3 busiest SOL/<quote> pools' trades from GeckoTerminal (already read every 30 s for Last), tagged by venue (ORC, PCS, MET, ZRO…).
+     Coinbase / Kraken print many times a second, so in ALL the DEX rows only show when they're among the newest; DEX shows them alone. */
+  const lv = ST.lsv || 'all', dex = (ST.sales || []).filter((t) => Date.now() - t.t < 15 * 60000).map((t) => ({ ...t, dex: 1 }));
+  $$('#stLs button').forEach((b) => b.classList.toggle('on', b.dataset.v === lv));
+  $('#stLastSrc').textContent = lv === 'dex' ? 'Solana · every 30 s' : lv === 'cbs' ? 'Coinbase live' : lv === 'krk' ? 'Kraken live' : 'CBS · KRK live · DEX every 30 s';
   const H3 = (t, r) => `<span class="mu" style="font-family:inherit;font-size:12px;${r ? 'text-align:right' : ''}">${t}</span>`;
-  const SL = [...CX.prints].sort((a, b) => b.t - a.t).slice(0, tDeep());
+  const src = lv === 'dex' ? dex : lv === 'cbs' ? CX.prints.filter((t) => t.v === 'Coinbase') : lv === 'krk' ? CX.prints.filter((t) => t.v === 'Kraken') : [...CX.prints, ...dex];
+  const SL = [...src].sort((a, b) => b.t - a.t).slice(0, tDeep());
   el.innerHTML = H3('Time (PT)') + H3('Venue') + H3('Price', 1) + H3('SOL', 1) + (SL.length ? SL.map((t) => `<span class="mu">${new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false })}</span><span style="font-family:inherit;font-size:13px;white-space:nowrap" title="${esc(t.v || '')}">${esc(mmId(t.v))}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${t.px.toFixed(3)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('')
-    : `<span class="mu" style="grid-column:1/-1">${ST.salesAt ? 'No trades yet.' : ST.salesErr ? (ST.q === 'USDT' ? 'No busy SOL/USDT pools publish trades right now. Most SOL trades are against USDC.' : "Can't load sales right now. Trying again shortly.") : 'loading…'}</span>`);
+    : `<span class="mu" style="grid-column:1/-1">${lv === 'dex' && ST.salesAt ? 'No Solana trades in the last 15 minutes.' : lv === 'cbs' || lv === 'krk' || (lv === 'all' && CX.prints.length) ? 'loading…' : ST.salesAt ? 'No trades yet.' : ST.salesErr ? (ST.q === 'USDT' ? 'No busy SOL/USDT pools publish trades right now. Most SOL trades are against USDC.' : "Can't load sales right now. Trying again shortly.") : 'loading…'}</span>`);
 }
 function stHave() {
   const d = SOLA[solSel], Q = stQ(); if (!d) return { sol: 0, q: 0, qt: null };
@@ -17843,7 +17854,7 @@ function stLoop() {   // v2.41d: Manifest every 15 s; the 24 h volume card every
   const run = async () => { if (cur !== 'strade' || !K) return; if (document.visibilityState === 'visible') { if (n % 2 === 1) stFills();
       try { await stLoadClob(); ST.fails = 0; } catch (e) { ST.fails++; } if (cur === 'strade') stPaint();
       if (n % 2 === 1 && cur === 'strade') { mfMinePaint().catch(() => {}); sstPaint().catch(() => {}); }
-      if (n % 2 === 0) stLoadSales().then(() => { if (cur === 'strade') stQuote(); }).catch(() => {});   /* Solana DEX trades for Last, every 30 s */
+      if (n % 2 === 0) stLoadSales().then(() => { ST.salesErr = 0; if (cur === 'strade') stPaintSales(); }).catch(() => { ST.salesErr = 1; if (cur === 'strade') stPaintSales(); });   /* Solana DEX trades for Last, every 30 s */
       n++; }
     ST.timer = setTimeout(run, ST.fails ? 45000 : 15000); };
   run();
@@ -18958,7 +18969,8 @@ async function stReview(btn) {
   if (amt > sc.a + 1e-12) return toast(`At most ${m2(sc.a)} SOL: ${SOL_KEEP} stays for fees.`);
   return solSwapCore(sc, T.find((c) => c.mint === Q.mint), amt, btn, 'Review Sell Order', `Sell ${solAmt(amt)} SOL`, { mfq: ST.q });
 }
-document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#stQ button, #stSide button, #stMode button, #stLt button, #stBk button, #stSk button, [data-spct]'); if (!b || cur !== 'strade') return;
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#stQ button, #stSide button, #stMode button, #stLt button, #stBk button, #stLs button, #stSk button, [data-spct]'); if (!b || cur !== 'strade') return;
+  if (b.parentElement.id === 'stLs') { ST.lsv = b.dataset.v; return stPaintSales(); }
   if (b.parentElement.id === 'stBk') { ST.bkv = b.dataset.v; return stPaint(); }
   if (b.dataset.spct) { const h = stHave(), f = +b.dataset.spct / 100, lp = ST.mode === 'lim' ? numIn(($('#stPx') || {}).value) : 0, px = lp > 0 ? lp : cxRef().ask || SOLPX.sol;   /* a limit buy sizes off your limit price */ const v = ST.side === 'buy' ? (px > 0 ? h.q * f / px * 0.995 : 0) : h.sol * f; $('#stAmt').value = v > 0 ? String(Math.floor(v * 1e4) / 1e4) : ''; return stEst(); }
   const g = b.parentElement.id; if (g === 'stQ') { if (ST.q === b.dataset.v) return; ST.q = b.dataset.v; ST.jin = null; ST.bk = {}; ST.tops = null; cxStart(); ST.sales = []; ST.salesAt = 0; ST.at = 0; stPaint(); stPaintSales(); stPaintVol(); stLoop(); }
