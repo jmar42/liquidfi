@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0B0E13">
 <meta name="application-name" content="Liquidfi">
 <meta name="apple-mobile-web-app-title" content="Liquidfi">
@@ -139,7 +139,7 @@ nav button.on{color:var(--tx)}nav button.k{color:var(--redt)}
 .pad button{height:72px;border-radius:50%;font-size:27px;font-weight:500}
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:9}
 #sheet.on{display:flex}
-#sheet>div{background:var(--s1);border-top:1px solid var(--bd);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+#sheet>div{background:var(--s1);border-top:1px solid var(--bd);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:92vh;max-height:calc(var(--vvh, 100dvh) * .92);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
 .ops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ops li{background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:15px}
 .ops li.hl{border:1px solid var(--red)}
@@ -294,7 +294,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51l</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51n</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -730,7 +730,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51l</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51n</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -763,7 +763,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51l · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51n · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16393,7 +16393,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51l';
+const APP_VER = 'v2.51n';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -23561,6 +23561,17 @@ function advSend() {
   const u = advMail(v, window._advSrc || 'app'); window._advLast = u; closeSheet();
   location.href = u; toast('Opening your email app… tap Send there.', 6000);
 }
+/* v2.51n (Jeff: "In the markets in the search field. Make it pull up higher because you can barely see the search field"):
+   the phone keyboard covered the bottom sheet. The viewport now resizes with the keyboard (interactive-widget=resizes-content), and
+   where a browser ignores that, the sheet is lifted by the keyboard's height (visualViewport) and kept within the visible area. */
+function vvFit() {
+  const v = window.visualViewport, sh = $('#sheet'); if (!v || !sh) return;
+  const kb = Math.max(0, Math.round(window.innerHeight - v.height - v.offsetTop));
+  sh.style.paddingBottom = kb > 40 ? kb + 'px' : '';
+  document.documentElement.style.setProperty('--vvh', Math.round(v.height) + 'px');
+  const a = document.activeElement; if (kb > 40 && a && sh.contains(a) && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', vvFit); visualViewport.addEventListener('scroll', vvFit); }
 function sheet(html) { if (!$('#sheet').classList.contains('on')) navPush({ t: 'sheet' }); $('#sheetIn').innerHTML = `<div style="width:40px;height:5px;border-radius:3px;background:var(--bd2);align-self:center"></div>` + html; $('#sheet').classList.add('on'); }
 function closeSheet(fromBack) { scanStop(); const sh = $('#sheet'); if (!sh.classList.contains('on')) return; sh.classList.remove('on');  if ($('#wkSec') || $('#phW') || $('#sheetIn [data-act=secShow], #sheetIn [data-act=xrSecShow], #sheetIn [data-act=phShow]')) $('#sheetIn').innerHTML = ''; /* never leave a shown key or phrase in the page */ if (!fromBack) { const top = NAV[NAV.length - 1]; if (top && top.t === 'sheet') top.t = 'dead'; } }
 let pending = null;
@@ -24303,6 +24314,7 @@ async function onrCheck() {
   try {
     const h = await onrHealth(); const out = [];
     out.push(h.stripe ? '<span class="grn">✓ Stripe</span>: XLM and USDC to Stellar, no exchange account needed' : '<span class="mu">Stripe: not set up</span>');
+    out.push(h.transak ? `<span class="grn">✓ Transak</span>${h.transakEnv === 'staging' ? ' <span class="amb">(test mode)</span>' : ''}: XLM / USDC to Stellar, XRP to the XRP Ledger, SOL / USDC to Solana, no exchange account needed` : '<span class="mu">Transak: not set up</span>');
     if (h.onramp) {
       try {
         const o = await onrOpts(true), st = onrFor(o, 'stellar').map((a) => a.symbol), xr = onrFor(o, 'xrp').map((a) => a.symbol);
@@ -24320,27 +24332,31 @@ async function onrHealth() {
   const r = await fetch(S.stopUrl.replace(/\/+$/, '') + '/health').catch(() => { throw new Error("Can't reach Liquidfi."); });
   ONRH = await r.json(); ONRH_AT = Date.now(); return ONRH;
 }
-const PROV_NM = { stripe: 'Stripe', coinbase: 'Coinbase' };
+const PROV_NM = { stripe: 'Stripe', coinbase: 'Coinbase', transak: 'Transak' };
+const TRANSAK_COINS = { stellar: ['XLM', 'USDC'], xrp: ['XRP'], solana: ['SOL', 'USDC'] };   // what the server (stopd 4.2h) lets Transak send
 async function onrBuySheet(chain, addr, opts = {}) {
   ONR.chain = chain; ONR.addr = addr; pending = null; ONR.van = +opts.van || (vcOf(addr) ? +vcOf(addr).o.vc.fee : 0);   /* v2.43c: buying into a card-pending vanity wallet: its own coin only */
   const why = onrWhy(); if (why) return sheet(`<h2>Buy</h2><div class="note amb">${esc(why)}</div>${!S.stopUrl && S.net === 'public' ? '<button class="b-light big" data-act="goStopSet">Open Settings → Stop orders</button>' : ''}<button class="b-out" data-act="closeSheet">Close</button>`);
   sheet(`<h2>Buy</h2><div class="mu">Checking what you can buy here…</div><button class="b-out" data-act="closeSheet">Cancel</button>`);
   let h; try { h = await onrHealth(); } catch (e) { return sheet(`<h2>Buy</h2><div class="note amb">${esc(niceErr(e))}</div><button class="b-out" data-act="closeSheet">Close</button>`); }
   const sol = chain === 'solana';
-  const provs = [...((chain === 'stellar' || (sol && h.stripeSol)) && h.stripe ? ['stripe'] : []), ...(h.onramp && !sol ? ['coinbase'] : [])];
-  if (!provs.length) return sheet(`<h2>Buy</h2><div class="note amb">${sol ? (h.stripe ? 'Buying SOL needs the stop server on v2.9 or newer. Run Update-Stops-On-Vultr.bat on the PC.' : 'Buying SOL needs the Stripe key on the Liquidfi server.') : chain === 'xrp' ? 'Buying XRP needs the Coinbase key on the Liquidfi server.' : 'No buy service is set up on the Liquidfi server yet (Stripe or Coinbase key).'}</div><button class="b-out" data-act="closeSheet">Close</button>`);
-  if (!provs.includes(ONR.prov)) ONR.prov = provs[0];
+  /* v2.51m (Jeff: "we also need to maybe connect Transak?"): Transak, made by the Liquidfi server (stopd 4.2h), for XLM / USDC on Stellar,
+     XRP on the XRP Ledger and SOL / USDC on Solana; it's the only no-account way to buy XRP here */
+  const provs = [...((chain === 'stellar' || (sol && h.stripeSol)) && h.stripe ? ['stripe'] : []), ...(h.transak ? ['transak'] : []), ...(h.onramp && !sol ? ['coinbase'] : [])];
+  if (!provs.length) return sheet(`<h2>Buy</h2><div class="note amb">${sol ? (h.stripe ? 'Buying SOL needs the stop server on v2.9 or newer. Run Update-Stops-On-Vultr.bat on the PC.' : 'Buying SOL needs the Stripe key on the Liquidfi server.') : chain === 'xrp' ? 'Buying XRP needs Transak or the Coinbase key on the Liquidfi server.' : 'No buy service is set up on the Liquidfi server yet (Stripe or Coinbase key).'}</div><button class="b-out" data-act="closeSheet">Close</button>`);
+  if (!provs.includes(ONR.prov)) ONR.prov = chain === 'xrp' && provs.includes('transak') ? 'transak' : provs[0];
   ONR.embed = (chain === 'stellar' || sol) && !!h.stripeEmbed && !!h.stripeTicket;   // Liquidfi's own Stripe checkout page (server v2.5); Stripe's own page stays as the backup
   const P = PROV_NM[ONR.prov];
   let L;
   const a0 = chain === 'stellar' ? await refreshAcct(addr).catch(() => null) : null;
-  if (ONR.prov === 'stripe' && sol) L = [{ symbol: 'SOL', net: { name: 'solana' } }, { symbol: 'USDC', net: { name: 'solana' } }];   // Solana wallets take USDC right away (Stripe opens the USDC account)
+  if (ONR.prov === 'transak') L = (TRANSAK_COINS[chain] || []).filter((c) => chain !== 'stellar' || a0 || c === 'XLM').map((c) => ({ symbol: c, net: { name: chain } }));   // a new Stellar wallet: XLM first
+  else if (ONR.prov === 'stripe' && sol) L = [{ symbol: 'SOL', net: { name: 'solana' } }, { symbol: 'USDC', net: { name: 'solana' } }];   // Solana wallets take USDC right away (Stripe opens the USDC account)
   else if (ONR.prov === 'stripe') L = a0 ? [{ symbol: 'XLM', net: { name: 'stellar' } }, { symbol: 'USDC', net: { name: 'stellar' } }] : [{ symbol: 'XLM', net: { name: 'stellar' } }];   // a new wallet can only receive XLM first
   else {
     try { L = onrFor(await onrOpts(false), chain); } catch (e) { return sheet(`<h2>Buy</h2><div class="note amb">${esc(niceErr(e))}</div><button class="b-out" data-act="closeSheet">Close</button>`); }
     if (!L.length) return sheet(`<h2>Buy</h2><div class="note amb">Coinbase doesn't offer any coin on ${chain === 'xrp' ? 'the XRP Ledger' : 'Stellar'} right now.</div><button class="b-out" data-act="closeSheet">Close</button>`);
   }
-  if (ONR.van) { const nat = chain === 'xrp' ? 'XRP' : sol ? 'SOL' : 'XLM'; L = L.filter((a) => a.symbol === nat); if (!L.length) return sheet(`<h2>Buy</h2><div class="note amb">${ONR.prov === 'stripe' ? 'Stripe' : 'Coinbase'} isn't selling ${nat} here right now, so this vanity wallet can't be paid by card yet. Pay from one of your wallets instead (send it ${nat}: the fee is taken automatically), or try later.</div><button class="b-out" data-act="closeSheet">Close</button>`); }
+  if (ONR.van) { const nat = chain === 'xrp' ? 'XRP' : sol ? 'SOL' : 'XLM'; L = L.filter((a) => a.symbol === nat); if (!L.length) return sheet(`<h2>Buy</h2><div class="note amb">${PROV_NM[ONR.prov] || 'Coinbase'} isn't selling ${nat} here right now, so this vanity wallet can't be paid by card yet. Pay from one of your wallets instead (send it ${nat}: the fee is taken automatically), or try later.</div><button class="b-out" data-act="closeSheet">Close</button>`); }
   const pick = L.find((a) => a.symbol === ONR.asset) || L.find((a) => a.symbol === (chain === 'xrp' ? 'XRP' : sol ? 'SOL' : 'XLM')) || L[0]; ONR.asset = pick.symbol; ONR.network = pick.net.name;
   const nm = (allAccts().find((x) => x.addr === addr) || solList().find((x) => x.addr === addr) || (NS().xrw || []).find((x) => x.addr === addr) || (K.xr || []).map((o) => ({ name: o.name, addr: o.w && o.w.classicAddress })).find((x) => x.addr === addr) || {}).name;
   let note = '', needU = false;
@@ -24352,14 +24368,16 @@ async function onrBuySheet(chain, addr, opts = {}) {
     else if (ONR.asset === 'USDC' && !a.balances.some((b) => b.asset_code === 'USDC' && b.asset_issuer === NS().usdc.issuer)) needU = true;
   }
   if (ONR.van) note = `This is your new vanity wallet. When the ${ONR.asset} arrives, Liquidfi takes the ${ONR.van} ${ONR.asset} vanity fee from it and unlocks the wallet; the rest is yours.${chain === 'stellar' ? ' Stellar also keeps 1 XLM in it as its reserve.' : chain === 'xrp' ? ` The XRP Ledger keeps ${m2(vanMinOpen('xrp'))} XRP in it as its reserve.` : ''} $10 or more is plenty.`;   /* v2.43c */
-  const how = ONR.prov === 'stripe' && ONR.embed
+  const how = ONR.prov === 'transak'
+    ? 'Transak opens in a new tab. No exchange account: you sign up with your email and a quick ID check the first time, then pay by card or bank. The fee shows before you pay. The coins come straight to this wallet (its address is locked in by Liquidfi).'
+    : ONR.prov === 'stripe' && ONR.embed
     ? 'Stripe\'s checkout opens in a new tab on buy.liquidfi.com, Liquidfi\'s checkout page. It never sees your keys. No exchange account: you check out with Link (email, a quick ID check the first time, then how to pay). The fee shows before you pay. The coins come straight to this wallet.'
     : ONR.prov === 'stripe'
     ? 'Stripe opens in a new tab. No exchange account: you check out with Link (email, a quick ID check the first time, then card or bank). The fee shows before you pay. The coins come straight to this wallet.'
     : `<div class="note" style="font-size:13.5px">Sign in to coinbase.com in Chrome once before you start, so the code from your authenticator app doesn't make you lose the page. Finish the buy on the page Liquidfi opens: a buy made in the regular Coinbase app stays in your Coinbase account.</div>Coinbase opens in a new tab. You sign in, pick a payment method and confirm there. Coinbase's fee shows before you pay. While Coinbase reviews the Liquidfi app, buys are limited to $5.`;
   sheet(`<h2>Buy</h2>
     <div class="mu" style="font-size:14px">Sent by ${P} straight to ${nm ? esc(nm) + ' · ' : ''}<span class="mono">${esc(short(addr))}</span></div>
-    ${provs.length > 1 ? `<span class="lbl">Pay with</span><div class="seg" id="onrPv">${provs.map((v) => `<button data-act="onrProv" data-v="${v}" class="${v === ONR.prov ? 'on' : ''}">${PROV_NM[v]}${v === 'stripe' ? ' (no account)' : ' account'}</button>`).join('')}</div>` : ''}
+    ${provs.length > 1 ? `<span class="lbl">Pay with</span><div class="seg" id="onrPv">${provs.map((v) => `<button data-act="onrProv" data-v="${v}" class="${v === ONR.prov ? 'on' : ''}">${PROV_NM[v]}${v === 'coinbase' ? ' account' : ''}</button>`).join('')}</div>` : ''}
     <span class="lbl">Coin</span><div class="seg" id="onrAs">${L.map((a) => `<button data-act="onrAsset" data-v="${esc(a.symbol)}" data-n="${esc(a.net.name)}" class="${a.symbol === ONR.asset ? 'on' : ''}">${esc(a.symbol)}</button>`).join('')}</div>
     <span class="lbl">Amount (USD)</span><div class="seg" id="onrUsd">${[5, 25, 100, 500].map((v) => `<button data-act="onrUsd" data-v="${v}" class="${v === ONR.usd ? 'on' : ''}">$${v}</button>`).join('')}</div>
     <label>Or type an amount<input id="onrAmt" type="number" min="1" step="1" inputmode="decimal" placeholder="${ONR.usd}"></label>
@@ -24395,7 +24413,9 @@ function onrGo(btn) {
   if (ONR.prov === 'stripe' && ONR.embed && !(btn && btn.dataset.tab)) return onrEmbed(btn, amt);
   const win = window.open('about:blank', '_blank');   // opened right on the tap so the browser doesn't block it
   btn.disabled = true; btn.textContent = `Opening ${P}…`;
-  const go = ONR.prov === 'stripe'
+  const go = ONR.prov === 'transak'
+    ? onrApi('/transak/session', { chain: ONR.chain, address: ONR.addr, coin: ONR.asset, usd: amt }, (w, ts) => `liquidfi-stops:transak:${S.net}:${w}:${ONR.chain}:${ONR.addr}:${ONR.asset}:${ts}`).then((j) => { if (!j || !/^https:\/\/[a-z0-9.-]*transak\.com[/?]/.test(j.url || '')) throw new Error('Transak sent no buy link.'); return j.url; })
+    : ONR.prov === 'stripe'
     ? onrApi('/stripe/session', { chain: ONR.chain === 'solana' ? 'solana' : 'stellar', address: ONR.addr, asset: ONR.asset.toLowerCase(), usd: amt }, (w, ts) => `liquidfi-stops:stripe:${S.net}:${w}:${ONR.addr}:${ts}`).then((j) => j.url)
     : onrApi('/onramp/token', { chain: ONR.chain, address: ONR.addr, network: ONR.network, asset: ONR.asset }, (w, ts) => `liquidfi-stops:onramp:${S.net}:${w}:${ONR.chain}:${ONR.addr}:${ts}`).then((j) => {
       const q = new URLSearchParams({ sessionToken: j.token, defaultNetwork: ONR.network, defaultAsset: ONR.asset, presetFiatAmount: String(amt), fiatCurrency: 'USD', defaultExperience: 'buy', redirectUrl: location.origin + location.pathname });
@@ -24404,7 +24424,7 @@ function onrGo(btn) {
     });
   go.then((url) => {
       if (win && !win.closed) win.location.href = url; else location.href = url;
-      closeSheet(); toast(ONR.prov === 'stripe' ? `Stripe opened. Your ${ONR.asset} shows up here once Stripe sends it.` : `Coinbase opened. Finish on that page (not the Coinbase app). Your ${ONR.asset} shows up here once Coinbase sends it.`, 8000); onrWatch();
+      closeSheet(); toast(ONR.prov === 'transak' ? `Transak opened. Your ${ONR.asset} shows up here once Transak sends it.` : ONR.prov === 'stripe' ? `Stripe opened. Your ${ONR.asset} shows up here once Stripe sends it.` : `Coinbase opened. Finish on that page (not the Coinbase app). Your ${ONR.asset} shows up here once Coinbase sends it.`, 8000); onrWatch();
     })
     .catch((e) => { try { if (win) win.close(); } catch (x) {} btn.disabled = false; btn.textContent = `Open ${P}`; toast(`${P} not opened: ` + niceErr(e), 7000); });
 }
