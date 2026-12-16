@@ -263,6 +263,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 [data-glist]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pressing{background:var(--s2)!important;transition:background .9s}.mrow.drag,.wrow.drag{z-index:3}.wrow.drag>.acct{border-color:var(--acc)}
 .mrow.mh>span:nth-child(1){text-align:left}.mrow.mh>span[data-act]{cursor:pointer}.msort{color:var(--acc);margin-left:3px;font-size:10px}.mrow[data-wi]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.msortbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:8px 0 2px}.msortbar button{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
 .mrow.mh>span{font-size:12px!important;font-weight:600!important}
+#mGrid .mrow[data-wi]{touch-action:pan-y}#mGrid .mrow.swp{transition:none;border-radius:8px;position:relative;z-index:2}#mGrid .mrow.swgo{transition:transform .18s ease-in,opacity .18s ease-in}#mGrid .mrow.swback{transition:transform .18s ease-out,background .18s}
 .pchip{display:inline-block;min-width:64px;text-align:center;padding:4px 6px;border-radius:7px;font-size:14.5px;background:color-mix(in srgb,currentColor 14%,transparent)}
 .mrow.mh{font-size:12px;color:var(--mu);font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 0 6px}
 .l2r{display:grid;grid-template-columns:26px minmax(0,.85fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.85fr) 26px;column-gap:3px;font-size:15px;padding:4px 0;align-items:center;text-align:right}
@@ -294,7 +295,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51n</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51t</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -678,7 +679,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
     <div class="eadv2"><div class="r" style="justify-content:flex-start;gap:12px"><img class="eadvlogo" alt="Liquidfi"><span class="enm"><b>Customized Portfolios</b><span class="mu" style="font-size:13.5px">Portfolios built around your goals</span></span></div>
       <button class="b-light big" data-act="advForm" data-src="Earn">Talk to our Wealth Advisors</button>
       <div class="mu" style="font-size:11.5px;line-height:1.4">Through Treveri Capital LLC, a California registered investment adviser. Pools and lending in this app are self-directed and are not advice from Treveri Capital.</div></div>
-    <div class="mu" style="font-size:12.5px;line-height:1.45;text-align:center">Rates are the last 7 days, as a yearly rate. They go up and down. Your coins stay in your own wallets. No Liquidfi fee on pools; lending on Solana: 0.25% once, in SOL.</div>
+    <div class="mu" style="font-size:12.5px;line-height:1.45;text-align:center">Rates are the last 7 days, as a yearly rate. They go up and down. Your coins stay in your own wallets. Liquidfi fee: 0.25% once, on what you put in (pools and lending). Nothing on your earnings or when you withdraw.</div>
   </div>
   <div id="eAll" style="display:none;flex-direction:column;gap:10px"></div>
   <div id="eSt" style="display:none;flex-direction:column;gap:12px">
@@ -730,17 +731,17 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51n</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51t</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMySol" style="display:none"><span class="lbl">Solana server <span class="tag">beta</span></span><div class="mu" style="font-size:13px">Your own Solana RPC (yours, or a Helius / Alchemy / QuickNode address with your key). Without one, Solana goes through the Liquidfi server.</div><label>Your server (https)<input id="setSsUrl" placeholder="https://solana-mainnet.g.alchemy.com/v2/…" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setSsOnly" style="width:auto"> Only my server (no Liquidfi backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="sol">Save</button><button class="b-out sm" data-act="myOff" data-k="sol">Use Liquidfi server</button></div><div class="mu" id="setSsSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card"><span class="lbl">Stop orders</span><div class="mu" style="font-size:13px">Liquidfi watches the price every second and sends your signed stop orders. It never gets your keys.</div><label>Stop server address (https)<input id="setStopUrl" placeholder="https://…/stops" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="stopCheck" id="stopSave">Save</button><div class="mu" id="setStopSt" style="font-size:13px;line-height:1.5"></div><span style="margin-top:6px;font-weight:600">Market stops go at most this far past your stop</span><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>XLM</span><div class="seg" id="setCapXlm" style="min-width:150px"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="5">5%</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>XRP</span><div class="seg" id="setCapXrp" style="min-width:150px"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="5">5%</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>SOL</span><div class="seg" id="setCapSol" style="min-width:150px"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="5">5%</button></div></div><span class="lbl" style="margin-top:6px">Price guard</span><div class="mu" style="font-size:13px">A stop never fills more than this much worse than the Coinbase, Kraken and Binance average. Protects you if someone empties Stellar's order book to grab stops. It waits instead.</div><div class="seg" id="setGuard"><button data-v="1">1%</button><button data-v="1.5">1.5%</button><button data-v="3">3%</button><button data-v="0">Off</button></div><span class="lbl" style="margin-top:6px">Stop clerks</span><div class="mu" style="font-size:13px">Each waiting stop has its own small clerk account (1.01 XLM from your wallet). Its XLM comes back when the stop fills, is cancelled or ends. New phone or something left over? This finds your clerks from your wallet keys and returns their XLM.</div><button class="b-out sm" data-act="helperRecover">Return clerk XLM</button><div class="mu" id="setHlpSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card"><span class="lbl">Buy (Stripe / Coinbase)</span><div class="mu" style="font-size:13px">Buy XLM, SOL or USDC (Stripe, no exchange account) or XRP (Coinbase account) and have it sent straight to your wallet. Uses the Liquidfi server, which holds the Stripe / Coinbase keys (never this phone).</div><button class="b-out sm" data-act="onrCheck">Check</button><div class="mu" id="setOnrSt" style="font-size:13px;line-height:1.5"></div></div>
-  <div class="card" id="setTax"><span class="lbl">Taxes</span><div class="mu" style="font-size:13px">Everything your wallets did in a year (trades, swaps, sends, receives, pools, fees) with dollar values at the time, in two files: one for tax software (Koinly format) and a broker-style statement of buys, sells and totals for you or your tax pro. Made on this phone from the public ledgers; Liquidfi never sees it. Not tax advice.</div>
+  <div class="card" id="setTax"><span class="lbl">Taxes</span><div class="mu" style="font-size:13px">Everything your wallets did in a year (trades, swaps, sends, receives, pools, fees) with dollar values at the time, in two files: one for tax software (Koinly format) and a broker-style statement of buys, sells and totals for you or your tax pro. Made on this phone from the public ledgers; Liquidfi never sees it. Not tax advice. A busy year can take a few minutes: you can use the rest of the app meanwhile, but keep Liquidfi open.</div>
     <label>Year<select id="taxYear"></select></label><div id="taxW" style="display:flex;flex-direction:column;gap:8px"></div>
-    <button class="b-light" data-act="taxMake" id="taxGo">Make tax files</button><div class="mu" id="taxSt" style="font-size:14px"></div><div id="taxOut"></div>
-    <button class="b-out" data-act="advForm" data-src="Taxes">Talk to our Wealth Advisors Today</button><div class="mu" style="font-size:13.5px">Treveri Capital helps tech-oriented individuals plan their financial future. Send us your name, phone and state, and a wealth advisor will contact you shortly.</div><div class="mu" style="font-size:12px">Treveri Capital LLC is a California registered investment adviser, owned by Liquidfi's founder. Opens your email app; nothing is sent until you send it.</div></div>
+    <button class="b-light" data-act="taxMake" id="taxGo">Make tax files</button><div id="taxBar"></div><div class="mu" id="taxSt" style="font-size:14px"></div><div id="taxOut"></div>
+    </div>
   <details class="card more" id="setEmCard" style="display:none"><summary>Advanced: this phone’s signer key</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><div class="addr" id="setEm"></div><div class="g2"><button class="b-out sm" data-act="copyEm">Copy address</button><button class="b-out sm" data-act="checkSig">Check signers</button></div><div class="mu" style="font-size:14px">This is a signing key, not a wallet. It holds no funds; don't send coins to it. For wallets whose key stays somewhere else, like bots on a PC: add it to them as a signer and Cancel All can cancel their orders from this phone. PC bots: run <b>Add-Emergency-Signer.bat</b> and paste this address. Lost phone: run <b>Remove-Emergency-Signer.bat</b>.</div><div class="rows" id="setSig" style="font-size:15px"></div></div></details>
   <div class="card"><span class="lbl">Wallets with keys on this phone</span><div class="rows" id="setX" style="font-size:15px"></div></div>
   <div class="card"><span class="lbl">Watched wallets<span id="setBNet"></span></span><div class="mu" style="font-size:13px">View only: wallets added by address, without their key. Saved on this device only.</div><div id="setBots" style="display:flex;flex-direction:column;gap:10px"></div><div class="g2"><button class="b-out sm" data-act="addBot">+ Watch a wallet</button><button class="b-out sm" data-act="saveBots">Save list</button></div></div>
@@ -763,7 +764,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51n · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.51t · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13527,7 +13528,7 @@ let K = null;      // {em: Keypair, pe: Keypair} while unlocked
 let PIN = null;    // kept only while unlocked, to re-seal
 let idleT = null;
 function bumpIdle() { clearTimeout(idleT); if (K) idleT = setTimeout(idleLock, 120000); }
-function idleLock() { if (typeof VAN !== 'undefined' && VAN.busy) return bumpIdle(); lock(); }   // never lock in the middle of sending a payment
+function idleLock() { if ((typeof VAN !== 'undefined' && VAN.busy) || (typeof TAX !== 'undefined' && TAX.busy)) return bumpIdle(); lock(); }   // v2.51s: nor while tax files are being made   // never lock in the middle of sending a payment
 ['pointerdown', 'keydown'].forEach((e) => document.addEventListener(e, bumpIdle, { passive: true }));
 function lock() { if (typeof xwStop === 'function') xwStop(); if (clipT) clearClip(); pinOkAt = 0; bioTried = false; K = null; PIN = null; closeSheet(); const bk = $('#bkKeys'); if (bk) bk.innerHTML = ''; $('#sheetIn').innerHTML = ''; go('lock'); }
 // screens still loading when the wallet locks find K gone; drop those leftovers quietly
@@ -14112,6 +14113,35 @@ document.addEventListener('pointermove', (e) => { if (mHold && !mHold.fired && e
 ['pointerup', 'pointercancel'].forEach((ev) => document.addEventListener(ev, (e) => { if (mHold && e.pointerId === mHold.id) { clearTimeout(mHold.t); if (mHold.fired) dragTap = Date.now(); mHold = null; } }));   /* letting go after the hint is not a tap */
 // letting go after a move is never a tap on the row
 document.addEventListener('click', (e) => { if (Date.now() - dragTap < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+/* v2.51q (Jeff: "How do we delete a symbol from our list? ... if you slide it left or right, we can delete it?"): swipe a Markets row
+   left or right past about a third of its width to remove it (it turns red as you go; let go early and it slides back). Undo for 6 s by
+   tapping the message. Works sorted or not (it removes that symbol, not a position). Holding still is still "pick up and move". */
+let MSWP = null, MUNDO = null;
+document.addEventListener('pointerdown', (e) => { if (e.button > 0 || drag) return; const r = e.target.closest('#mGrid .mrow[data-wi]'); if (!r) return; MSWP = { r, x: e.clientX, y: e.clientY, id: e.pointerId, on: false, dx: 0 }; });
+document.addEventListener('pointermove', (e) => {
+  if (!MSWP || e.pointerId !== MSWP.id || drag) return; const dx = e.clientX - MSWP.x, dy = e.clientY - MSWP.y;
+  if (!MSWP.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { MSWP = null; return; } if (Math.abs(dx) < 14 || Math.abs(dx) < 2 * Math.abs(dy)) return; MSWP.on = true; MSWP.w = MSWP.r.getBoundingClientRect().width || 360; MSWP.r.classList.add('swp'); }
+  e.preventDefault(); MSWP.dx = dx; const f = Math.min(1, Math.abs(dx) / (MSWP.w * 0.33));
+  MSWP.r.style.transform = `translateX(${dx}px)`; MSWP.r.style.background = `rgba(239,68,68,${(0.08 + 0.42 * f).toFixed(3)})`;
+}, { passive: false });
+document.addEventListener('touchmove', (e) => { if (MSWP && MSWP.on) e.preventDefault(); }, { passive: false });
+const swpEnd = (e) => {
+  if (!MSWP || (e && e.pointerId !== MSWP.id)) return; const s = MSWP; MSWP = null; if (!s.on) return; dragTap = Date.now();
+  const r = s.r, far = Math.abs(s.dx) > Math.max(90, s.w * 0.33);
+  if (!far) { r.classList.add('swback'); r.style.transform = ''; r.style.background = ''; setTimeout(() => r.classList.remove('swp', 'swback'), 200); return; }
+  r.classList.add('swgo'); r.style.transform = `translateX(${s.dx > 0 ? '' : '-'}${s.w + 40}px)`; r.style.opacity = '0';
+  setTimeout(() => mktRemoveAt(+r.dataset.wi), 170);
+};
+document.addEventListener('pointerup', swpEnd); document.addEventListener('pointercancel', swpEnd);
+function mktRemoveAt(i) {
+  const W = watch(), w = W[i]; if (!w) return paintMkt(); const nm = w.stk || symKey(w);
+  W.splice(i, 1); saveS(); paintMkt();
+  MUNDO = { w, i, until: Date.now() + 6000 }; toast(`${nm} removed. Tap here to undo.`, 6000);
+}
+document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('#toast')) return;
+  if (!MUNDO || Date.now() > MUNDO.until) return; const u = MUNDO; MUNDO = null; const W = watch();
+  if (!W.some((x) => symKey(x) === symKey(u.w))) W.splice(Math.min(u.i, W.length), 0, u.w); saveS(); if (cur === 'mkt') paintMkt(); toast(`${u.w.stk || symKey(u.w)} is back.`);
+});
 
 
 /* ---------- live market (XLM/USDC) ---------- */
@@ -16393,7 +16423,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51n';
+const APP_VER = 'v2.51t';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -19046,6 +19076,7 @@ function jlSheet(kind, jm) {
     <label class="fld"><span>Amount (${m2(max)} ${esc(sym)} ${dep ? 'in the wallet' : 'earning'})</span><input id="jlAmt" inputmode="decimal" placeholder="0.00"></label>
     <div class="r"><span></span><span class="uspc"><button data-act="jlPct" data-p="25">25%</button><button data-act="jlPct" data-p="50">50%</button><button data-act="jlPct" data-p="75">75%</button><button data-act="jlMax" data-v="${max}">Max</button></span></div>
     ${dep && SOL_FEE.owner ? `<div class="mu" style="font-size:13.5px">Liquidfi fee: ${(SOL_FEE.bps / 100).toFixed(2)}% of the deposit, paid in SOL. Withdrawing is free.</div>` : ''}
+    ${dep ? '<div class="mu" style="font-size:13px">Deposits are not guaranteed or insured.</div>' : ''}
     <button class="b-light big" data-act="jlGo" data-k="${kind}" data-m="${esc(jm)}">Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
 }
 async function jlGo(kind, jm) {
@@ -20850,6 +20881,7 @@ async function earnAddSheet(pid, useK) {
     <div class="r"><span class="mu" id="eAv" style="font-size:13px"></span><span class="uspc"><button data-epct="25">25%</button><button data-epct="50">50%</button><button data-epct="75">75%</button><button data-epct="100">Max</button></span></div></div>
     <div class="card" id="eEst" style="gap:6px;font-size:14px"></div>
     <div class="mu" id="eNote" style="font-size:13px;line-height:1.45"></div>
+    <div class="mu" style="font-size:13px">Deposits are not guaranteed or insured.</div>
     <button class="b-light big" data-act="earnAddGo" id="eGo" disabled>Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
   $('#eAmt').addEventListener('input', earnEst); earnUseSet(use);
 }
@@ -20875,31 +20907,37 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-ep
   const pct = +b.dataset.epct, dp = E.xr && E.use === 'XRP' ? 6 : 7, f = 10 ** dp, v = pct >= 100 ? Math.floor(mx * f) / f : Math.floor(+(mx * pct / 100 * f).toFixed(3)) / f;
   $('#eAmt').value = v > 0 ? String(v) : ''; (E.xr ? xrEarnEst : earnEst)(); });
 const eRow = (k, v) => `<div class="r"><span class="mu">${k}</span><span class="mono" style="text-align:right">${v}</span></div>`;
+/* v2.51p (Jeff: "we cant do fee on earnings. Looks too much like RIA model or hedge fund model. We can do 25bps on stuff going in to earn."):
+   Liquidfi's 0.25% (SWAP_FEE / XR_FEE) on what goes INTO a pool, like Solana lending deposits. Nothing on earnings or withdrawals.
+   Stellar: taken off the top in the same transaction (in the coin going in, or via XLM if the fee wallet can't hold it).
+   XRP Ledger: paid in XRP right after the deposit lands (the XRP Ledger has one action per transaction, like the XRP swap fee). */
+const eFeeSt = (x) => (feeTo(earnAddr) ? feeOf(x) : 0);
+const eFeeRow = (amt, k) => eRow('Liquidfi fee', amt > 0 ? `${m2(amt)} ${esc(k)} <span class="mu">(${SWAP_FEE.bps / 100}%)</span>` : 'None');
 function earnEst() {
   const E = EARN_ADD; if (!E || !E.p || E.xr) return; const p = E.p, c = POOLC[p.id], u = +String($('#eAmt').value).replace(/,/g, '') || 0, tA = kName(p.a), tB = kName(p.b);
   const nfee = (n) => `${+(n * 0.00001).toFixed(5)} XLM`;
   const notes = [E.isNew ? `First time in this pool: 1 XLM is set aside (Stellar's reserve) while you're in it. It comes back when you withdraw everything.` : ''];
   clearTimeout(E.t); E.q = null; $('#eGo').disabled = true;
   if (E.use === 'both') {   /* the old way: enter the dollar side, the other follows */
-    const o = c.px > 0 ? u / c.px : 0, r = earnMsg(u, o, tB, tA, E.avB, E.avA, false);
-    $('#eEst').innerHTML = u > 0 ? r.h + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee(E.isNew ? 2 : 1)) : '<span class="mu">Enter an amount.</span>';
-    $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); E.plan = r.ok && u > 0 ? { both: true, u, o } : null; $('#eGo').disabled = !E.plan; return;
+    const o = c.px > 0 ? u / c.px : 0, r = earnMsg(u, o, tB, tA, E.avB, E.avA, false), fB = eFeeSt(u), fA = eFeeSt(o);
+    $('#eEst').innerHTML = u > 0 ? r.h + eRow('Liquidfi fee', fB > 0 || fA > 0 ? `${m2(fB)} ${esc(tB)} + ${m2(fA)} ${esc(tA)} <span class="mu">(${SWAP_FEE.bps / 100}%)</span>` : 'None') + eRow('Goes into the pool', `${m2(u - fB)} ${esc(tB)} + ${m2(o - fA)} ${esc(tA)}`) + eRow('Network fee', nfee((E.isNew ? 2 : 1) + (fA > 0 ? 1 : 0) + (fB > 0 ? 1 : 0))) : '<span class="mu">Enter an amount.</span>';
+    $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); E.plan = r.ok && u > 0 ? { both: true, u, o, fA, fB } : null; $('#eGo').disabled = !E.plan; return;
   }
   const Sk = E.use, O = Sk === p.a ? p.b : p.a, val = (k, x) => (k === p.b ? x : x * c.px), unv = (k, v) => (k === p.b ? v : v / c.px);   /* value in the dollar side */
   const a = ACC[earnAddr], hasO = O === 'XLM' || a.balances.some((b) => akey(b) === O), avO = 0;   /* "Use USDC" uses only USDC (the other coin you hold stays put; "Use both" is for that) */
   if (!(u > 0)) { $('#eEst').innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); return; }
   if (u > E.av + 1e-7) { $('#eEst').innerHTML = `<span class="red">More than this wallet has available (${m2(E.av)} ${kName(Sk)}).</span>`; return; }
-  const U = val(Sk, u), W = val(O, avO);
+  const fee = eFeeSt(u), uN = +(u - fee).toFixed(7), U = val(Sk, uN), W = val(O, avO);   /* the fee comes off the top; the rest is converted and added */
   if (!hasO && O !== 'XLM') notes.push(`Adds ${kName(O)} to this wallet so it can hold it (0.5 XLM reserve).`);
   if (Sk !== 'XLM' && O !== 'XLM' && swapAvail(a, 'XLM') < (E.isNew ? 1 : 0) + (hasO ? 0 : 0.5) + 0.01) { $('#eEst').innerHTML = `<span class="red">Needs ${(E.isNew ? 1 : 0) + (hasO ? 0 : 0.5)} XLM more for Stellar's reserve. Add some XLM first.</span>`; return; }
   if (W >= U) {   /* you already hold enough of the other side: nothing to convert */
     const dO = unv(O, U);
-    E.plan = { u, cvt: 0, dS: u, dO, useO: dO, S: Sk, O, hasO };
+    E.plan = { u, fee, cvt: 0, dS: uN, dO, useO: dO, S: Sk, O, hasO };
     $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`) + eRow('Plus from your wallet', `${m2(dO)} ${esc(kName(O))}`) + eRow('Converted', 'Nothing: you already hold it')
-      + eRow('Goes into the pool', `${m2(u)} ${esc(kName(Sk))} + ${m2(dO)} ${esc(kName(O))}`) + eRow('About', '$' + fx(2 * U)) + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee((E.isNew ? 1 : 0) + 1));
+      + eRow('Goes into the pool', `${m2(uN)} ${esc(kName(Sk))} + ${m2(dO)} ${esc(kName(O))}`) + eRow('About', '$' + fx(2 * U)) + eFeeRow(fee, kName(Sk)) + eRow('Network fee', nfee((E.isNew ? 1 : 0) + 1 + (fee > 0 ? 1 : 0)));
     $('#eNote').innerHTML = notes.filter(Boolean).join('<br>'); $('#eGo').disabled = false; return;
   }
-  const cv = (U - W) / 2, cvt = Math.floor(unv(Sk, cv) * 1e7) / 1e7, dS = +(u - cvt).toFixed(7), seq = ++E.seq;
+  const cv = (U - W) / 2, cvt = Math.floor(unv(Sk, cv) * 1e7) / 1e7, dS = +(uN - cvt).toFixed(7), seq = ++E.seq;
   $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`) + eRow('Converted for you', `${m2(cvt)} ${esc(kName(Sk))} → <span class="mu">getting a price…</span>`);
   E.t = setTimeout(async () => {
     try {
@@ -20909,30 +20947,37 @@ function earnEst() {
       if (seq !== E.seq || !$('#eEst')) return;
       if (!best) { $('#eEst').innerHTML = `<span class="amb">No route on Stellar to convert ${esc(kName(Sk))} into ${esc(kName(O))} right now. Try "Use both", or try again in a moment.</span>`; return; }
       const got = +best.destination_amount, min = Math.floor(got * (1 - swSlip() / 100) * 1e7) / 1e7, dO = +(avO + min).toFixed(7), cost = Math.max(0, cv - val(O, got));
-      E.plan = { u, cvt, dS, dO, useO: avO, got, min, S: Sk, O, hasO, path: best.path || [], at: Date.now() };
+      E.plan = { u, fee, cvt, dS, dO, useO: avO, got, min, S: Sk, O, hasO, path: best.path || [], at: Date.now() };
       $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(kName(Sk))}`)
         + eRow('Converted for you', `${m2(cvt)} ${esc(kName(Sk))} → ≈${m2(got)} ${esc(kName(O))}`)
         + (avO > 0 ? eRow('Plus from your wallet', `${m2(avO)} ${esc(kName(O))}`) : '')
         + eRow('Goes into the pool', `${m2(dS)} ${esc(kName(Sk))} + ≈${m2(avO + got)} ${esc(kName(O))}`)
         + eRow('About', '$' + fx(U)) + eRow('Swap cost', '≈$' + fx(cost, 2)) + eRow('At least', `${m2(min)} ${esc(kName(O))}`)
-        + eRow('Liquidfi fee', 'None') + eRow('Network fee', nfee((hasO || O === 'XLM' ? 0 : 1) + (E.isNew ? 1 : 0) + 2));
+        + eFeeRow(fee, kName(Sk)) + eRow('Network fee', nfee((hasO || O === 'XLM' ? 0 : 1) + (E.isNew ? 1 : 0) + 2 + (fee > 0 ? 1 : 0)));
       $('#eNote').innerHTML = [...notes, `One transaction: the convert and the add happen together, or not at all. A little may be left over (up to about ${swSlip()}%, the price cushion). It stays in your wallet.`].filter(Boolean).join('<br>');
       $('#eGo').disabled = false;
     } catch (e) { if (seq === E.seq && $('#eEst')) $('#eEst').innerHTML = `<span class="amb">Couldn't get a price right now (${esc(niceErr(e))}). Try again.</span>`; }
   }, 350);
 }
-function earnAddGo() {
+async function earnAddGo() {
   const E = EARN_ADD, p = E.p, c = POOLC[p.id], P = E.plan, addr = earnAddr; if (!P) return;
   if (P.path && Date.now() - P.at > 25000) { earnEst(); return toast('Price refreshed. Check it and tap Review again.'); }
   const ratio = c.res[p.x] / c.res[p.y], ops = [], nm = (OWN().find((x) => x.addr === addr) || {}).name || 'wallet';
+  let legs = [];   /* v2.51p: Liquidfi's fee on what goes in (null = fee wallet not ready: no fee) */
+  try { legs = (await Promise.all(P.both ? [feeLegFor(p.b, P.fB || 0, addr), feeLegFor(p.a, P.fA || 0, addr)] : [feeLegFor(P.S, P.fee || 0, addr)])).filter(Boolean); }
+  catch (e) { return toast(niceErr(e) + ' Try again in a moment.', 7000); }
+  const took = (k) => legs.filter((f) => f.k === k).reduce((t, f) => t + f.amt, 0);
   let amt, lines;
-  if (P.both) { amt = { [p.a]: P.o, [p.b]: P.u };
-    lines = [{ t: `Add ${m2(P.o)} ${kName(p.a)} + ${m2(P.u)} ${kName(p.b)}`, hl: true, s: `about $${fx(2 * P.u)} · you get pool shares, kept in your wallet` }]; }
-  else { amt = { [P.S]: P.dS, [P.O]: P.dO };
+  if (P.both) { amt = { [p.a]: +(P.o - took(p.a)).toFixed(7), [p.b]: +(P.u - took(p.b)).toFixed(7) };
+    lines = [{ t: `Add ${m2(amt[p.a])} ${kName(p.a)} + ${m2(amt[p.b])} ${kName(p.b)}`, hl: true, s: `about $${fx(2 * P.u)} · you get pool shares, kept in your wallet` }]; }
+  else { const dS = !legs.length && P.fee > 0 ? +(P.dS + P.fee).toFixed(7) : P.dS;   /* fee wallet not ready: nothing taken, it all goes in */
+    amt = { [P.S]: dS, [P.O]: P.dO };
     if (!P.hasO && P.O !== 'XLM') ops.push(SDK.Operation.changeTrust({ asset: asOf(P.O) }));
     lines = [...(P.cvt > 0 ? [{ t: `Convert ${m2(P.cvt)} ${kName(P.S)} → at least ${m2(P.min)} ${kName(P.O)}`, s: `quoted ≈${m2(P.got)} ${kName(P.O)} · if the price moves more than ${swSlip()}%, nothing happens` }] : []),
-      { t: `Add ${m2(P.dS)} ${kName(P.S)} + ${P.cvt > 0 ? '≈' : ''}${m2(P.cvt > 0 ? P.useO + P.got : P.dO)} ${kName(P.O)}`, hl: true, s: `you get pool shares, kept in your wallet${P.cvt > 0 ? ' · anything left over stays in your wallet' : ''}` }]; }
+      { t: `Add ${m2(dS)} ${kName(P.S)} + ${P.cvt > 0 ? '≈' : ''}${m2(P.cvt > 0 ? P.useO + P.got : P.dO)} ${kName(P.O)}`, hl: true, s: `you get pool shares, kept in your wallet${P.cvt > 0 ? ' · anything left over stays in your wallet' : ''}` }]; }
   if (E.isNew) ops.push(SDK.Operation.changeTrust({ asset: poolAsset(p) }));
+  for (const f of legs) ops.push(feeOp(f));
+  if (legs.length) lines.push({ t: `Liquidfi fee ${legs.map((f) => `${m2(f.amt)} ${kName(f.k)}`).join(' + ')}`, s: `${SWAP_FEE.bps / 100}% of what goes in · same transaction` });
   if (P.cvt > 0) ops.push(SDK.Operation.pathPaymentStrictSend({ sendAsset: asOf(P.S), sendAmount: amt7(P.cvt), destination: addr, destAsset: asOf(P.O), destMin: amt7(P.min), path: P.path.map(hAsset) }));
   /* after a convert the pool's price may have moved a hair (the convert can trade through this same pool): a slightly wider band than a plain add */
   const sl = P.cvt > 0 ? EARN_SLIP + swSlip() / 100 : EARN_SLIP;
@@ -20996,6 +21041,7 @@ function xrEarnAddSheet(k, useK) {
     <div class="r"><span class="mu" id="eAv" style="font-size:13px"></span><span class="uspc"><button data-epct="25">25%</button><button data-epct="50">50%</button><button data-epct="75">75%</button><button data-epct="100">Max</button></span></div></div>
     <div class="card" id="eEst" style="gap:6px;font-size:14px"></div>
     <div class="mu" id="eNote" style="font-size:13px;line-height:1.45">${isNew ? `First time in this pool: ${m2(sv.inc)} XRP is set aside (the ledger's reserve) while you're in it.` : ''}</div>
+    <div class="mu" style="font-size:13px">Deposits are not guaranteed or insured.</div>
     <button class="b-light big" data-act="xrEarnAddGo" id="eGo" disabled>Review</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
   $('#eAmt').addEventListener('input', xrEarnEst); xrEarnUseSet(use);
 }
@@ -21009,20 +21055,25 @@ function xrEarnUseSet(c) {
 }
 /* pool tokens you get for a one-sided deposit of b into a side holding B (XLS-30): T × (√(1 + b·(1 − fee/2)/B) − 1) */
 const xrLpOut1 = (A, side, b) => { const B = side === 'XRP' ? A.x : A.u; return B > 0 && A.lp > 0 ? A.lp * (Math.sqrt(1 + b * (1 - (A.fee || 0) / 2) / B) - 1) : 0; };
+const eFeeXr = (xrpVal) => (xrFeeTo(earnXr) && xrFeeOn(earnXr) ? xrFeeOf(xrpVal) : 0);   /* v2.51p: in XRP, 0.25% of the value going in */
+const eFeeXrRow = (f) => eRow('Liquidfi fee', f > 0 ? `${m2(f)} XRP <span class="mu">(${XR_FEE.bps / 100}%, paid right after)</span>` : 'None');
 function xrEarnEst() {
   const E = EARN_ADD; if (!E || !E.xr) return; const p = xrPoolK(E.k), A = XAM(E.k), u = +String($('#eAmt').value).replace(/,/g, '') || 0;
   E.plan = null; $('#eGo').disabled = true;
-  if (E.use === 'both') { const x = A.px > 0 ? u / A.px : 0, r = earnMsg(u, x, p.tok, 'XRP', E.avB, E.avA, false);
-    $('#eEst').innerHTML = u > 0 ? r.h + eRow('Liquidfi fee', 'None') + eRow('Network fee', '≈0.00001 XRP') : '<span class="mu">Enter an amount.</span>';
-    if (r.ok && u > 0) E.plan = { both: true, u, x }; $('#eGo').disabled = !E.plan; return; }
+  if (E.use === 'both') { const x = A.px > 0 ? u / A.px : 0, f = eFeeXr(2 * x), r = earnMsg(u, x, p.tok, 'XRP', E.avB, Math.max(0, E.avA - f), false);   /* the fee is XRP on top: it comes out of the XRP you can use */
+    $('#eEst').innerHTML = u > 0 ? r.h + eFeeXrRow(f) + eRow('Network fee', `≈${f > 0 ? '0.00002' : '0.00001'} XRP`) : '<span class="mu">Enter an amount.</span>';
+    if (r.ok && u > 0) E.plan = { both: true, u, x, fee: f }; $('#eGo').disabled = !E.plan; return; }
   if (!(u > 0)) { $('#eEst').innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; return; }
   if (u > E.maxU + 1e-7) { $('#eEst').innerHTML = `<span class="red">More than this wallet has available (${m2(E.maxU)} ${E.use}).</span>`; return; }
-  const usd = E.use === 'XRP' ? u * A.px : u, lp = xrLpOut1(A, E.use, u), share = A.lp > 0 ? lp / (A.lp + lp) : 0;
+  const lf = eFeeXr(E.use === 'XRP' ? u : (A.px > 0 ? u / A.px : 0)), uN = E.use === 'XRP' ? +(u - lf).toFixed(6) : u;   /* XRP in: the fee comes out of it; a token in: the fee is XRP on top */
+  if (E.use !== 'XRP' && lf > E.avA + 1e-9) { $('#eEst').innerHTML = `<span class="red">Needs ${m2(lf)} XRP free for the Liquidfi fee. Add a little XRP first.</span>`; return; }
+  const usd = E.use === 'XRP' ? uN * A.px : u, lp = xrLpOut1(A, E.use, uN), share = A.lp > 0 ? lp / (A.lp + lp) : 0;
   const fee = usd / 2 * (A.fee || 0), mine = share * (A.tvl + usd);
-  E.plan = { u, lp, side: E.use };
+  E.plan = { u: uN, lp, side: E.use, fee: lf };
   $('#eEst').innerHTML = eRow('You put in', `${m2(u)} ${esc(E.use)}`) + eRow('Converted', `Nothing: the pool takes ${esc(E.use)} alone`)
+    + (E.use === 'XRP' && lf > 0 ? eRow('Goes into the pool', `${m2(uN)} XRP`) : '')
     + eRow('About', '$' + fx(usd)) + eRow('Your part of the pool', `≈$${fx(mine)} · half XRP, half ${esc(p.tok)}`)
-    + eRow('Pool\'s fee on the half it balances', `≈$${fx(fee, 2)} (${((A.fee || 0) * 100).toFixed(2)}%)`) + eRow('Liquidfi fee', 'None') + eRow('Network fee', '≈0.00001 XRP');
+    + eRow('Pool\'s fee on the half it balances', `≈$${fx(fee, 2)} (${((A.fee || 0) * 100).toFixed(2)}%)`) + eFeeXrRow(lf) + eRow('Network fee', `≈${lf > 0 ? '0.00002' : '0.00001'} XRP`);
   $('#eGo').disabled = false;
 }
 async function xrEarnAddGo() {
@@ -21040,11 +21091,14 @@ async function xrEarnAddGo() {
     line = { t: `Add ${m2(P.u)} ${P.side}`, hl: true, s: `about $${fx(usd)} · the pool balances it itself · you get pool tokens, kept in your wallet` }; }
   confirmSheet(`Add to ${p.name}`, `XRP Ledger pool · ${esc(o.name)}`, [line,
     { t: 'Price protection', s: P.both ? 'both sides go in at the pool\'s own ratio: never more than these amounts' : 'if the pool moves and you\'d get less than 99% of the expected pool tokens, nothing is added' },
+    ...(P.fee > 0 ? [{ t: `Liquidfi fee ${m2(P.fee)} XRP`, s: `${XR_FEE.bps / 100}% of what goes in · paid right after the add lands` }] : []),
     ...(E.isNew ? [{ t: 'Join the pool', s: 'adds the pool token to this wallet (reserve)' }] : []),
   ], 'Add', async () => {
     const pnd = tPend(P.both ? `Add ${m2(P.x)} XRP + ${m2(P.u)} ${p.tok}` : `Add ${m2(P.u)} ${P.side} to ${p.name}`, 'earnx', o.w.classicAddress);
     try { const drops = await xrFee(); tPendSet(pnd, 'Sent…', 'mu', 'waiting for the ledger'); const r = await xrSubmit(o, tx, drops);
-      if (r.state === 'ok') { pnd.label = `${p.name} pool · $${fx(usd)}`; A.at = 0; tpTx(pnd, 'xrp', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger || ''}`, true); }
+      if (r.state === 'ok') { let fn = '';
+        if (P.fee > 0) { try { const fa = xrFeeTo(o.w.classicAddress); if (fa && await xrFeeLive(fa)) { const f = await xrSubmit(o, { TransactionType: 'Payment', Destination: fa, Amount: String(Math.round(P.fee * 1e6)) }, drops); fn = f.state === 'ok' ? ` · fee ${m2(P.fee)} XRP` : ' · fee not charged'; } } catch (e) { fn = ' · fee not charged'; } }
+        pnd.label = `${p.name} pool · $${fx(usd)}`; A.at = 0; tpTx(pnd, 'xrp', r.hash); tPendSet(pnd, '✓ Added', 'grn', `ledger ${r.ledger || ''}${fn}`, true); }
       else tPendSet(pnd, r.state === 'pending' ? 'Pending' : 'Failed', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'Not confirmed yet. Check this pool again in a minute before trying again.' : xrErr(r.code) + ' Nothing was added.', true);
     } catch (e) { tPendSet(pnd, 'Failed', 'red', (e && e.message ? e.message : String(e)) + ' Nothing was added.', true); }
   }, false, 'b-acc', 'Adding…', true);
@@ -21206,27 +21260,44 @@ function plLine(now, E, holdNow) {   // "Put in $X · taken out $Y · P/L +$Z (+
    Made on this phone from the public ledgers; Liquidfi never sees it. Koinly's universal CSV format (CoinTracker and most
    tax tools import it too). Moves between your own wallets (and stop helpers) are left out: they aren't sales.
    Not tax advice: adding to a pool may or may not be a taxable swap; the file labels it and the tax pro decides. */
-const TAX = { file: null, name: '' };
+const TAX = { file: null, name: '', busy: false, pct: 0, at: 0, own: new Set(), wl: null, tapUntil: 0 };
+/* v2.51s: progress 0-100% with a rough time left. Reading each wallet is measured by how far back in the year it has got
+   (records come newest first), so the bar moves evenly even though nobody knows the count up front. */
+function taxProg(f, msg) {
+  const pct = Math.max(TAX.pct, Math.min(100, Math.floor(f * 100))); TAX.pct = pct;
+  const el = $('#taxBar'); if (el) {
+    const sec = (Date.now() - TAX.at) / 1000, left = pct >= 3 && sec > 4 && pct < 100 ? sec / pct * (100 - pct) : null;
+    const eta = left == null ? 'working it out…' : left < 45 ? 'under a minute left' : left < 90 ? 'about a minute left' : `about ${Math.round(left / 60)} min left`;
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><b>${pct}%</b><span class="mu">${pct >= 100 ? 'done' : eta}</span></div><div style="height:8px;border-radius:99px;background:var(--s2,#223);overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--blu);transition:width .4s"></div></div>`;
+  }
+  if (msg != null) taxSt(msg);
+}
+const taxSpan = (a, b) => (f, msg) => taxProg(a + (b - a) * Math.max(0, Math.min(1, f)), msg);   // a slice of the bar
+async function taxWake() { try { TAX.wl = navigator.wakeLock && TAX.busy ? await navigator.wakeLock.request('screen') : null; } catch (e) { TAX.wl = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && TAX.busy && !TAX.wl) taxWake(); });
+document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('#toast') || Date.now() > TAX.tapUntil) return;
+  TAX.tapUntil = 0; go('set'); setTimeout(() => { const c = $('#setTax'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 150); });
 const xsTaxOut = (r) => `Cross-chain swap ${r.from.coin} → ${r.to.coin} via NEAR Intents: sold ${r.amt} ${r.from.coin}${r.got != null ? `, got ${r.got} ${r.to.coin}` : ''} in ${r.to.addr} (fee ${r.fee / 100}% included)`;
 const xsTaxIn = (r) => `Cross-chain swap ${r.from.coin} → ${r.to.coin} via NEAR Intents: bought with ${r.amt} ${r.from.coin} from ${r.from.addr}`;
 const TAXCOLS = ['Date', 'Sent Amount', 'Sent Currency', 'Received Amount', 'Received Currency', 'Fee Amount', 'Fee Currency', 'Net Worth Amount', 'Net Worth Currency', 'Label', 'Description', 'TxHash'];
 const STABLE_SYMS = ['USDC', 'PYUSD', 'RLUSD', 'USDT', 'USD'];
 const n7 = (v) => String(+(+v).toFixed(7));
 function taxSt(msg) { const el = $('#taxSt'); if (el) el.innerHTML = msg; }
-async function taxStellar(addr, t0, t1, mine, rows) {
-  const ops = [], trades = [];
+async function taxStellar(addr, t0, t1, mine, rows, pg = () => {}) {
+  const ops = [], trades = [], now = Date.now(), span = Math.max(1, now - t0); let si = -1;
   for (const [path, out] of [[`/accounts/${addr}/operations?order=desc&limit=200&join=transactions`, ops], [`/accounts/${addr}/trades?order=desc&limit=200`, trades]]) {
-    let url = path;
-    for (let pg = 0; pg < 400; pg++) {
+    let url = path; si++;
+    for (let pn = 0; pn < 400; pn++) {
       let j; try { j = await H(url); } catch (e) { if (e.status === 404) break; throw e; }
-      const R = (j._embedded || {}).records || []; let old = false;
-      for (const r of R) { const t = Date.parse(r.created_at || r.ledger_close_time); if (t < t0) { old = true; break; } if (t < t1) out.push(r); }
-      taxSt(`Reading ${short(addr)}: ${ops.length} operations, ${trades.length} fills…`);
+      const R = (j._embedded || {}).records || []; let old = false, tl = now;
+      for (const r of R) { const t = Date.parse(r.created_at || r.ledger_close_time); tl = t; if (t < t0) { old = true; break; } if (t < t1) out.push(r); }
+      pg((si + Math.min(1, (now - tl) / span)) / 2 * 0.9, `Reading ${short(addr)}: ${ops.length} operations, ${trades.length} fills…`);
       if (old || R.length < 200) break; url = rel(j._links.next.href);
     }
   }
   const feeW = SWAP_FEE.to[S.net], an = (t, c, i) => (t === 'native' ? 'XLM' : c + ':' + i), sym = (k) => (k === 'XLM' ? 'XLM' : kName(k));
-  const own = (a) => mine.has(a) || OWN().some((o) => o.addr === a) || isHelper(a);
+  pg(0.9, 'Matching fills to transactions…');
+  const own = (a) => mine.has(a) || TAX.own.has(a) || isHelper(a);
   const pathOps = new Set(), byTx = {};
   const add = (r) => { rows.push(r); if (r.hash && (!byTx[r.hash] || (byTx[r.hash].label === 'cost' && r.label !== 'cost'))) byTx[r.hash] = r; };   // the network fee rides on the main line, not the Liquidfi fee line
   for (const o of ops) {
@@ -21281,7 +21352,8 @@ async function taxStellar(addr, t0, t1, mine, rows) {
     rows.push({ t: Date.parse(tr.ledger_close_time), hash: null, opid, sa: iSellBase ? tr.base_amount : tr.counter_amount, sk: iSellBase ? bk : ck, ra: iSellBase ? tr.counter_amount : tr.base_amount, rk: iSellBase ? ck : bk, desc: 'Order filled' });
   }
   { const need = rows.filter((r) => r.opid && !r.hash).slice(0, 300);   // fills: look up the transaction hash (Horizon trades don't carry it) so tax tools can match and de-duplicate
-    for (let i = 0; i < need.length; i += 5) await Promise.all(need.slice(i, i + 5).map(async (r) => { try { r.hash = (await H(`/operations/${r.opid}`)).transaction_hash || null; } catch (e) {} })); }
+    for (let i = 0; i < need.length; i += 5) { await Promise.all(need.slice(i, i + 5).map(async (r) => { try { r.hash = (await H(`/operations/${r.opid}`)).transaction_hash || null; } catch (e) {} })); pg(0.9 + 0.1 * (i + 5) / need.length); } }
+  pg(1);
   const seen = new Set();   // network fees: once per transaction this wallet paid for
   for (const o of ops) {
     const tx = o.transaction || {}, h = o.transaction_hash; if (seen.has(h)) continue; seen.add(h);
@@ -21290,16 +21362,16 @@ async function taxStellar(addr, t0, t1, mine, rows) {
     if (r && !r.fa) { r.fa = n7(fee); r.fk = 'XLM'; } else rows.push({ t: Date.parse(o.created_at), hash: h, sa: n7(fee), sk: 'XLM', label: 'cost', desc: 'Network fee' });
   }
 }
-async function taxXrp(addr, t0, t1, mine, rows) {
-  const L = []; let marker;
-  for (let pg = 0; pg < 400; pg++) {
+async function taxXrp(addr, t0, t1, mine, rows, pg = () => {}) {
+  const L = [], now = Date.now(), span = Math.max(1, now - t0); let marker;
+  for (let pn = 0; pn < 400; pn++) {
     const r = await xr('account_tx', { account: addr, limit: 200, ledger_index_min: -1, ledger_index_max: -1, ...(marker ? { marker } : {}) });
-    let old = false;
-    for (const x of r.transactions || []) { const q = xrTxOf(x), tm = q.t.date != null ? (+q.t.date + 946684800) * 1000 : Date.parse(x.close_time_iso || 0); if (tm < t0) { old = true; break; } if (tm < t1 && (q.m.TransactionResult || '') === 'tesSUCCESS') L.push({ ...q, tm }); }
-    taxSt(`Reading ${short(addr)}: ${L.length} transactions…`);
+    let old = false, tl = now;
+    for (const x of r.transactions || []) { const q = xrTxOf(x), tm = q.t.date != null ? (+q.t.date + 946684800) * 1000 : Date.parse(x.close_time_iso || 0); tl = tm; if (tm < t0) { old = true; break; } if (tm < t1 && (q.m.TransactionResult || '') === 'tesSUCCESS') L.push({ ...q, tm }); }
+    pg(Math.min(1, (now - tl) / span), `Reading ${short(addr)}: ${L.length} transactions…`);
     marker = r.marker; if (!marker || old) break;
   }
-  const own = (a) => mine.has(a) || xrList().some((w) => w.own && w.addr === a);
+  pg(1); const own = (a) => mine.has(a) || TAX.own.has(a);
   const nm = (k) => { if (k === 'XRP') return 'XRP'; const [c, i] = k.split('.'); return c === RLUSD_CUR ? 'RLUSD' : c === USDC_HEX && i === XRP_USDC_ISS[S.net] ? 'USDC' : xrCur(c); };
   for (const { t, m, hash, tm } of L) {
     const d = xrDeltas(m, addr, t); for (const k of Object.keys(d)) if (/^03/.test(k)) delete d[k];   // pool tokens: not a coin
@@ -21317,11 +21389,107 @@ async function taxXrp(addr, t0, t1, mine, rows) {
     if (!used && fee) rows.push({ t: tm, hash, sa: n7(fee), sc: 'XRP', label: 'cost', desc: 'Network fee' });
   }
 }
-async function xrpUsdHours(t0, t1) {   // Coinbase hourly XRP-USD closes, keyed by hour
-  const H1 = 3600e3, out = {}; const end = Math.min(t1, Date.now());
+/* v2.51t (Jeff: "add Solana to the tax files"): a Solana wallet's year from its own history and its token accounts' histories
+   (a coin sent to a token account doesn't list the wallet itself). What each transaction did comes from the balance changes.
+   - Jupiter swaps: one trade line; Liquidfi's fee is its own line (taken out of the trade amount, like the other networks).
+   - Jupiter Lend: "liquidity in" / "liquidity out", like pools.
+   - Manifest limit orders fill inside other people's transactions, so a fill is worked out from what went onto Manifest and what
+     came back: the trade is dated when the money came back to the wallet (the app moves it back right after a full fill).
+   - Moves between your own wallets are left out. Tiny account deposits (rent for a token account) are left out. */
+async function solTaxRpc(method, params) {
+  for (let i = 0; ; i++) {
+    try { return await solRpc(method, params); }
+    catch (e) { const m = String(e && e.message || '');
+      if (/paused/i.test(m)) throw new Error("Solana history is paused on Liquidfi's server today (busy day). Try the tax files again tomorrow.");
+      if (/limit|cap/i.test(m) && /day|today/i.test(m)) throw new Error("This phone reached today's Solana reading limit. Try again tomorrow; it picks up the whole year again.");
+      if (i >= 4) throw e; await sleep([1500, 4000, 8000, 15000][i]); }
+  }
+}
+async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
+  const now = Date.now(), span = Math.max(1, now - t0), sigs = new Map();
+  try { await jlTokens(); } catch (e) {}   // Jupiter Lend share-token mints, to spot Earn deposits
+  const accts = [addr];
+  for (const prog of [SOL_PROG.tok, SOL_PROG.tok22]) { try { const r = await solTaxRpc('getTokenAccountsByOwner', [addr, { programId: prog }, { encoding: 'jsonParsed', commitment: 'confirmed' }]); for (const x of (r && r.value) || []) accts.push(x.pubkey); } catch (e) {} }
+  for (let ai = 0; ai < accts.length; ai++) {
+    let before;
+    for (let pn = 0; pn < 200; pn++) {
+      const L = (await solTaxRpc('getSignaturesForAddress', [accts[ai], { limit: 1000, commitment: 'confirmed', ...(before ? { before } : {}) }])) || [];
+      let old = false, tl = now;
+      for (const x of L) { tl = (x.blockTime || 0) * 1000; if (tl < t0) { old = true; break; } if (tl < t1 && !sigs.has(x.signature)) sigs.set(x.signature, { t: tl, err: !!x.err }); }
+      pg(0.25 * (ai + Math.min(1, (now - tl) / span)) / accts.length, `Reading ${short(addr)}: ${sigs.size} transactions found…`);
+      if (old || L.length < 1000) break; before = L[L.length - 1].signature;
+    }
+  }
+  const list = [...sigs].map(([sig, v]) => ({ sig, ...v })).sort((a, b) => a.t - b.t), TX = new Array(list.length);
+  for (let i = 0; i < list.length; i += 4) {
+    await Promise.all(list.slice(i, i + 4).map(async (x, j) => { TX[i + j] = await solTaxRpc('getTransaction', [x.sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]); }));
+    pg(0.25 + 0.75 * Math.min(1, (i + 4) / list.length), `Reading ${short(addr)}: ${Math.min(i + 4, list.length)} of ${list.length} transactions…`);
+  }
+  const own = (a) => mine.has(a) || TAX.own.has(a) || (typeof isHelper === 'function' && isHelper(a));
+  const USDM = ['EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'];
+  const nmOf = (mint) => (mint === 'SOL' ? 'SOL' : solCoinNm(mint)), seat = {}, EPS = 1e-9;
+  for (let i = 0; i < list.length; i++) {
+    const t = TX[i], x = list[i]; if (!t || !t.meta) continue;
+    const m = t.meta, msg = (t.transaction || {}).message || {}, K = (msg.accountKeys || []).map((k) => (typeof k === 'string' ? k : k.pubkey));
+    const ai = K.indexOf(addr), payer = K[0] === addr, fee = payer ? (m.fee || 0) / 1e9 : 0, base = { t: x.t || (t.blockTime || 0) * 1000, hash: x.sig };
+    let feeUsed = false; const push = (r) => { if (fee && !feeUsed) { r.fa = n7(fee); r.fk = 'SOL'; feeUsed = true; } rows.push(r); };
+    if (m.err) { if (fee) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee (transaction failed)' }); continue; }
+    let sol = ai >= 0 ? ((m.postBalances || [])[ai] - (m.preBalances || [])[ai]) / 1e9 + fee : 0;
+    const tk = {}; const add = (L, sg) => { for (const b of L || []) if (b.owner === addr) tk[b.mint] = (tk[b.mint] || 0) + sg * (+(b.uiTokenAmount || {}).uiAmountString || 0); };
+    add(m.postTokenBalances, 1); add(m.preTokenBalances, -1);
+    const prs = [...(msg.instructions || []).map((y) => y.programId), ...(m.innerInstructions || []).flatMap((y) => y.instructions || []).map((y) => y.programId)];
+    // Liquidfi's fee inside a trade or Earn deposit: what the fee wallet gained in this transaction
+    const lf = []; if (payer && SOL_FEE.owner && SOL_FEE.owner !== addr && !own(SOL_FEE.owner)) {
+      const fi = K.indexOf(SOL_FEE.owner); if (fi >= 0) { const g = ((m.postBalances || [])[fi] - (m.preBalances || [])[fi]) / 1e9; if (g > 1e-9) { lf.push({ mint: 'SOL', v: g }); sol += g; } }
+      const ft = {}; for (const b of m.postTokenBalances || []) if (b.owner === SOL_FEE.owner) ft[b.mint] = (ft[b.mint] || 0) + (+(b.uiTokenAmount || {}).uiAmountString || 0);
+      for (const b of m.preTokenBalances || []) if (b.owner === SOL_FEE.owner) ft[b.mint] = (ft[b.mint] || 0) - (+(b.uiTokenAmount || {}).uiAmountString || 0);
+      for (const [mint, v] of Object.entries(ft)) if (v > 1e-12) { lf.push({ mint, v }); tk[mint] = (tk[mint] || 0) + v; } }
+    let ch = [...(Math.abs(sol) >= EPS ? [{ mint: 'SOL', v: sol }] : []), ...Object.entries(tk).filter(([, v]) => Math.abs(v) > 1e-12).map(([mint, v]) => ({ mint, v }))];
+    if (ch.some((c) => c.mint !== 'SOL')) ch = ch.filter((c) => c.mint !== 'SOL' || Math.abs(c.v) > 0.0025);   // token-account rent next to a token move: a refundable deposit, not a trade
+    const out = ch.filter((c) => c.v < 0), inn = ch.filter((c) => c.v > 0), amt = (c) => n7(Math.abs(c.v));
+    const isJl = (c) => typeof solJl === 'function' && solJl(c.mint);
+    const lfRows = () => { for (const f of lf) rows.push({ ...base, sa: n7(f.v), sc: nmOf(f.mint), label: 'cost', desc: 'Liquidfi fee' }); };   // after the trade line, so the trade keeps the plain hash
+    if (prs.includes(MNF_PROG) && payer) {   // Manifest: money onto / off the order book
+      const mk = (((msg.instructions || []).find((y) => y.programId === MNF_PROG && (y.accounts || []).length > 1) || {}).accounts || [])[1] || 'mf';
+      const S2 = seat[mk] || (seat[mk] = { b: 0, q: 0, bm: null, qm: null });
+      for (const c of ch) { if (USDM.includes(c.mint)) { S2.q -= c.v; S2.qm = c.mint; } else { S2.b -= c.v; S2.bm = c.mint; } }
+      const bTol = S2.bm === 'SOL' ? 0.003 : 1e-6;
+      if (S2.b > bTol && S2.q < -0.005) { push({ ...base, sa: n7(S2.b), sc: nmOf(S2.bm), ra: n7(-S2.q), rc: nmOf(S2.qm), desc: 'Order filled on Manifest (dated when the money came back to the wallet)' }); S2.b = 0; S2.q = 0; }
+      else if (S2.b < -bTol && S2.q > 0.005) { push({ ...base, sa: n7(S2.q), sc: nmOf(S2.qm), ra: n7(-S2.b), rc: nmOf(S2.bm), desc: 'Order filled on Manifest (dated when the money came back to the wallet)' }); S2.b = 0; S2.q = 0; }
+      else if (Math.abs(S2.b) <= bTol && Math.abs(S2.q) <= 0.005) { S2.b = 0; S2.q = 0; }   // all back, nothing traded (cancelled)
+      lfRows(); if (fee && !feeUsed) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee (Manifest order book)' });
+      continue;
+    }
+    if (out.length && inn.length && inn.some(isJl) && !out.some(isJl)) { for (const c of out) push({ ...base, sa: amt(c), sc: nmOf(c.mint), label: 'liquidity in', desc: 'Earn: lent on Jupiter Lend' }); }
+    else if (out.length && inn.length && out.some(isJl) && !inn.some(isJl)) { for (const c of inn) push({ ...base, ra: amt(c), rc: nmOf(c.mint), label: 'liquidity out', desc: 'Earn: withdrew from Jupiter Lend' }); }
+    else if (out.length && inn.length) {
+      const ven = typeof solVen === 'function' ? solVen(m) : '', d = 'Swap' + (ven ? ' · ' + ven : '');
+      push({ ...base, sa: amt(out[0]), sc: nmOf(out[0].mint), ra: amt(inn[0]), rc: nmOf(inn[0].mint), desc: d });
+      for (const c of out.slice(1)) push({ ...base, sa: amt(c), sc: nmOf(c.mint), desc: d + ' (part)' });
+      for (const c of inn.slice(1)) push({ ...base, ra: amt(c), rc: nmOf(c.mint), desc: d + ' (part)' });
+    } else if (inn.length) {
+      const src = payer ? '' : K[0]; if (src && own(src)) continue;
+      if (inn.every((c) => c.mint === 'SOL' && c.v < 0.00001)) continue;   // dust spam
+      const xo = typeof xsOutTx === 'function' && xsOutTx(x.sig);
+      for (const c of inn) push({ ...base, ra: amt(c), rc: nmOf(c.mint), desc: xo ? xsTaxIn(xo) : addr === SOL_FEE.owner ? 'Liquidfi fee received' : `Received${src ? ' from ' + src : ''}` });
+    } else if (out.length) {
+      const dl = K.map((k, j) => ({ k, d: ((m.postBalances || [])[j] || 0) - ((m.preBalances || [])[j] || 0) })).filter((y) => y.k !== addr).sort((a, b) => b.d - a.d);
+      const tko = [...(m.postTokenBalances || [])].map((b) => b.owner).find((o) => o && o !== addr);
+      const dst = out.some((c) => c.mint !== 'SOL') ? tko : dl[0] && dl[0].d > 0 ? dl[0].k : '';
+      if (dst && own(dst)) { if (fee) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee (move between your wallets)' }); continue; }
+      const xd = dst && typeof xsDep === 'function' && xsDep(dst, x.sig);
+      for (const c of out) push({ ...base, sa: amt(c), sc: nmOf(c.mint), desc: xd ? xsTaxOut(xd) : `Sent${dst ? ' to ' + dst : ''}` });
+    }
+    lfRows();
+    if (fee && !feeUsed) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee' });
+  }
+  pg(1);
+}
+async function xrpUsdHours(t0, t1, pg = () => {}, prod = 'XRP-USD') {   // Coinbase hourly closes (XRP-USD, or SOL-USD for Solana), keyed by hour
+  const H1 = 3600e3, out = {}; const end = Math.min(t1, Date.now()), a0 = Math.floor(t0 / H1) * H1;
   for (let a = Math.floor(t0 / H1) * H1; a < end; a += 300 * H1) {
-    try { const r = await fetch(`https://api.exchange.coinbase.com/products/XRP-USD/candles?granularity=3600&start=${new Date(a).toISOString()}&end=${new Date(Math.min(a + 300 * H1, end)).toISOString()}`); const j = await r.json(); if (Array.isArray(j)) for (const c of j) out[c[0] * 1000] = +c[4]; } catch (e) {}
-    taxSt('Getting XRP prices…'); await sleep(150);
+    try { const r = await fetch(`https://api.exchange.coinbase.com/products/${prod}/candles?granularity=3600&start=${new Date(a).toISOString()}&end=${new Date(Math.min(a + 300 * H1, end)).toISOString()}`); const j = await r.json(); if (Array.isArray(j)) for (const c of j) out[c[0] * 1000] = +c[4]; } catch (e) {}
+    pg((a + 300 * H1 - a0) / Math.max(1, end - a0), `Getting ${prod.split('-')[0]} prices…`); await sleep(150);
   }
   return out;
 }
@@ -21368,20 +21536,31 @@ function stmtMake(rows, year, pick) {
 }
 async function taxMake() {
   const year = +$('#taxYear').value, t0 = Date.UTC(year, 0, 1), t1 = Date.UTC(year + 1, 0, 1);
-  const pick = $$('#taxW input:checked').map((i) => i.value); if (!pick.length) return toast('Pick at least one wallet.');
-  const stl = pick.filter((a) => a.startsWith('G')), xrw = pick.filter((a) => a.startsWith('r')), mine = new Set(pick), rows = [];
-  $('#taxGo').disabled = true; $('#taxOut').innerHTML = ''; TAX.file = null;
+  const box = $$('#taxW input:checked'), pick = box.map((i) => i.value); if (!pick.length) return toast('Pick at least one wallet.');
+  const by = (c) => box.filter((i) => i.dataset.c === c).map((i) => i.value);   // v2.51t: by the wallet's network (a Solana address can start with G or r too)
+  const stl = by('x'), xrw = by('r'), sow = by('s'), mine = new Set(pick), rows = [];
+  if (TAX.busy) return;
+  $('#taxGo').disabled = true; $('#taxOut').innerHTML = ''; TAX.file = null; TAX.sfile = null;
+  TAX.busy = true; TAX.pct = 0; TAX.at = Date.now(); TAX.tapUntil = 0; taxWake();
+  TAX.own = new Set([...OWN().map((o) => o.addr), ...xrList().filter((w) => w.own).map((w) => w.addr), ...solList().map((w) => w.addr)]);   // snapshot: still right if the wallet locks
+  const nW = stl.length + xrw.length + sow.length, RD = 0.8; let wi = 0; taxProg(0, 'Starting…');
   try {
-    for (const a of stl) { const rs = []; await taxStellar(a, t0, t1, mine, rs); rs.forEach((r) => { r.w = a; r.sc = r.sc || (r.sk && (r.sk === 'XLM' ? 'XLM' : kName(r.sk))); r.rc = r.rc || (r.rk && (r.rk === 'XLM' ? 'XLM' : kName(r.rk))); }); rows.push(...rs); }
-    for (const a of xrw) { const rs = []; await taxXrp(a, t0, t1, mine, rs); rs.forEach((r) => { r.w = a; }); rows.push(...rs); }
+    for (const a of stl) { const rs = [], sp = taxSpan(RD * wi / nW, RD * (wi + 1) / nW); wi++; await taxStellar(a, t0, t1, mine, rs, sp); rs.forEach((r) => { r.w = a; r.sc = r.sc || (r.sk && (r.sk === 'XLM' ? 'XLM' : kName(r.sk))); r.rc = r.rc || (r.rk && (r.rk === 'XLM' ? 'XLM' : kName(r.rk))); }); rows.push(...rs); }
+    for (const a of xrw) { const rs = [], sp = taxSpan(RD * wi / nW, RD * (wi + 1) / nW); wi++; await taxXrp(a, t0, t1, mine, rs, sp); rs.forEach((r) => { r.w = a; }); rows.push(...rs); }
+    for (const a of sow) { const rs = [], sp = taxSpan(RD * wi / nW, RD * (wi + 1) / nW); wi++; await taxSolana(a, t0, t1, mine, rs, sp); rs.forEach((r) => { r.w = a; }); rows.push(...rs); }
     // dollar values at the time: a dollar coin's own amount when there is one, else XLM (Stellar's hourly market) or XRP (Coinbase)
-    taxSt('Pricing…');
-    if (stl.length) await ensurePrices('XLM', t0).catch(() => null);
     const keys = new Set(); rows.forEach((r) => { for (const k of [r.sk, r.rk]) if (k && k !== 'XLM' && !STABLE_SYMS.includes(kName(k))) keys.add(k); });
-    for (const k of keys) await ensurePrices(k, t0).catch(() => null);
-    const XP = rows.some((r) => r.sc === 'XRP' || r.rc === 'XRP') ? await xrpUsdHours(t0, t1) : {};
+    const hasX = rows.some((r) => r.sc === 'XRP' || r.rc === 'XRP'), hasS = rows.some((r) => r.sc === 'SOL' || r.rc === 'SOL'), nP = (stl.length ? 1 : 0) + keys.size + (hasX ? 1 : 0) + (hasS ? 1 : 0) || 1; let pi = 0;
+    const pp = () => taxSpan(RD + (0.98 - RD) * pi / nP, RD + (0.98 - RD) * (pi + 1) / nP);
+    pp()(0, 'Getting prices at the time of each line…');
+    if (stl.length) { await ensurePrices('XLM', t0).catch(() => null); pi++; pp()(0); }
+    for (const k of keys) { await ensurePrices(k, t0).catch(() => null); pi++; pp()(0, `Getting prices… (${pi} of ${nP})`); }
+    const XP = hasX ? await xrpUsdHours(t0, t1, pp()) : {}; if (hasX) pi++;
+    const SP = hasS ? await xrpUsdHours(t0, t1, pp(), 'SOL-USD') : {};
+    const solAt = (t) => { for (let h = Math.floor(t / 3600e3) * 3600e3, i = 0; i < 48; i++, h -= 3600e3) if (SP[h]) return SP[h]; return 0; };
+    taxProg(0.98, 'Writing the files…');
     const xrpAt = (t) => { for (let h = Math.floor(t / 3600e3) * 3600e3, i = 0; i < 48; i++, h -= 3600e3) if (XP[h]) return XP[h]; return 0; };
-    const usdOf = (amt, sym, key, t) => { if (!(amt > 0)) return null; if (STABLE_SYMS.includes(sym)) return amt; if (sym === 'XRP') { const p = xrpAt(t); return p ? amt * p : null; } if (key) { const p = priceAt(key, t); return p ? amt * p : null; } return null; };
+    const usdOf = (amt, sym, key, t) => { if (!(amt > 0)) return null; if (STABLE_SYMS.includes(sym)) return amt; if (sym === 'XRP') { const p = xrpAt(t); return p ? amt * p : null; } if (sym === 'SOL') { const p = solAt(t); return p ? amt * p : null; } if (key) { const p = priceAt(key, t); return p ? amt * p : null; } return null; };
     for (const r of rows) { const v = usdOf(+r.ra, r.rc, r.rk, r.t); const s2 = usdOf(+r.sa, r.sc, r.sk, r.t); const u = STABLE_SYMS.includes(r.rc) ? v : STABLE_SYMS.includes(r.sc) ? s2 : (s2 != null ? s2 : v); r.usd = u == null ? '' : u >= 0.01 || u === 0 ? u.toFixed(2) : u.toFixed(8).replace(/0+$/, '').replace(/\.$/, '.00'); }   // under a cent: keep up to 8 decimals so tiny fees don't show as 0.00
     rows.sort((a, b) => a.t - b.t);
     { const nH = {}; rows.forEach((r) => { if (!r.hash) return; const n = (nH[r.hash] = (nH[r.hash] || 0) + 1); r.txid = n > 1 ? `${r.hash}-${n}` : r.hash; }); }   // tax tools de-duplicate on TxHash
@@ -21392,10 +21571,12 @@ async function taxMake() {
     const SM = stmtMake(rows, year, pick); TAX.sname = `liquidfi-statement-${year}.csv`; TAX.sfile = new Blob([ascii(SM.csv)], { type: 'text/csv' });
     TAX.name = `liquidfi-taxes-${year}.csv`; TAX.file = new Blob([csv.replace(/\u2026/g, '...').replace(/\u00b7/g, '-').replace(/[^\x00-\x7e]/g, '?')], { type: 'text/csv' });   // plain ASCII: Excel on Windows garbles UTF-8 symbols
     const noUsd = rows.filter((r) => !r.usd).length;
+    taxProg(1); if (cur !== 'set') { MUNDO = null; TAX.tapUntil = Date.now() + 10000; toast(`Tax files for ${year} are ready. Tap here to open them.`, 10000); }
     taxSt(`<span class="grn">Ready: ${rows.length} lines for ${year}.</span>${noUsd ? ` ${noUsd} without a dollar value (tokens with no market); your tax tool can price them.` : ''}`);
     $('#taxOut').innerHTML = `<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px"><b>Tax software file</b> <span class="mu" style="font-size:13px">Koinly format · every line</span></div><div class="g2"><button class="b-light" data-act="taxShare">Share</button><button class="b-out" data-act="taxSave">Save to phone</button></div>
       <div style="font-size:15px;margin-top:6px"><b>Statement</b> <span class="mu" style="font-size:13px">broker style · ${SM.trades} buys and sells, totals by asset</span></div><div class="g2"><button class="b-light" data-act="taxShare" data-f="s">Share</button><button class="b-out" data-act="taxSave" data-f="s">Save to phone</button></div></div>`;
-  } catch (e) { taxSt(`<span class="red">${esc(niceErr(e))}</span> Try again in a minute.`); }
+  } catch (e) { const b = $('#taxBar'); if (b) b.innerHTML = ''; taxSt(`<span class="red">${esc(niceErr(e))}</span> Try again in a minute.`); if (cur !== 'set') toast('Tax files stopped with an error. Open Settings to try again.', 6000); }
+  TAX.busy = false; try { if (TAX.wl) TAX.wl.release(); } catch (e) {} TAX.wl = null; bumpIdle();
   $('#taxGo').disabled = false;
 }
 async function taxShare(w) {
@@ -21411,8 +21592,8 @@ function taxSave(w) {
 function drawTax() {
   const y = new Date().getFullYear(), el = $('#taxYear'); if (!el) return;
   if (!el.options.length) el.innerHTML = [y, y - 1, y - 2, y - 3].map((v) => `<option value="${v}"${v === y - 1 ? ' selected' : ''}>${v}</option>`).join('');
-  const W = [...OWN().map((o) => ({ name: o.name, addr: o.addr, chain: 'Stellar' })), ...xrList().filter((w) => w.own).map((w) => ({ name: w.name, addr: w.addr, chain: 'XRP Ledger' }))];
-  $('#taxW').innerHTML = W.length ? W.map((w) => `<label style="flex-direction:row;align-items:center;gap:10px;font-size:15px"><input type="checkbox" value="${esc(w.addr)}" checked style="width:20px;height:20px">${esc(w.name)} <span class="mu" style="font-size:13px">${w.chain} · ${short(w.addr)}</span></label>`).join('') : '<span class="mu">Add a wallet first.</span>';
+  const W = [...OWN().map((o) => ({ name: o.name, addr: o.addr, chain: 'Stellar', c: 'x' })), ...xrList().filter((w) => w.own).map((w) => ({ name: w.name, addr: w.addr, chain: 'XRP Ledger', c: 'r' })), ...solList().map((w) => ({ name: w.name, addr: w.addr, chain: 'Solana', c: 's' }))];
+  $('#taxW').innerHTML = W.length ? W.map((w) => `<label style="flex-direction:row;align-items:center;gap:10px;font-size:15px"><input type="checkbox" value="${esc(w.addr)}" data-c="${w.c}" checked style="width:20px;height:20px">${esc(w.name)} <span class="mu" style="font-size:13px">${w.chain} · ${short(w.addr)}</span></label>`).join('') : '<span class="mu">Add a wallet first.</span>';
 }
 
 /* ---------- typing a secret key or recovery phrase ----------
@@ -24314,7 +24495,6 @@ async function onrCheck() {
   try {
     const h = await onrHealth(); const out = [];
     out.push(h.stripe ? '<span class="grn">✓ Stripe</span>: XLM and USDC to Stellar, no exchange account needed' : '<span class="mu">Stripe: not set up</span>');
-    out.push(h.transak ? `<span class="grn">✓ Transak</span>${h.transakEnv === 'staging' ? ' <span class="amb">(test mode)</span>' : ''}: XLM / USDC to Stellar, XRP to the XRP Ledger, SOL / USDC to Solana, no exchange account needed` : '<span class="mu">Transak: not set up</span>');
     if (h.onramp) {
       try {
         const o = await onrOpts(true), st = onrFor(o, 'stellar').map((a) => a.symbol), xr = onrFor(o, 'xrp').map((a) => a.symbol);
@@ -24332,25 +24512,21 @@ async function onrHealth() {
   const r = await fetch(S.stopUrl.replace(/\/+$/, '') + '/health').catch(() => { throw new Error("Can't reach Liquidfi."); });
   ONRH = await r.json(); ONRH_AT = Date.now(); return ONRH;
 }
-const PROV_NM = { stripe: 'Stripe', coinbase: 'Coinbase', transak: 'Transak' };
-const TRANSAK_COINS = { stellar: ['XLM', 'USDC'], xrp: ['XRP'], solana: ['SOL', 'USDC'] };   // what the server (stopd 4.2h) lets Transak send
+const PROV_NM = { stripe: 'Stripe', coinbase: 'Coinbase' };
 async function onrBuySheet(chain, addr, opts = {}) {
   ONR.chain = chain; ONR.addr = addr; pending = null; ONR.van = +opts.van || (vcOf(addr) ? +vcOf(addr).o.vc.fee : 0);   /* v2.43c: buying into a card-pending vanity wallet: its own coin only */
   const why = onrWhy(); if (why) return sheet(`<h2>Buy</h2><div class="note amb">${esc(why)}</div>${!S.stopUrl && S.net === 'public' ? '<button class="b-light big" data-act="goStopSet">Open Settings → Stop orders</button>' : ''}<button class="b-out" data-act="closeSheet">Close</button>`);
   sheet(`<h2>Buy</h2><div class="mu">Checking what you can buy here…</div><button class="b-out" data-act="closeSheet">Cancel</button>`);
   let h; try { h = await onrHealth(); } catch (e) { return sheet(`<h2>Buy</h2><div class="note amb">${esc(niceErr(e))}</div><button class="b-out" data-act="closeSheet">Close</button>`); }
   const sol = chain === 'solana';
-  /* v2.51m (Jeff: "we also need to maybe connect Transak?"): Transak, made by the Liquidfi server (stopd 4.2h), for XLM / USDC on Stellar,
-     XRP on the XRP Ledger and SOL / USDC on Solana; it's the only no-account way to buy XRP here */
-  const provs = [...((chain === 'stellar' || (sol && h.stripeSol)) && h.stripe ? ['stripe'] : []), ...(h.transak ? ['transak'] : []), ...(h.onramp && !sol ? ['coinbase'] : [])];
-  if (!provs.length) return sheet(`<h2>Buy</h2><div class="note amb">${sol ? (h.stripe ? 'Buying SOL needs the stop server on v2.9 or newer. Run Update-Stops-On-Vultr.bat on the PC.' : 'Buying SOL needs the Stripe key on the Liquidfi server.') : chain === 'xrp' ? 'Buying XRP needs Transak or the Coinbase key on the Liquidfi server.' : 'No buy service is set up on the Liquidfi server yet (Stripe or Coinbase key).'}</div><button class="b-out" data-act="closeSheet">Close</button>`);
-  if (!provs.includes(ONR.prov)) ONR.prov = chain === 'xrp' && provs.includes('transak') ? 'transak' : provs[0];
+  const provs = [...((chain === 'stellar' || (sol && h.stripeSol)) && h.stripe ? ['stripe'] : []), ...(h.onramp && !sol ? ['coinbase'] : [])];
+  if (!provs.length) return sheet(`<h2>Buy</h2><div class="note amb">${sol ? (h.stripe ? 'Buying SOL needs the stop server on v2.9 or newer. Run Update-Stops-On-Vultr.bat on the PC.' : 'Buying SOL needs the Stripe key on the Liquidfi server.') : chain === 'xrp' ? 'Buying XRP needs the Coinbase key on the Liquidfi server.' : 'No buy service is set up on the Liquidfi server yet (Stripe or Coinbase key).'}</div><button class="b-out" data-act="closeSheet">Close</button>`);
+  if (!provs.includes(ONR.prov)) ONR.prov = provs[0];
   ONR.embed = (chain === 'stellar' || sol) && !!h.stripeEmbed && !!h.stripeTicket;   // Liquidfi's own Stripe checkout page (server v2.5); Stripe's own page stays as the backup
   const P = PROV_NM[ONR.prov];
   let L;
   const a0 = chain === 'stellar' ? await refreshAcct(addr).catch(() => null) : null;
-  if (ONR.prov === 'transak') L = (TRANSAK_COINS[chain] || []).filter((c) => chain !== 'stellar' || a0 || c === 'XLM').map((c) => ({ symbol: c, net: { name: chain } }));   // a new Stellar wallet: XLM first
-  else if (ONR.prov === 'stripe' && sol) L = [{ symbol: 'SOL', net: { name: 'solana' } }, { symbol: 'USDC', net: { name: 'solana' } }];   // Solana wallets take USDC right away (Stripe opens the USDC account)
+  if (ONR.prov === 'stripe' && sol) L = [{ symbol: 'SOL', net: { name: 'solana' } }, { symbol: 'USDC', net: { name: 'solana' } }];   // Solana wallets take USDC right away (Stripe opens the USDC account)
   else if (ONR.prov === 'stripe') L = a0 ? [{ symbol: 'XLM', net: { name: 'stellar' } }, { symbol: 'USDC', net: { name: 'stellar' } }] : [{ symbol: 'XLM', net: { name: 'stellar' } }];   // a new wallet can only receive XLM first
   else {
     try { L = onrFor(await onrOpts(false), chain); } catch (e) { return sheet(`<h2>Buy</h2><div class="note amb">${esc(niceErr(e))}</div><button class="b-out" data-act="closeSheet">Close</button>`); }
@@ -24368,9 +24544,7 @@ async function onrBuySheet(chain, addr, opts = {}) {
     else if (ONR.asset === 'USDC' && !a.balances.some((b) => b.asset_code === 'USDC' && b.asset_issuer === NS().usdc.issuer)) needU = true;
   }
   if (ONR.van) note = `This is your new vanity wallet. When the ${ONR.asset} arrives, Liquidfi takes the ${ONR.van} ${ONR.asset} vanity fee from it and unlocks the wallet; the rest is yours.${chain === 'stellar' ? ' Stellar also keeps 1 XLM in it as its reserve.' : chain === 'xrp' ? ` The XRP Ledger keeps ${m2(vanMinOpen('xrp'))} XRP in it as its reserve.` : ''} $10 or more is plenty.`;   /* v2.43c */
-  const how = ONR.prov === 'transak'
-    ? 'Transak opens in a new tab. No exchange account: you sign up with your email and a quick ID check the first time, then pay by card or bank. The fee shows before you pay. The coins come straight to this wallet (its address is locked in by Liquidfi).'
-    : ONR.prov === 'stripe' && ONR.embed
+  const how = ONR.prov === 'stripe' && ONR.embed
     ? 'Stripe\'s checkout opens in a new tab on buy.liquidfi.com, Liquidfi\'s checkout page. It never sees your keys. No exchange account: you check out with Link (email, a quick ID check the first time, then how to pay). The fee shows before you pay. The coins come straight to this wallet.'
     : ONR.prov === 'stripe'
     ? 'Stripe opens in a new tab. No exchange account: you check out with Link (email, a quick ID check the first time, then card or bank). The fee shows before you pay. The coins come straight to this wallet.'
@@ -24413,9 +24587,7 @@ function onrGo(btn) {
   if (ONR.prov === 'stripe' && ONR.embed && !(btn && btn.dataset.tab)) return onrEmbed(btn, amt);
   const win = window.open('about:blank', '_blank');   // opened right on the tap so the browser doesn't block it
   btn.disabled = true; btn.textContent = `Opening ${P}…`;
-  const go = ONR.prov === 'transak'
-    ? onrApi('/transak/session', { chain: ONR.chain, address: ONR.addr, coin: ONR.asset, usd: amt }, (w, ts) => `liquidfi-stops:transak:${S.net}:${w}:${ONR.chain}:${ONR.addr}:${ONR.asset}:${ts}`).then((j) => { if (!j || !/^https:\/\/[a-z0-9.-]*transak\.com[/?]/.test(j.url || '')) throw new Error('Transak sent no buy link.'); return j.url; })
-    : ONR.prov === 'stripe'
+  const go = ONR.prov === 'stripe'
     ? onrApi('/stripe/session', { chain: ONR.chain === 'solana' ? 'solana' : 'stellar', address: ONR.addr, asset: ONR.asset.toLowerCase(), usd: amt }, (w, ts) => `liquidfi-stops:stripe:${S.net}:${w}:${ONR.addr}:${ts}`).then((j) => j.url)
     : onrApi('/onramp/token', { chain: ONR.chain, address: ONR.addr, network: ONR.network, asset: ONR.asset }, (w, ts) => `liquidfi-stops:onramp:${S.net}:${w}:${ONR.chain}:${ONR.addr}:${ts}`).then((j) => {
       const q = new URLSearchParams({ sessionToken: j.token, defaultNetwork: ONR.network, defaultAsset: ONR.asset, presetFiatAmount: String(amt), fiatCurrency: 'USD', defaultExperience: 'buy', redirectUrl: location.origin + location.pathname });
@@ -24424,7 +24596,7 @@ function onrGo(btn) {
     });
   go.then((url) => {
       if (win && !win.closed) win.location.href = url; else location.href = url;
-      closeSheet(); toast(ONR.prov === 'transak' ? `Transak opened. Your ${ONR.asset} shows up here once Transak sends it.` : ONR.prov === 'stripe' ? `Stripe opened. Your ${ONR.asset} shows up here once Stripe sends it.` : `Coinbase opened. Finish on that page (not the Coinbase app). Your ${ONR.asset} shows up here once Coinbase sends it.`, 8000); onrWatch();
+      closeSheet(); toast(ONR.prov === 'stripe' ? `Stripe opened. Your ${ONR.asset} shows up here once Stripe sends it.` : `Coinbase opened. Finish on that page (not the Coinbase app). Your ${ONR.asset} shows up here once Coinbase sends it.`, 8000); onrWatch();
     })
     .catch((e) => { try { if (win) win.close(); } catch (x) {} btn.disabled = false; btn.textContent = `Open ${P}`; toast(`${P} not opened: ` + niceErr(e), 7000); });
 }
