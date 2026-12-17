@@ -295,7 +295,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.52c</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.52d</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -734,7 +734,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.52c</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.52d</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -767,7 +767,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.52c · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.52d · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16436,7 +16436,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.52c';
+const APP_VER = 'v2.52d';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -24659,11 +24659,15 @@ async function onrBuySheet(chain, addr, opts = {}) {
   const P = PROV_NM[ONR.prov];
   let L;
   const a0 = chain === 'stellar' ? await refreshAcct(addr).catch(() => null) : null;
+  const x0 = chain === 'xrp' ? await xrLoad(addr).catch(() => null) : null, xOpen = !!(x0 && x0.a);   /* v2.52d: is the XRP wallet open on the ledger yet? */
   if (ONR.prov === 'stripe' && sol) L = [{ symbol: 'SOL', net: { name: 'solana' } }, { symbol: 'USDC', net: { name: 'solana' } }];   // Solana wallets take USDC right away (Stripe opens the USDC account)
   else if (ONR.prov === 'stripe') L = a0 ? [{ symbol: 'XLM', net: { name: 'stellar' } }, { symbol: 'USDC', net: { name: 'stellar' } }] : [{ symbol: 'XLM', net: { name: 'stellar' } }];   // a new wallet can only receive XLM first
   else {
     try { L = onrFor(await onrOpts(false), chain); } catch (e) { return sheet(`<h2>Buy</h2><div class="note amb">${esc(niceErr(e))}</div><button class="b-out" data-act="closeSheet">Close</button>`); }
     if (!L.length) return sheet(`<h2>Buy</h2><div class="note amb">Coinbase doesn't offer any coin on ${chain === 'xrp' ? 'the XRP Ledger' : 'Stellar'} right now.</div><button class="b-out" data-act="closeSheet">Close</button>`);
+    /* v2.52d (Jeff: "if its a new wallet, it allows funding w/ USDC. What if theres no XLM?"): a wallet not open yet can only get its own
+       coin first (XLM / XRP opens it); a token can't land until the wallet holds the reserve and has the token's line */
+    if ((chain === 'stellar' && !a0) || (chain === 'xrp' && !xOpen)) { const nat = chain === 'xrp' ? 'XRP' : 'XLM', L2 = L.filter((a) => a.symbol === nat); if (L2.length) L = L2; }
   }
   if (ONR.van) { const nat = chain === 'xrp' ? 'XRP' : sol ? 'SOL' : 'XLM'; L = L.filter((a) => a.symbol === nat); if (!L.length) return sheet(`<h2>Buy</h2><div class="note amb">${PROV_NM[ONR.prov] || 'Coinbase'} isn't selling ${nat} here right now, so this vanity wallet can't be paid by card yet. Pay from one of your wallets instead (send it ${nat}: the fee is taken automatically), or try later.</div><button class="b-out" data-act="closeSheet">Close</button>`); }
   const pick = L.find((a) => a.symbol === ONR.asset) || L.find((a) => a.symbol === (chain === 'xrp' ? 'XRP' : sol ? 'SOL' : 'XLM')) || L[0]; ONR.asset = pick.symbol; ONR.network = pick.net.name;
@@ -24671,6 +24675,11 @@ async function onrBuySheet(chain, addr, opts = {}) {
   let note = '', needU = false;
   if (sol) { const d = SOLA[addr];
     if (ONR.asset === 'USDC' && (!d || !(d.sol > 0.003))) note = 'This wallet has little or no SOL. The USDC arrives fine, but moving or swapping it later needs a little SOL for fees. Buy some SOL too (a few dollars is plenty).'; }
+  let needX = null;
+  if (chain === 'xrp') {
+    if (!xOpen) note = 'This wallet isn’t open on the XRP Ledger yet, so buy XRP first: your first XRP opens it (1 XRP stays as its reserve). Add RLUSD or USDC after that.';
+    else if (ONR.asset !== 'XRP') { const c = xrCoins().find((x) => x.tok === ONR.asset); if (c && !xrLineOf(x0, c)) needX = c; }
+  }
   if (chain === 'stellar') {
     const a = a0;
     if (!a) note = 'This wallet isn’t open on Stellar yet, so buy XLM first: your first XLM opens it (1 XLM stays as its reserve). Add USDC after that.';
@@ -24690,7 +24699,8 @@ async function onrBuySheet(chain, addr, opts = {}) {
     <label>Or type an amount<input id="onrAmt" type="number" min="1" step="1" inputmode="decimal" placeholder="${ONR.usd}"></label>
     ${note ? `<div class="note amb">${esc(note)}</div>` : ''}
     <div class="mu" style="font-size:13px">${how}</div>
-    ${needU ? `<div class="note amb">This wallet can't receive USDC yet. Stellar needs a USDC line on the wallet first (it locks 0.5 XLM, which you get back if you remove it). Without it the USDC can't be delivered.</div>
+    ${needX ? `<div class="note amb">This wallet can't receive ${esc(needX.tok)} yet. The XRP Ledger needs a ${esc(needX.tok)} line on the wallet first (it locks 0.2 XRP, which you get back if you remove it). Without it the ${esc(needX.tok)} can't be delivered.</div>
+    <button class="b-light big" data-act="onrAddXr" data-xk="${needX.k}">Add ${esc(needX.tok)} to this wallet</button>` : ''}${needX ? '' : needU ? `<div class="note amb">This wallet can't receive USDC yet. Stellar needs a USDC line on the wallet first (it locks 0.5 XLM, which you get back if you remove it). Without it the USDC can't be delivered.</div>
     <button class="b-light big" data-act="onrAddUsdc">Add USDC to this wallet</button>` : ONR.prov === 'stripe' && ONR.embed ? `<button class="b-light big" data-act="onrGo">Pay with Stripe</button>` : `<button class="b-light big" data-act="onrGo">Open ${P}</button>`}<button class="b-out" data-act="closeSheet">Cancel</button>`);
 }
 // one tap: add the USDC line to the wallet the buy goes to, then back to the Buy sheet
@@ -25500,7 +25510,7 @@ document.addEventListener('click', async (e) => {
     copyNewAddr: () => copy(t.dataset.addr), xstCancel: () => xstCancelSheet(t.dataset.xs), xstRelease: () => xstRelease(t.dataset.xs), xrTrust: () => xrTrustReview(t.dataset.xk || 'rl'), xrUntrust: () => xrUntrustReview(t.dataset.xc, t.dataset.xi), xrAssets: () => xrAssetsSheet(), xrSend: () => xrSendSheet(), bookRen: () => bookRen(t.dataset.k, t.dataset.i), bookDel: () => bookDel(t.dataset.k, t.dataset.i), xrRcv: phGate(() => xrRcvSheet()), xrFaucet, xrSendReview, xrCopy: () => copy(xrSel),
     onrBuy: phGate(() => onrBuySheet(t.dataset.chain, t.dataset.chain === 'xrp' ? (t.dataset.addr || xrSel) : (t.dataset.addr || $('#rAcct').value))), onrCheck,
     onrProv: () => { ONR.prov = t.dataset.v; onrBuySheet(ONR.chain, ONR.addr); },
-    onrAddUsdc: () => onrAddUsdc(t),
+    onrAddUsdc: () => onrAddUsdc(t), onrAddXr: () => { xrSel = ONR.addr; closeSheet(); xrTrustReview(t.dataset.xk); },
     helperRecover: () => helperRecover(),
     goStopSet: () => { closeSheet(); go('set'); setTimeout(() => { const i = $('#setStopUrl'); if (i) { i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus(); } }, 300); },
     tPendX: () => { const i = TPEND.findIndex((p) => p.id === +t.dataset.i); if (i >= 0) TPEND.splice(i, 1); tPendPaint(); },
