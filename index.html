@@ -295,7 +295,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.51t</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.52b</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -473,6 +473,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 <!-- TRADE XRP (XRP Ledger DEX) -->
 <section class="scr" id="s-xtrade">
   <div class="top"><div class="l"><button class="ico back" data-go="xrp" aria-label="Back">‹</button><button id="xtPairBtn" class="b-out sm" data-act="tPairPick" style="white-space:nowrap;padding:6px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis">XRP/RLUSD ▾</button><button class="ico" data-act="pxSheet" data-c="XRP" aria-label="Price alert" style="width:38px;height:38px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="xtFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div id="xtWarn" style="display:none;flex-direction:column;gap:6px"></div>
   <div class="seg" id="xtQ" style="display:none"><button class="on" data-v="rl">XRP / RLUSD</button><button data-v="uc">XRP / USDC</button><button data-v="rv">RLUSD / USDC</button></div>
   <div id="rvP" style="display:none;flex-direction:column;gap:12px">
     <div class="card"><div class="top"><span class="lbl">RLUSD / USDC · XRP Ledger DEX</span><span class="grn" style="font-size:12px;font-weight:700" id="rvUpd"></span></div>
@@ -561,6 +562,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <section class="scr" id="s-stk">
   <div class="top"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-go="mkt" aria-label="Back">‹</button><div style="min-width:0"><button id="kTitle" class="b-out sm" data-act="tPairPick" style="white-space:nowrap;padding:6px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis">SpaceX ▾</button><div class="mu" style="font-size:13px"><span id="kSub"></span> <span id="kUpd" style="font-size:12px"></span></div></div></div><button class="b-out sm" id="kFrom" data-act="tWalPick" style="font-size:14px;padding:6px 12px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto"></button></div>
+  <div id="kWarn" style="display:none;flex-direction:column;gap:6px"></div>
   <div class="ustabs" id="kShow"></div>
   <div class="card" style="gap:6px;padding:10px 10px 8px"><div class="ktop" id="kTop"></div><div id="kBook"></div></div>
   <div class="tbar"><button class="tb" data-act="stkBuy">Buy</button><button class="ts2" data-act="stkSell">Sell</button></div>
@@ -581,6 +583,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 <!-- TRADE -->
 <section class="scr" id="s-trade">
   <div class="top" style="min-height:40px"><div class="l" style="gap:4px;min-width:0"><button class="ico back" data-act="scrBack" aria-label="Back">‹</button><button class="b-out sm" id="tPair" data-act="tPairPick" style="font-weight:700;font-size:16px;padding:6px 10px;white-space:nowrap">XLM/USDC ▾</button><button class="ico" data-act="tPairSwap" aria-label="Flip the pair" title="Flip the pair" style="width:32px;height:38px;font-size:17px;flex:none">⇄</button><button class="ico" data-act="pxSheet" data-c="trade" aria-label="Price alert" style="width:32px;height:38px;flex:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></div><button class="b-out sm" id="tFrom" data-act="tWalPick" style="font-size:14px;padding:6px 10px;max-width:40%;flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div id="tWarn" style="display:none;flex-direction:column;gap:6px"></div>
   <div class="card" style="padding:10px 14px"><div class="book" id="tBook"></div></div>
   <div class="card" style="padding:10px 14px;gap:6px"><div class="top"><span class="lbl" style="font-size:12px">Last sales</span><span class="grn" style="font-size:12px;font-weight:700">streaming</span></div><div id="tLast" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px"></div></div>
   <div class="trow"><div class="seg tsm" id="tSide"><button class="on" data-v="buy" id="tSideB">Buy</button><button data-v="sell" id="tSideS">Sell</button></div>
@@ -731,7 +734,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.51t</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.52b</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -741,7 +744,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setTax"><span class="lbl">Taxes</span><div class="mu" style="font-size:13px">Everything your wallets did in a year (trades, swaps, sends, receives, pools, fees) with dollar values at the time, in two files: one for tax software (Koinly format) and a broker-style statement of buys, sells and totals for you or your tax pro. Made on this phone from the public ledgers; Liquidfi never sees it. Not tax advice. A busy year can take a few minutes: you can use the rest of the app meanwhile, but keep Liquidfi open.</div>
     <label>Year<select id="taxYear"></select></label><div id="taxW" style="display:flex;flex-direction:column;gap:8px"></div>
     <button class="b-light" data-act="taxMake" id="taxGo">Make tax files</button><div id="taxBar"></div><div class="mu" id="taxSt" style="font-size:14px"></div><div id="taxOut"></div>
-    </div>
+    <button class="b-out" data-act="advForm" data-src="Taxes">Talk to our Wealth Advisors Today</button><div class="mu" style="font-size:13.5px">Treveri Capital helps tech-oriented individuals plan their financial future. Send us your name, phone and state, and a wealth advisor will contact you shortly.</div><div class="mu" style="font-size:12px">Treveri Capital LLC is a California registered investment adviser, owned by Liquidfi's founder. Opens your email app; nothing is sent until you send it.</div></div>
   <details class="card more" id="setEmCard" style="display:none"><summary>Advanced: this phone’s signer key</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><div class="addr" id="setEm"></div><div class="g2"><button class="b-out sm" data-act="copyEm">Copy address</button><button class="b-out sm" data-act="checkSig">Check signers</button></div><div class="mu" style="font-size:14px">This is a signing key, not a wallet. It holds no funds; don't send coins to it. For wallets whose key stays somewhere else, like bots on a PC: add it to them as a signer and Cancel All can cancel their orders from this phone. PC bots: run <b>Add-Emergency-Signer.bat</b> and paste this address. Lost phone: run <b>Remove-Emergency-Signer.bat</b>.</div><div class="rows" id="setSig" style="font-size:15px"></div></div></details>
   <div class="card"><span class="lbl">Wallets with keys on this phone</span><div class="rows" id="setX" style="font-size:15px"></div></div>
   <div class="card"><span class="lbl">Watched wallets<span id="setBNet"></span></span><div class="mu" style="font-size:13px">View only: wallets added by address, without their key. Saved on this device only.</div><div id="setBots" style="display:flex;flex-direction:column;gap:10px"></div><div class="g2"><button class="b-out sm" data-act="addBot">+ Watch a wallet</button><button class="b-out sm" data-act="saveBots">Save list</button></div></div>
@@ -764,7 +767,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.51t · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.52b · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13825,7 +13828,7 @@ async function xlTradesStart(s, key, amm) {
 function stAsset(code) {
   if (code === 'XLM') return { native: true, code: 'XLM' };
   if (code === 'USDC') return NS().usdc;
-  return (KNOWN[S.net] || []).concat(NS().extraKnown || []).find((a) => a.code === code) || null;
+  const X = NS().extraKnown || []; return (KNOWN[S.net] || []).concat(X.filter((a) => !a.user), X.filter((a) => a.user)).find((a) => a.code === code) || null;   /* v2.52a: verified ones before tokens you pasted in */
 }
 const aQ = (pre, a) => (a.native ? `${pre}_asset_type=native` : `${pre}_asset_type=${a.code.length > 4 ? 'credit_alphanum12' : 'credit_alphanum4'}&${pre}_asset_code=${a.code}&${pre}_asset_issuer=${a.issuer}`);
 // how each market names a symbol (null = not listed there)
@@ -13985,11 +13988,11 @@ function paintMkt() {
   /* v2.50y (Jeff: "Should we have sorting in the markets?" · "just dont custom sort if youre on one of the sort features"): tap a header to sort
      (biggest first, smallest first, then your own order again). Your order is never changed by a sort; while a sort is on, rows can't be
      dragged (tap My order first). Live sorts re-order at most every 5 s so a row doesn't jump under your finger. */
-  const so = mSortOn(), vals = W.map((w) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0); return { sym: String(w.stk || symKey(w)).toUpperCase(), last: last || null, chg: last && o ? (last - o) / o * 100 : null }; });
+  const so = mSortOn(), vals = W.map((w) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0); return { sym: String(w.stk ? stkTitle(w.stk) : symKey(w)).toUpperCase(), last: last || null, chg: last && o ? (last - o) / o * 100 : null }; });
   const ord = mSortOrder(W, vals), ar = (k) => (so && so.k === k ? `<span class="msort">${so.d > 0 ? '▲' : '▼'}</span>` : '');
   const row = (w, i) => { const q = Q[symKey(w)] || {}, o = (REF[symKey(w)] || {}).open, last = q.l || (q.b && q.a ? (q.b + q.a) / 2 : 0);
     const ch = last && o ? last - o : null, pc = ch != null ? (ch / o) * 100 : null, cls = ch == null ? 'mu' : ch > 0 ? 'buy' : ch < 0 ? 'sell' : 'mu', sg = ch > 0 ? '+' : '';
-    return `<div class="mrow" data-wi="${i}" ${so ? '' : `data-row="${i}" data-glist="mkt"`}><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(w.stk || symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; };
+    return `<div class="mrow" data-wi="${i}" ${so ? '' : `data-row="${i}" data-glist="mkt"`}><span class="msym" data-sym="${i}" style="display:flex;flex-direction:row;align-items:center;flex-wrap:wrap">${cic(kName(w.b))}<b>${esc(w.stk ? stkTitle(w.stk) : symKey(w))}</b>${q.err ? `<small class="mu">${esc(q.err)}</small>` : ''}</span><span class="mono mlast" data-sym="${i}">${px6(last)}</span><span class="mono mchg ${cls}" data-sym="${i}"><span>${ch == null ? '–' : (ch < 0 ? '−' : sg) + px6(Math.abs(ch))}</span><span class="pchip">${pc == null ? '–' : (pc < 0 ? '−' : sg) + Math.abs(pc).toFixed(2) + '%'}</span></span></div>`; };
   $('#mGrid').innerHTML = (so ? `<div class="msortbar"><span class="mu">Sorted by ${{ sym: 'Symbol', last: 'Last', chg: '24h Chg' }[so.k]} · ${so.d > 0 ? (so.k === 'sym' ? 'A→Z' : 'smallest first') : (so.k === 'sym' ? 'Z→A' : 'biggest first')}</span><button data-act="mSortOff">My order</button></div>` : '')
     + `<div class="mrow mh"><span data-act="mSort" data-k="sym" role="button">Symbol${ar('sym')}</span><span data-act="mSort" data-k="last" role="button">Last${ar('last')}</span><span data-act="mSort" data-k="chg" role="button">24h Chg${ar('chg')}</span></div>` + ord.map((i) => row(W[i], i)).join('')
     + `<button class="madd" data-act="addSym">+ Add symbol</button>`;
@@ -14134,13 +14137,13 @@ const swpEnd = (e) => {
 };
 document.addEventListener('pointerup', swpEnd); document.addEventListener('pointercancel', swpEnd);
 function mktRemoveAt(i) {
-  const W = watch(), w = W[i]; if (!w) return paintMkt(); const nm = w.stk || symKey(w);
+  const W = watch(), w = W[i]; if (!w) return paintMkt(); const nm = w.stk ? stkTitle(w.stk) : symKey(w);
   W.splice(i, 1); saveS(); paintMkt();
   MUNDO = { w, i, until: Date.now() + 6000 }; toast(`${nm} removed. Tap here to undo.`, 6000);
 }
 document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('#toast')) return;
   if (!MUNDO || Date.now() > MUNDO.until) return; const u = MUNDO; MUNDO = null; const W = watch();
-  if (!W.some((x) => symKey(x) === symKey(u.w))) W.splice(Math.min(u.i, W.length), 0, u.w); saveS(); if (cur === 'mkt') paintMkt(); toast(`${u.w.stk || symKey(u.w)} is back.`);
+  if (!W.some((x) => symKey(x) === symKey(u.w))) W.splice(Math.min(u.i, W.length), 0, u.w); saveS(); if (cur === 'mkt') paintMkt(); toast(`${u.w.stk ? stkTitle(u.w.stk) : symKey(u.w)} is back.`);
 });
 
 
@@ -14563,8 +14566,8 @@ async function drawXrp(quiet) {
     $('#xrFund').innerHTML = (vcOf(xrSel) ? `<div class="note amb">🔒 ${esc(vcMsg(vcOf(xrSel)))}</div>` : '');
     const sv = XRSV || { base: 1, inc: 0.2 }, res = sv.base + sv.inc * (+d.a.OwnerCount || 0);
     $('#xrBal').innerHTML = `<div><div style="display:flex;align-items:center">${cic('XRP')}<div><b>XRP</b><div class="mu" style="font-size:13px">${m2(xrSpend(d))} available · ${m2(res)} reserved by the ledger</div></div></div><div style="text-align:right"><div class="mono">${m2(xrXrp(d))}</div><div class="mu mono" style="font-size:13px">${XRPX.px ? '$' + fx(xrXrp(d) * XRPX.px) : ''}</div></div></div>`
-      + (() => { const ln = (l) => { const c = xrCoinOf(l), nm = c ? c.tok : xrLpName(l) || xrCur(l.currency); return `<div><div style="display:flex;align-items:center">${cic(nm)}<div><b>${esc(nm)}</b><div class="mu mono" style="font-size:13px">${c ? esc(c.who) + ' · ' : ''}${esc(short(String(l.account)))}</div></div></div><div style="text-align:right"><div class="mono">${m2(+l.balance)}</div><div class="mu mono" style="font-size:13px">${xrIsUsd(l) ? '$' + fx(+l.balance) : ''}</div></div></div>`; };
-        const ok = d.lines.filter(xrApproved), junk = d.lines.filter((l) => !xrApproved(l));   /* v2.46i: tokens not on Liquidfi's list (or verified by you) stay folded away */
+      + (() => { const ln = (l) => { const c = xrCoinOf(l), nm = c ? c.tok : xrLpName(l) || xrCur(l.currency); return `<div><div style="display:flex;align-items:center">${cic(nm)}<div><b>${esc(nm)}</b><div class="mu mono" style="font-size:13px">${c ? esc(c.who) + ' · ' : xrUnver(l) ? '<span class="red">Not verified</span> · ' : ''}${esc(short(String(l.account)))}</div></div></div><div style="text-align:right"><div class="mono">${m2(+l.balance)}</div><div class="mu mono" style="font-size:13px">${xrIsUsd(l) ? '$' + fx(+l.balance) : ''}</div></div></div>`; };
+        const ok = d.lines.filter((l) => xrApproved(l) || xrUnver(l)), junk = d.lines.filter((l) => !xrApproved(l) && !xrUnver(l));   /* v2.52a: a token you added unverified shows, marked */   /* v2.46i: tokens not on Liquidfi's list (or verified by you) stay folded away */
         return ok.map(ln).join('') + (junk.length ? `<details class="obal"><summary class="mu">Other tokens · ${junk.length} <span style="font-size:13px">(not on Liquidfi's list)</span></summary>${junk.map(ln).join('')}</details>` : ''); })();
   };
   paint();
@@ -15131,7 +15134,7 @@ const xrCoins = () => [{ k: 'rl', tok: 'RLUSD', name: 'RLUSD (Ripple USD)', who:
 const xrCoinOf = (l) => xrCoins().find((c) => c.cur === l.currency && c.iss === l.account);
 const xrLineOf = (d, c) => (d && d.lines || []).find((l) => l.account === c.iss && l.currency === c.cur);
 async function xrTrustReview(k = 'rl') {
-  const c = xrCoins().find((x) => x.k === k), o = xrOwn(xrSel), back = cur === 'xtrade' ? 'xtrade' : 'xrp'; if (!c || !o) return;
+  const c = xtCoins().find((x) => x.k === k), o = xrOwn(xrSel), back = cur === 'xtrade' ? 'xtrade' : 'xrp'; if (!c || !o) return;
   let d = XRA[xrSel]; if (!d) { try { d = await xrLoad(xrSel); } catch (e) { return toast(e.message || String(e)); } }
   if (!d || !d.a) return toast('This wallet is not activated yet.');
   if (xrLineOf(d, c)) return toast(`${c.tok} is already added.`);
@@ -15205,7 +15208,8 @@ async function xrAssetsSheet() {
    anyone can make a coin with any name, and fakes of real coins are common. A coin that looks like a tokenized stock gets the
    same US check as the built-in ones. XRP Ledger: code + issuer, then a trust line (as for RLUSD / USDC). */
 const xrAddList = () => { const N = NS(); if (!Array.isArray(N.xrAdd)) N.xrAdd = []; return N.xrAdd; };   /* verified XRP tokens you added */
-const xrApproved = (l) => !!xrCoinOf(l) || xrAddList().some((x) => x.cur === l.currency && x.iss === l.account) || !!xrLpName(l);
+const xrUnver = (l) => xrAddList().some((x) => x.cur === l.currency && x.iss === l.account && x.ver === 0);
+const xrApproved = (l) => !!xrCoinOf(l) || xrAddList().some((x) => x.cur === l.currency && x.iss === l.account && x.ver !== 0) || !!xrLpName(l);
 const solAdded = () => { const N = NS(); if (!N.solAdd || typeof N.solAdd !== 'object') N.solAdd = {}; return N.solAdd; };
 const SOLADD = { q: null };
 function solAssetsSheet() {
@@ -15229,19 +15233,19 @@ async function solAddCheck() {
   let x = null; try { const r = await fetch('https://lite-api.jup.ag/tokens/v2/search?query=' + mint); const j = await r.json(); x = Array.isArray(j) ? j.find((t) => t.id === mint) : null; } catch (e) {}
   if (!$('#saRes')) return;
   if (!x) return (res.innerHTML = '<div class="note amb">Jupiter doesn\'t know this coin, so Liquidfi can\'t price or swap it. Not added.</div>');
-  if (x.isVerified !== true) return (res.innerHTML = `<div class="note amb">${esc(String(x.symbol || 'This coin'))} isn't verified by Jupiter, so it can't be added. Unverified coins are often fakes of real ones.</div>`);
   const sym = String(x.symbol || '').slice(0, 12).replace(/[^\w.$-]/g, '') || short(mint), stock = solStockLike(x) ? String(x.name || sym).replace(/\s*xStock$/i, '').slice(0, 30) : null;
   const clash = Object.values({ ...SOL_MINTS[solNet()], ...solAdded() }).some((m) => m.c.toLowerCase() === sym.toLowerCase());
   SOLADD.q = { mint, c: sym, d: +x.decimals || 0, t22: String(x.tokenProgram || '').startsWith('Tokenz') ? 1 : 0, nm: String(x.name || '').slice(0, 40), ver: x.isVerified === true ? 1 : 0, ...(stock ? { stock } : {}) };
   res.innerHTML = `<div class="card" style="gap:6px"><div class="r"><b>${esc(sym)}</b><span class="${SOLADD.q.ver ? 'grn' : 'red'}" style="font-weight:700">${SOLADD.q.ver ? '✓ verified by Jupiter' : 'not verified'}</span></div>
     <div class="mu" style="font-size:13.5px">${esc(SOLADD.q.nm)} · ${esc(short(mint))} · trading liquidity about $${fx(+x.liquidity || 0, 0)}</div>
+    ${SOLADD.q.ver ? '' : `<div class="red" style="font-size:13.5px">Not verified by Jupiter: it could be a fake of a real coin. Check the address on the coin's own website. Every trade asks you to confirm.</div>`}
     ${clash ? `<div class="red" style="font-size:13.5px">Another coin is already called ${esc(sym)}. Fakes copy real names: check the address with the coin's own website.</div>` : ''}
     ${stock ? '<div class="amb" style="font-size:13.5px">Looks like a tokenized stock: not offered to US persons, same as the built-in stocks.</div>' : ''}
     <button class="b-light" data-act="solAddGo">Add ${esc(sym)}</button></div>`;
 }
 function solAddGo() {
-  const q = SOLADD.q; if (!q || !q.ver) return;
-  const { mint, ...m } = q; solAdded()[mint] = m; saveS(); SOLADD.q = null; toast(`✓ ${m.c} added. It shows in this wallet and in Swap.`);
+  const q = SOLADD.q; if (!q) return;
+  const { mint, ...m } = q; solAdded()[mint] = m; saveS(); SOLADD.q = null; toast(`✓ ${m.c} added${m.ver ? '' : ' (not verified)'}. It shows in this wallet, in Swap, and in Trade (search it).`);
   if (solSel) delete SOLA[solSel]; solAssetsSheet(); if (cur === 'sol') drawSol();
 }
 function solAddDel(mint) {
@@ -15266,12 +15270,12 @@ async function xrAddCheck() {
   let ok = false; if (dom && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(dom)) { try { const t = await (await fetch(`https://${dom}/.well-known/xrp-ledger.toml`)).text();
     ok = t.split(/\[\[(?:TOKENS|CURRENCIES)\]\]/).slice(1).some((b) => b.includes(iss) && (b.toUpperCase().includes('"' + name.toUpperCase() + '"') || b.toUpperCase().includes('"' + cur2 + '"'))); } catch (e) {} }
   if (!$('#xaRes')) return;
-  if (!ok) return (res.innerHTML = `<div class="note amb">${esc(name)} can't be added: ${dom ? esc(dom) + ' doesn\'t list this token from this issuer' : 'the issuer has no website'}. Only tokens their issuer lists on its own website (xrp-ledger.toml) can be added.</div>`);
+  if (!ok) return (res.innerHTML = `<div class="card" style="gap:6px"><div class="r"><b>${esc(name)}</b><span class="red" style="font-weight:700">not verified</span></div><div class="red" style="font-size:13.5px">${dom ? esc(dom) + " doesn't list this token from this issuer" : 'The issuer has no website'}, so it could be a fake of a real token. Check the issuer (${esc(short(iss))}) yourself. Every trade asks you to confirm.</div><button class="b-out" data-act="xrAddGo" data-xc="${esc(cur2)}" data-xi="${esc(iss)}" data-xn="${esc(name)}" data-xv="0">Add ${esc(name)} anyway</button></div>`);
   res.innerHTML = `<div class="card" style="gap:6px"><div class="r"><b>${esc(name)}</b><span class="grn" style="font-weight:700">✓ verified · ${esc(dom)}</span></div>
     <div class="mu" style="font-size:13.5px">${esc(short(iss))} · not issued by Ripple or Circle</div>
     <button class="b-light" data-act="xrAddGo" data-xc="${esc(cur2)}" data-xi="${esc(iss)}" data-xn="${esc(name)}">Add ${esc(name)}</button></div>`;
 }
-async function xrAddGo(ccy, iss, name) {
+async function xrAddGo(ccy, iss, name, ver) {
   const o = xrOwn(xrSel); if (!o || !ccy || !iss) return; let d, sv, drops;
   try { d = await xrLoad(xrSel); sv = await xrServer(); drops = await xrFee(); } catch (e) { return toast(e.message || String(e)); }
   if (!d || !d.a) return toast('This wallet is not activated yet.'); if (d.lines.some((l) => l.account === iss && l.currency === ccy && xrLineOurs(l, d))) return toast(`${name} is already added.`);
@@ -15279,7 +15283,7 @@ async function xrAddGo(ccy, iss, name) {
   const BZ = await xrBusy(xrSel);
   confirmSheet(`Add ${name}`, `XRP Ledger · ${esc(o.name)}`, [...BZ, { t: `Hold ${name} in this wallet`, s: `issuer ${iss} · not issued by Ripple or Circle`, hl: 1 },
     { t: `Reserve +${m2(sv.inc)} XRP`, s: 'the ledger holds it while the trust line is open; you get it back if you remove the line at 0 balance' }, { t: `Network fee ${m2(drops / 1e6)} XRP`, s: XR_BOT_NOTE }], `Add ${name}`, async () => {
-    try { const r = await xrSubmit(o, { TransactionType: 'TrustSet', LimitAmount: { currency: ccy, issuer: iss, value: '1000000000' }, Flags: 0x00020000 }, drops); if (r.state === 'ok') { delete XRA[xrSel]; const A = xrAddList(); if (!A.some((x) => x.cur === ccy && x.iss === iss)) { A.push({ cur: ccy, iss, tok: name }); saveS(); } }
+    try { const r = await xrSubmit(o, { TransactionType: 'TrustSet', LimitAmount: { currency: ccy, issuer: iss, value: '1000000000' }, Flags: 0x00020000 }, drops); if (r.state === 'ok') { delete XRA[xrSel]; const A = xrAddList(); if (!A.some((x) => x.cur === ccy && x.iss === iss)) { A.push({ cur: ccy, iss, tok: name, ver: ver === false ? 0 : 1 }); saveS(); } }
       xrOutcome(r, `${name} added`, `${esc(o.name)} can now hold ${esc(name)} · reserve +${m2(sv.inc)} XRP`, `${name} not added`, 'xrp'); }
     catch (e) { showResult(false, `${name} not added`, [`<div class="card red">${esc(e && e.message ? e.message : String(e))} Nothing was signed and sent.</div>`], 'xrp'); }
   }, false, 'b-acc', 'Adding…', true);
@@ -15290,12 +15294,16 @@ async function xrAddGo(ccy, iss, name) {
    the AMM pool when it's better). Limit = OfferCreate that rests on the book (+0.2 XRP reserve while open). Cancel = OfferCancel. */
 const XT = { side: 'buy', mode: 'mkt', bids: [], asks: [], at: 0, offers: [], timer: 0, err: null, sales: [], salesAt: 0, q: 'rl' };
 /* Which dollar coin XRP trades against on this screen: 'rl' (Ripple RLUSD) or 'uc' (Circle USDC). Remembered per wallet. */
-const xtC = () => xrCoins().find((c) => c.k === XT.q) || xrCoins()[0];
-const xtCoinOfAmt = (a) => a && typeof a === 'object' ? xrCoins().find((c) => c.cur === a.currency && c.iss === a.issuer) : null;
+/* v2.52a: tokens you added (XRP Assets, or pasted in Pick a market) trade here too, against XRP. Prices are in the token per XRP. No stops (they trigger on XRP's dollar price). */
+const xtUserK = (cur2, iss) => 'u:' + cur2 + '.' + iss;
+const xtUserCoins = () => xrAddList().map((x) => ({ k: xtUserK(x.cur, x.iss), tok: x.tok || xrCur(x.cur), name: x.tok || xrCur(x.cur), who: x.ver ? 'added by you · listed on its website' : 'added by you · not verified', cur: x.cur, iss: x.iss, user: 1, ver: !!x.ver }));
+const xtCoins = () => [...xrCoins(), ...xtUserCoins()];
+const xtC = () => xtCoins().find((c) => c.k === XT.q) || xrCoins()[0];
+const xtCoinOfAmt = (a) => a && typeof a === 'object' ? xtCoins().find((c) => c.cur === a.currency && c.iss === a.issuer) : null;
 const xtIsPairOffer = (f) => (typeof f.taker_gets === 'string' && xtCoinOfAmt(f.taker_pays)) || (typeof f.taker_pays === 'string' && xtCoinOfAmt(f.taker_gets));
 function xtPickQ(addr) {   /* last pair used on this wallet if it can hold that coin, else one it holds, else RLUSD */
-  const d = XRA[addr], m = (NS().xtq || {})[addr], held = xrCoins().filter((c) => xrLineOf(d, c));
-  XT.q = m && held.some((c) => c.k === m) ? m : held.length ? held[0].k : (m || 'rl');
+  const d = XRA[addr], m = (NS().xtq || {})[addr], held = xtCoins().filter((c) => xrLineOf(d, c));
+  XT.q = m && held.some((c) => c.k === m) ? m : held.length ? held[0].k : (m && xtCoins().some((c) => c.k === m) ? m : 'rl');
 }
 function xtSetQ(k) {
   if (k === 'rv') { if (XT.rv) return; XT.rv = true; return drawXTrade(); }   /* v2.45t: RLUSD / USDC has its own panel */
@@ -15563,6 +15571,8 @@ async function xtReview() {
   if (!d) { try { d = await xrLoad(xrSel); } catch (e) { return toast(e.message || String(e)); } }
   if (!o || !d || !d.a) return toast('This wallet is not activated yet.');
   const C = xtC(), tk = C.tok; if (!xrLineOf(d, C)) return toast(`Add ${tk} to this wallet first (the + Add ${tk} button above).`);
+  if (C.user && !C.ver && !($('#xtVer') || {}).checked) return toast(`${tk} isn't verified. Tick the box to confirm you checked its issuer.`, 5000);
+  if (C.user && XT.mode === 'stop') { XT.mode = 'mkt'; xtModeUI(); return toast("Stops aren't offered for tokens you add."); }
   const q = +$('#xtAmt').value, buy = XT.side === 'buy'; if (!(q > 0)) return toast('Enter an amount.');
   if (XT.mode === 'stop') return xtStopReview(o, C, q, buy);
   let drops, sv; try { [drops, sv] = await Promise.all([xrFee(), xrServer(), xrLoad(xrSel)]).then(([f, s2]) => [f, s2]); } catch (e) { return toast(e.message || String(e)); }
@@ -15616,7 +15626,10 @@ async function xtReview() {
 const XST_MKT = 5;   /* a market stop accepts up to 5% past the stop price (any part that can't fill there waits on the book) */
 const xstCap = () => stopCap('xrp');   /* v2.45c: Settings → Stop orders */
 function xtModeUI() {
-  const stp = XT.mode === 'stop', C = xtC(); XT.sk = XT.sk || 'mkt';
+  const C = xtC(); if (C.user && XT.mode === 'stop') XT.mode = 'mkt';
+  { const sb = $('#xtMode [data-v=stop]'); if (sb) sb.style.display = C.user ? 'none' : ''; }
+  { const w = $('#xtWarn'); if (w && w.dataset.k !== (C.user ? C.k : '')) { w.dataset.k = C.user ? C.k : ''; w.innerHTML = C.user ? `${C.ver ? '' : `<div class="note red" style="font-size:13.5px">${esc(C.tok)} isn't verified: its issuer's website doesn't list it. Fakes copy real names: check the issuer (${esc(short(C.iss))}).</div><label style="flex-direction:row;align-items:flex-start;gap:10px;font-size:13.5px" class="red"><input type="checkbox" id="xtVer" style="width:20px;height:20px;flex:none;margin-top:1px">I checked this token's issuer. Let me trade it.</label>`}<div class="mu" style="font-size:12.5px">A token you added: market and limit orders on the XRP Ledger's book, priced in ${esc(C.tok)} per XRP. Stops aren't offered for tokens you add.</div>` : ''; w.style.display = C.user ? 'flex' : 'none'; } }
+  const stp = XT.mode === 'stop'; XT.sk = XT.sk || 'mkt';
   $$('#xtMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === XT.mode)); $$('#xtSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === XT.side));
   $$('#xtSk button').forEach((b) => b.classList.toggle('on', b.dataset.v === XT.sk));
   if ($('#xtPxW')) $('#xtPxW').style.display = XT.mode === 'lim' ? '' : 'none';
@@ -16404,8 +16417,8 @@ async function drawSol() {
   const paint = SOLPAINT = () => { const d = SOLA[w.addr]; if (solSel !== w.addr) return;
     $('#soTot').textContent = d ? '$' + fx(solAllUsd(w.addr)) : '…';
     if (!d) return;
-    const rows = [{ c: 'SOL', a: d.sol, u: d.sol * SOLPX.sol }, ...d.toks.filter((t) => t.amt > 0 || t.c).map((t) => ({ c: t.c || (JLT && (JLT.find((j) => j.address === t.mint) || {}).symbol) || 'Unknown token', a: t.amt, u: solTokUsd(t), n: t.c ? '' : (JLT && JLT.find((j) => j.address === t.mint)) ? '' : t.mint, jl: !!(JLT && JLT.find((j) => j.address === t.mint)) }))];
-    const sub = (r) => r.c === 'SOL' ? `${m2(Math.min(r.a, SOL_KEEP))} kept for fees` : r.n ? short(r.n) : r.jl ? 'Earn · Jupiter Lend · withdraw any time' : 'Solana';
+    const rows = [{ c: 'SOL', a: d.sol, u: d.sol * SOLPX.sol }, ...d.toks.filter((t) => t.amt > 0 || t.c).map((t) => ({ m: t.mint, c: t.c || (JLT && (JLT.find((j) => j.address === t.mint) || {}).symbol) || 'Unknown token', a: t.amt, u: solTokUsd(t), n: t.c ? '' : (JLT && JLT.find((j) => j.address === t.mint)) ? '' : t.mint, jl: !!(JLT && JLT.find((j) => j.address === t.mint)) }))];
+    const sub = (r) => r.c === 'SOL' ? `${m2(Math.min(r.a, SOL_KEEP))} kept for fees` : r.n ? short(r.n) : r.jl ? 'Earn · Jupiter Lend · withdraw any time' : r.m && (solAdded()[r.m] || {}).ver === 0 ? 'Not verified · added by you' : 'Solana';
     const rw = (r) => `<div><div style="display:flex;align-items:center">${cic(r.c)}<div><div style="font-weight:600">${esc(r.c)}</div><div class="mu" style="font-size:13px">${esc(sub(r))}</div></div></div><div style="text-align:right"><div class="mono" style="font-weight:600">${m2(r.a)}</div>${r.u ? `<div class="mu" style="font-size:13px">$${fx(r.u)}</div>` : ''}</div></div>`;
     const known = rows.filter((r) => !r.n), junk = rows.filter((r) => r.n);   /* v2.46i: coins not on Liquidfi's list (airdropped spam is common on Solana) stay folded away, with no value */
     $('#soBal').innerHTML = known.map(rw).join('') + (junk.length ? `<details class="obal"><summary class="mu">Other tokens · ${junk.length} <span style="font-size:13px">(not on Liquidfi's list)</span></summary>${junk.map((r) => rw({ ...r, u: 0 })).join('')}</details>` : '');
@@ -16423,7 +16436,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.51t';
+const APP_VER = 'v2.52b';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -16541,7 +16554,7 @@ function solTxSum0(addr, t) {
   const mfK = (((t.transaction || {}).message || {}).instructions || []).filter((x) => x.programId === MNF_PROG).map((x) => { try { return b58d(x.data)[0]; } catch (e) { return -1; } });
   if (mfK.length && payer) {
     /* v2.50b: which market? (the market is the 2nd account of every Manifest instruction; stock markets are remembered when used) */
-    const mfAcc = ((((t.transaction || {}).message || {}).instructions || []).find((x) => x.programId === MNF_PROG && (x.accounts || []).length > 1) || {}).accounts, sq = mfAcc && MFT._mk && MFT._mk[mfAcc[1]], sMint = sq ? sq.slice(4) : null, sTok = sMint ? SOL_MINTS.mainnet[sMint] : null;
+    const mfAcc = ((((t.transaction || {}).message || {}).instructions || []).find((x) => x.programId === MNF_PROG && (x.accounts || []).length > 1) || {}).accounts, sq = mfAcc && MFT._mk && MFT._mk[mfAcc[1]], sMint = sq ? sq.slice(4) : null, sTok = sMint ? SOL_MINTS.mainnet[sMint] || solMints()[sMint] || null : null;
     const coins = (L) => L.filter((c) => c.mint !== 'SOL' || Math.abs(c.v) >= 0.001).map(f).join(' + ');
     let od = '', odx = null; for (const x of (((t.transaction || {}).message || {}).instructions || []).filter((x) => x.programId === MNF_PROG)) { try { const d = b58d(x.data); if (d[0] !== 6) continue; let i = 1 + (d[1] ? 5 : 1); const nc = d[i] | (d[i + 1] << 8); i += 4; for (let c = 0; c < nc; c++) { i += 8; i += d[i] ? 5 : 1; }
       const no = d[i] | (d[i + 1] << 8); i += 4; if (no) { const dv = new DataView(d.buffer, d.byteOffset); const at = Number(dv.getBigUint64(i, true)), mm = dv.getUint32(i + 8, true), ee = dv.getInt8(i + 12), bd = d[i + 13];
@@ -16878,7 +16891,17 @@ const STK_V = { 'GoonFi V2': 'GON', GoonFi: 'GON', ZeroFi: 'ZRO', Scorch: 'SCR',
 const stkV = (nm) => STK_V[nm] || String(nm || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
 const STK_USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 /* the issuers of one stock, from the built-in list (exact mints only: copycat tokens with the same name are common) */
-const stkToks = (name) => Object.entries(SOL_MINTS.mainnet).filter(([, m]) => m.stock === name).map(([mint, m]) => ({ mint, c: m.c, d: m.d, t22: m.t22, iss: m.iss || 'Backed' })).sort((a, b) => (a.c < b.c ? -1 : 1));
+/* v2.52a coins you add (Jeff: "Make it user can add a coin on their own too. Even though its not on our list, they can still add it.
+   Most likely turn off the Stop feature"): any Solana coin opens on this screen as "@<mint>": market and smart-routed limit orders
+   (Manifest first, then every pool Jupiter reaches, rest posted on Manifest where a market exists), no stops. */
+const stkIsCoin = (nm = STK.name) => String(nm || '').startsWith('@');
+const stkCoin = (nm = STK.name) => { if (!stkIsCoin(nm)) return null; const mint = nm.slice(1), m = solMints()[mint] || SOL_MINTS.mainnet[mint]; return m ? { mint, ...m, ver: !!(SOL_MINTS.mainnet[mint] || m.ver) } : null; };
+const stkTitle = (nm = STK.name) => { const c = stkCoin(nm); return c ? c.c : nm; };
+const stkGate = () => { const c = stkCoin(); return c && !c.stock ? true : usStockGate(); };   /* a coin isn't a stock: no region check (a stock-like coin still gets it) */
+const stkU = () => (stkIsCoin() ? (stkCoin() || {}).c || 'coins' : 'shares');
+function stkVerOk(id) { const c = stkCoin(); if (!c || c.ver) return true; const b = $('#' + id); if (b && b.checked) return true; toast(`${c.c} isn't verified. Tick the box to confirm you checked its address.`, 5000); return false; }
+const stkVerBox = (id) => { const c = stkCoin(); return c && !c.ver ? `<label style="flex-direction:row;align-items:flex-start;gap:10px;font-size:13.5px" class="red"><input type="checkbox" id="${id}" style="width:20px;height:20px;flex:none;margin-top:1px">${esc(c.c)} isn't verified and could be a fake of a real coin. I checked its address (${esc(short(c.mint))}).</label>` : ''; };
+const stkToks = (name) => stkIsCoin(name) ? (() => { const c = stkCoin(name); return c ? [{ mint: c.mint, c: c.c, d: c.d, t22: c.t22, iss: c.ver ? 'verified' : 'not verified' }] : []; })() : Object.entries(SOL_MINTS.mainnet).filter(([, m]) => m.stock === name).map(([mint, m]) => ({ mint, c: m.c, d: m.d, t22: m.t22, iss: m.iss || 'Backed' })).sort((a, b) => (a.c < b.c ? -1 : 1));
 const stkGroups = () => [...new Set(Object.values(SOL_MINTS.mainnet).filter((m) => m.stock).map((m) => m.stock))];
 /* "SPCX", "spcxx", "SpaceX" → "SpaceX" (a symbol of any issuer, or the company name) */
 function stkMatch(txt) { const t = String(txt || '').trim().toUpperCase().replace(/[^A-Z0-9&]/g, ''); if (!t) return null;
@@ -16902,15 +16925,16 @@ const stkMain = (q) => { const P = (q && q.routePlan) || [], by = {}; for (const
 /* the price-by-size rows for every issuer: bids = selling n shares, asks = buying n shares (USDC in = n × reference price) */
 async function stkLoadBook() {
   const T = stkToks(STK.name); if (!T.length) return;
-  const ref = {}, out = { bids: [], asks: [] };
+  const ref = {}, out = { bids: [], asks: [] }; let SZ = STK_SIZES;
+  if (stkIsCoin()) { const p0 = await solTokUsd1(T[0].mint); if (!(p0 > 0)) throw new Error('no price for this coin'); SOLSTK[T[0].mint] = p0; SZ = [10, 100, 500, 2000].map((u) => +(u / p0).toPrecision(3)); }   /* coins: $10 … $2,000 sizes */
   for (const t of T) {   /* one token at a time, a few quotes at once: Jupiter's free tier is rate limited */
-    const R = await Promise.all(STK_SIZES.map((n) => stkQ(t.mint, STK_USDC, Number(solUnits(t.mint, t.d, n))).catch(() => null)));   /* v2.50b: n shares (multiplier) */
-    R.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const n = STK_SIZES[i], px = +q.outAmount / 1e6 / n, v = stkMain(q); if (!ref[t.c]) ref[t.c] = px; out.bids.push({ c: t.c, mint: t.mint, n, px, v: v.main, all: v.all }); });
+    const R = await Promise.all(SZ.map((n) => stkQ(t.mint, STK_USDC, Number(solUnits(t.mint, t.d, n))).catch(() => null)));   /* v2.50b: n shares (multiplier) */
+    R.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const n = SZ[i], px = +q.outAmount / 1e6 / n, v = stkMain(q); if (!ref[t.c]) ref[t.c] = px; out.bids.push({ c: t.c, mint: t.mint, n, px, v: v.main, all: v.all }); });
     const rp = ref[t.c] || SOLSTK[t.mint]; if (!(rp > 0)) continue;
-    const A = await Promise.all(STK_SIZES.map((n) => stkQ(STK_USDC, t.mint, n * rp * 1e6).catch(() => null)));
-    A.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const sh = solUi(t.mint, t.d, +q.outAmount), px = +q.inAmount / 1e6 / sh, v = stkMain(q); out.asks.push({ c: t.c, mint: t.mint, n: STK_SIZES[i], px, v: v.main, all: v.all }); });
+    const A = await Promise.all(SZ.map((n) => stkQ(STK_USDC, t.mint, Math.max(1, Math.round(n * rp * 1e6))).catch(() => null)));
+    A.forEach((q, i) => { if (!q || !(+q.outAmount > 0)) return; const sh = solUi(t.mint, t.d, +q.outAmount), px = +q.inAmount / 1e6 / sh, v = stkMain(q); out.asks.push({ c: t.c, mint: t.mint, n: SZ[i], px, v: v.main, all: v.all }); });
   }
-  const want = T.length * STK_SIZES.length * 2, got = out.bids.length + out.asks.length;
+  const want = T.length * SZ.length * 2, got = out.bids.length + out.asks.length;
   if (!got) throw new Error('Jupiter is busy');
   if (got < want / 2 && (STK.rows.bids.length || STK.rows.asks.length)) throw new Error('busy');   /* Jupiter rate limited this round: keep the last book */
   STK.rows = out; STK.at = Date.now();
@@ -16952,6 +16976,7 @@ async function stkChart() {
    24 h volume from Jupiter's token stats (every issuer added up). GeckoTerminal's feed is only the fallback for an older server. */
 async function stkLoadSales() {
   const nm = STK.name, T = stkToks(nm), u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '');
+  if (stkIsCoin(nm)) return stkLoadSalesGt();   /* v2.52a: coins you add: GeckoTerminal's feed (our server's reader covers the stock list) */
   if (STK.tsOld !== true) {
     const R = await Promise.all(T.map((t) => fetch(`${u}/stk/ts?m=${t.mint}`, { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined })
       .then(async (r) => { if (r.status === 404) { STK.tsOld = true; return null; } if (!r.ok) return null;   /* 404 = an older server (GeckoTerminal then); anything else: skip this token this round */ const j = await r.json(); return j && j.ok ? { t, j } : null; }).catch(() => null)));
@@ -16998,9 +17023,11 @@ async function stkLoad(first) {
 function stkFromPaint() { const b = $('#kFrom'); if (!b) return; const L = solNet() === 'mainnet' ? solList() : []; if (!L.length) { b.style.display = 'none'; return; }
   if (!L.some((x) => x.addr === solSel)) solSel = L[0].addr; b.style.display = ''; b.textContent = (L.find((x) => x.addr === solSel) || L[0]).name + ' ▾'; }
 function drawStk() {
-  if (!STK.name) STK.name = stkGroups()[0]; const T = stkToks(STK.name);
-  $('#kTitle').textContent = STK.name + ' ▾'; { const bk = $('#s-stk .back'); if (bk) bk.dataset.go = STK.back || 'mkt'; } $('#kSub').textContent = `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
-  { const rm = $('#kRm'); if (rm) { const on = watch().some((x) => x.stk === STK.name); rm.style.display = on ? '' : 'none'; rm.textContent = `Remove ${STK.name} from Markets`; } }
+  if (!STK.name || (stkIsCoin() && !stkCoin())) STK.name = stkGroups()[0]; const T = stkToks(STK.name), C = stkCoin();
+  $('#kTitle').textContent = stkTitle() + ' ▾'; { const bk = $('#s-stk .back'); if (bk) bk.dataset.go = STK.back || 'mkt'; } $('#kSub').textContent = C ? `${C.ver ? '' : 'Not verified · '}${short(C.mint)} · Solana` : `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
+  { const w = $('#kWarn'); if (w) { w.innerHTML = C ? (C.ver ? '' : `<div class="note red" style="font-size:13.5px">${esc(C.c)} isn't verified by Jupiter. Fakes copy real coins' names: check this address (${esc(short(C.mint))}) on the coin's own website before trading.</div>`) + `<div class="mu" style="font-size:12.5px">A coin you added: market and limit orders. Stops aren't offered for coins you add (they may not trade often).</div><div class="amb" id="kLiq" style="font-size:13px;display:none"></div>` : ''; w.style.display = C ? 'flex' : 'none'; } }
+  { const rm = $('#kRm'); if (rm) { const on = !C && watch().some((x) => x.stk === STK.name); rm.style.display = on ? '' : 'none'; rm.textContent = `Remove ${STK.name} from Markets`; } }
+  if (C) { stkLiq(C).catch(() => {}); if (STKT.mode === 'stop') STKT.mode = 'mkt'; }
   if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.M = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
   { const db = $('#s-stk [data-deep]'); if (db) db.textContent = S.deep ? 'Less ▴' : 'More ▾ · 10 deep'; }   /* same saved 5 / 10 setting as the other books */
   stkPaint(); solKLoad().catch(() => {}); geoCheck().catch(() => {}); stkLoad(true); stkChart().catch(() => {});
@@ -17008,6 +17035,11 @@ function drawStk() {
   stkTsLoop();   /* ~20 quotes a round: every 20 s stays under Jupiter's free limit */
 }
 /* all rows of one side: price-by-size rows + Manifest orders, filtered by the Show chips, best first */
+async function stkLiq(C) {   /* thin pools: a warning (Jupiter's token stats) */
+  let x = null; try { const j = await fetch('https://lite-api.jup.ag/tokens/v2/search?query=' + C.mint).then((r) => r.json()); x = Array.isArray(j) ? j.find((t) => t.id === C.mint) : null; } catch (e) {}
+  const el = $('#kLiq'); if (!el || STK.name !== '@' + C.mint) return; const L = x ? +x.liquidity || 0 : 0;
+  if (x && L < 50000) { el.textContent = `Low liquidity: about $${fx(L, 0)} in its pools. Big orders move the price a lot, and it may be hard to sell.`; el.style.display = ''; } else el.style.display = 'none';
+}
 function stkSide(side) {
   const T = stkToks(STK.name), sh = STK.show, bid = side === 'bids';
   let L = [];
@@ -17015,17 +17047,17 @@ function stkSide(side) {
   for (const t of T) { if (sh !== 'all' && sh !== 'mf' && sh !== t.c) continue; for (const o of ((STK.mf[t.mint] || {})[side] || [])) L.push({ c: t.c, mint: t.mint, n: o.sz, px: o.px, v: 'MNF', all: ['Manifest'], mf: 1 }); }
   return L.sort((a, b) => (bid ? b.px - a.px : a.px - b.px));
 }
-const stkN = (n) => (n >= 1000 ? +(n / 1000).toFixed(n >= 1e4 ? 0 : 1) + 'K' : n >= 100 ? fx(n, 0) : n >= 10 ? (+n.toFixed(1)).toString() : n >= 0.1 ? (+n.toFixed(2)).toString() : n > 0 ? (+n.toFixed(3) || 0.001).toString() : '0');   /* v2.49x: 4 characters max so a Manifest size never runs into the price */
-const stkP = (p) => p.toFixed(p >= 100 ? 2 : 3);   /* v2.49x (Jeff: "Fonts too small"): cents on $100+ stocks, so the bigger font fits */
+const stkN = (n) => (n >= 1e6 ? +(n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1000 ? +(n / 1000).toFixed(n >= 1e4 ? 0 : 1) + 'K' : n >= 100 ? fx(n, 0) : n >= 10 ? (+n.toFixed(1)).toString() : n >= 0.1 ? (+n.toFixed(2)).toString() : n > 0 ? (+n.toFixed(3) || 0.001).toString() : '0');   /* v2.49x: 4 characters max so a Manifest size never runs into the price */
+const stkP = (p) => (!(p > 0) ? '–' : p >= 1 ? p.toFixed(p >= 100 ? 2 : 3) : p >= 0.01 ? p.toFixed(4) : p.toPrecision(4));   /* v2.52a: coins can cost a fraction of a cent */   /* v2.49x (Jeff: "Fonts too small"): cents on $100+ stocks, so the bigger font fits */
 function stkPaint() {
   if (cur !== 'stk') return; const T = stkToks(STK.name), deep = tDeep();
-  $('#kShow').innerHTML = [['all', 'All'], ...T.map((t) => [t.c, t.c]), ['mf', 'Manifest']].map(([v, n]) => `<button class="${STK.show === v ? 'on' : ''}" data-act="stkShow" data-v="${esc(v)}">${esc(n)}</button>`).join('');
+  $('#kShow').innerHTML = (stkIsCoin() ? [['all', 'All'], ['mf', 'Manifest']] : [['all', 'All'], ...T.map((t) => [t.c, t.c]), ['mf', 'Manifest']]).map(([v, n]) => `<button class="${STK.show === v ? 'on' : ''}" data-act="stkShow" data-v="${esc(v)}">${esc(n)}</button>`).join('');
   const B = stkSide('bids'), A = stkSide('asks'), bb = B[0], ba = A[0];
   $('#kTop').innerHTML = `<div><div class="mu" style="font-size:11.5px">Best bid${bb ? ' · ' + (T.length > 1 ? stkTag(bb.c, T) + ' ' : '') + esc(bb.v) : ''}</div><div class="mono buy" style="font-size:21px;font-weight:800">${bb ? stkP(bb.px) : '–'}</div></div>
     ${bb && ba && bb.px > ba.px ? '<span class="kx">CROSSED</span>' : '<span></span>'}
     <div style="text-align:right"><div class="mu" style="font-size:11.5px">Best offer${ba ? ' · ' + (T.length > 1 ? stkTag(ba.c, T) + ' ' : '') + esc(ba.v) : ''}</div><div class="mono sell" style="font-size:21px;font-weight:800">${ba ? stkP(ba.px) : '–'}</div></div>`;
   const n = Math.min(deep, Math.max(B.length, A.length)), one = T.length === 1 || STK.show !== 'all' && STK.show !== 'mf', who = (r, rt) => one ? `<small>${esc(r.v)}</small>` : `<span class="kst">${stkTag(r.c, T)}<small>${esc(r.v)}</small></span>`;
-  let h = `<div class="krow kh"><span></span><span>Shares</span><span>Bid</span><span>Ask</span><span>Shares</span><span></span></div>`;
+  const uH = stkIsCoin() ? 'Size' : 'Shares'; let h = `<div class="krow kh"><span></span><span>${uH}</span><span>Bid</span><span>Ask</span><span>${uH}</span><span></span></div>`;
   for (let i = 0; i < n; i++) { const b = B[i], a = A[i];
     h += `<div class="krow">${b ? `<span data-act="stkRow" data-s="bids" data-i="${i}" class="kl">${who(b)}</span><span class="mono mu" data-act="stkRow" data-s="bids" data-i="${i}">${stkN(b.n)}</span><span class="mono buy${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="bids" data-i="${i}">${stkP(b.px)}</span>` : '<span></span><span></span><span></span>'}
       ${a ? `<span class="mono sell${i === 0 ? ' kb' : ''}" data-act="stkRow" data-s="asks" data-i="${i}">${stkP(a.px)}</span><span class="mono mu" data-act="stkRow" data-s="asks" data-i="${i}">${stkN(a.n)}</span><span data-act="stkRow" data-s="asks" data-i="${i}" class="kr">${who(a)}</span>` : '<span></span><span></span><span></span>'}</div>`; }
@@ -17034,30 +17066,32 @@ function stkPaint() {
   { const eq = $('#eqLine'); if (eq && /^stk:/.test(eq.dataset.src || '')) { const t = T.find((x) => x.mint === eq.dataset.src.slice(4)); if (t) eq.innerHTML = skEqHtml(t); } }
   { const vv = (STK.vol || {})[STK.name], kv = $('#kVol'); if (kv) kv.textContent = vv && vv.v > 0 ? `24h vol $${chVol(vv.v)}${vv.n ? ' · ' + chVol(vv.n) + ' trades' : ''}` : ''; }
   const S2 = STK.sales.filter((s) => STK.show === 'all' || STK.show === 'mf' || s.c === STK.show).slice(0, deep);
-  $('#kTs').innerHTML = S2.length ? S2.map((s) => `<div class="kts"><span class="mono mu">${new Date(s.t).toLocaleTimeString([], { hour12: false })}</span>${T.length > 1 ? stkTag(s.c, T) : '<span></span>'}<span class="mono">${stkN(s.sh)}</span><span class="mono ${s.buy ? 'buy' : 'sell'}">${s.px.toFixed(2)}</span><span class="mu">${esc(s.v)}</span></div>`).join('')
+  $('#kTs').innerHTML = S2.length ? S2.map((s) => `<div class="kts"><span class="mono mu">${new Date(s.t).toLocaleTimeString([], { hour12: false })}</span>${T.length > 1 ? stkTag(s.c, T) : '<span></span>'}<span class="mono">${stkN(s.sh)}</span><span class="mono ${s.buy ? 'buy' : 'sell'}">${stkP(s.px)}</span><span class="mu">${esc(s.v)}</span></div>`).join('')
     : `<div class="mu" style="padding:8px">${STK.salesAt ? 'No recent sales.' : 'Loading…'}</div>`;
 }
 /* ---------- ticket: Buy / Sell (amount, 25/50/75/Max, optional limit, issuer Auto or picked) ---------- */
 const STKT = { side: 'buy', iss: 'auto', seq: 0, t: 0, pick: null };
 function stkTicket(side, iss, preset) {
-  if (solNet() !== 'mainnet') return toast('Stock tokens trade on Solana Mainnet only.');
-  if (!usStockGate()) return;
+  if (solNet() !== 'mainnet') return toast('Trading here runs on Solana Mainnet only.');
+  if (!stkGate()) return;
   const W = solList(); if (!W.length) return toast('Add a Solana wallet first (Accounts → Add wallet).');
   if (!W.some((w) => w.addr === solSel)) solSel = W[0].addr;
   Object.assign(STKT, { side, iss: iss || 'auto', pick: null, mode: 'mkt' }); pending = null;
   const T = stkToks(STK.name), buy = side === 'buy';
-  sheet(`<div class="r"><h2 style="margin:0">${buy ? 'Buy' : 'Sell'} ${esc(STK.name)}</h2></div>
+  const CN = stkCoin();
+  sheet(`<div class="r"><h2 style="margin:0">${buy ? 'Buy' : 'Sell'} ${esc(stkTitle())}</h2></div>
     ${stkModeSeg('mkt')}
     ${W.length > 1 ? `<label>Solana wallet<select id="ktW">${W.map((w) => `<option value="${esc(w.addr)}"${w.addr === solSel ? ' selected' : ''}>${esc(w.name)} · ${short(w.addr)}</option>`).join('')}</select></label>` : ''}
     <span class="lbl">Amount</span>
     <div class="card" style="gap:6px"><div class="r" style="align-items:baseline;gap:6px"><span class="mono" style="font-size:22px;font-weight:700">${buy ? '$' : ''}</span><input id="ktAmt" inputmode="decimal" placeholder="0.00" style="flex:1;font-size:22px;font-weight:700" class="mono"><span class="mu" id="ktUnit">${buy ? 'USDC' : 'shares'}</span></div>
       <div class="r"><span class="mu" id="ktHave" style="font-size:12.5px"></span><span class="uspc"><button data-kpct="25">25%</button><button data-kpct="50">50%</button><button data-kpct="75">75%</button><button data-kpct="100">Max</button></span></div>
-      <label style="margin:0"><span class="mu" style="font-size:12.5px">Limit price (optional, USDC per share)</span><input id="ktLim" inputmode="decimal" placeholder="none"></label></div>
-    <span class="lbl">Issuer</span>
-    <div class="ustabs" id="ktIss">${[['auto', 'Auto'], ...T.map((t) => [t.c, t.c + ' · ' + t.iss])].map(([v, n]) => `<button data-act="stkIss" data-v="${esc(v)}" class="${STKT.iss === v ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
+      <label style="margin:0"><span class="mu" style="font-size:12.5px">Limit price (optional, USDC per ${CN ? esc(CN.c) : 'share'})</span><input id="ktLim" inputmode="decimal" placeholder="none"></label></div>
+    ${CN ? '' : `<span class="lbl">Issuer</span>
+    <div class="ustabs" id="ktIss">${[['auto', 'Auto'], ...T.map((t) => [t.c, t.c + ' · ' + t.iss])].map(([v, n]) => `<button data-act="stkIss" data-v="${esc(v)}" class="${STKT.iss === v ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>`}
     <div class="card" id="ktEst" style="gap:4px;font-size:14px"></div>
+    ${stkVerBox('ktVer')}
     <button class="b-light big" style="background:var(--${buy ? 'buy' : 'sell'});color:#0B0E13" id="ktGo" data-act="stkGo" disabled>${buy ? 'Review Buy Order' : 'Review Sell Order'}</button>
-    <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
+    <div class="mu" style="font-size:12px;line-height:1.4">${CN ? `A coin you added (${esc(short(CN.mint))}). Liquidfi doesn't vet it. Prices come from Solana's pools through Jupiter.` : `Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.`}</div>`);
   const w = $('#ktW'); if (w) w.onchange = () => { solSel = w.value; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); stkHave(); stkEst(); };
   $('#ktAmt').oninput = stkEst; $('#ktLim').oninput = stkEst;
   if (preset) $('#ktAmt').value = preset;
@@ -17070,7 +17104,7 @@ function stkHave() {
   const el = $('#ktHave'); if (!el) return; const d = SOLA[solSel]; if (!d) { el.textContent = 'Loading wallet…'; return; }
   if (STKT.side === 'buy') { el.textContent = `$${fx(stkAvail(), 2)} USDC available`; return; }
   const T = stkToks(STK.name).map((t) => [t.c, stkAvail(t.c)]).filter(([, a]) => a > 0);
-  el.textContent = T.length ? T.map(([c, a]) => `${stkN(a)} ${c}`).join(' · ') + ' held' : `This wallet holds no ${STK.name} tokens.`;
+  el.textContent = T.length ? T.map(([c, a]) => `${stkN(a)} ${c}`).join(' · ') + ' held' : `This wallet holds no ${stkTitle()}${stkIsCoin() ? '' : ' tokens'}.`;
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-kpct]'); if (!b || !$('#ktAmt')) return;
   const pct = +b.dataset.kpct; let mx;
@@ -17083,7 +17117,7 @@ function stkEst() {
   const amt = +String($('#ktAmt').value).replace(/,/g, ''), lim = +String($('#ktLim').value).replace(/,/g, '') || 0, buy = STKT.side === 'buy', seq = ++STKT.seq;
   if (!(amt > 0)) { el.innerHTML = '<span class="mu">Enter an amount, or tap 25%, 50%, 75% or Max.</span>'; return; }
   let C = stkToks(STK.name); if (STKT.iss !== 'auto') C = C.filter((t) => t.c === STKT.iss); else if (!buy) C = C.filter((t) => stkAvail(t.c) >= amt - 1e-9);
-  if (!C.length) { el.innerHTML = `<span class="amb">${buy ? 'Pick an issuer.' : `No issuer has ${stkN(amt)} shares in this wallet. Pick one you hold.`}</span>`; return; }
+  if (!C.length) { el.innerHTML = `<span class="amb">${buy ? 'Pick an issuer.' : `No issuer has ${stkN(amt)} ${stkU()} in this wallet. Pick one you hold.`}</span>`; return; }
   const av = buy ? stkAvail() : stkAvail(C[0].c); if (av != null && amt > av + 1e-9 && (buy || STKT.iss !== 'auto')) { el.innerHTML = `<span class="red">More than this wallet has (${buy ? '$' + fx(av, 2) + ' USDC' : stkN(av) + ' ' + C[0].c}).</span>`; return; }
   el.innerHTML = '<span class="mu">Getting the best price…</span>';
   STKT.t = setTimeout(async () => {
@@ -17094,18 +17128,18 @@ function stkEst() {
     if (!ok.length) { el.innerHTML = '<span class="amb">No route for this size right now. Try a smaller amount.</span>'; return; }
     const best = ok.sort((a, b) => (buy ? a.px - b.px : b.px - a.px))[0];
     const limOk = !lim || (buy ? best.px <= lim : best.px >= lim);
-    el.innerHTML = `<div class="r"><span class="mu">${buy ? 'Est. shares' : 'Est. USDC'}</span><b class="mono">${buy ? stkN(best.sh) + ' ' + esc(best.t.c) + ' · ' + esc(best.t.iss) : '$' + fx(best.usd, 2)}</b></div>
+    el.innerHTML = `<div class="r"><span class="mu">${buy ? (stkIsCoin() ? 'Est. ' + esc(stkU()) : 'Est. shares') : 'Est. USDC'}</span><b class="mono">${buy ? stkN(best.sh) + ' ' + esc(best.t.c) + ' · ' + esc(best.t.iss) : '$' + fx(best.usd, 2)}</b></div>
       ${buy ? '' : `<div class="r"><span class="mu">Selling</span><span class="mono">${stkN(best.sh)} ${esc(best.t.c)} · ${esc(best.t.iss)}</span></div>`}
-      <div class="r"><span class="mu">Est. price</span><span class="mono">$${best.px.toFixed(2)}</span></div>
+      <div class="r"><span class="mu">Est. price</span><span class="mono">$${stkP(best.px)}</span></div>
       <div class="r"><span class="mu">Route</span><span>${esc(best.via || 'Jupiter')}</span></div>
       <div class="r"><span class="mu">At least</span><span class="mono">${buy ? stkN(best.min) + ' ' + esc(best.t.c) : '$' + fx(best.min, 2)}</span></div>
       <div class="r"><span class="mu">Liquidfi fee</span><span class="mono">${(SOL_FEE.bps / 100).toFixed(2)}%</span></div>
-      ${limOk ? '' : `<div class="amb" style="font-size:13px">Best price now is $${best.px.toFixed(2)}, ${buy ? 'above' : 'below'} your limit of $${lim.toFixed(2)}. Nothing would fill at your limit right now.</div>`}`;
+      ${limOk ? '' : `<div class="amb" style="font-size:13px">Best price now is $${stkP(best.px)}, ${buy ? 'above' : 'below'} your limit of $${stkP(lim)}. Nothing would fill at your limit right now.</div>`}`;
     STKT.pick = limOk ? { t: best.t, amt, lim, est: buy ? best.sh : best.usd } : null; $('#ktGo').disabled = !STKT.pick;
   }, 400);
 }
 async function stkGo(btn) {
-  const P = STKT.pick, d = SOLA[solSel]; if (!P || !d) return;
+  const P = STKT.pick, d = SOLA[solSel]; if (!P || !d) return; if (!stkVerOk('ktVer')) return;
   const buy = STKT.side === 'buy', usdc = solCoins(d).find((c) => c.mint === STK_USDC), tok = solCoins(d).find((c) => c.mint === P.t.mint), T = solTargets();
   const F = buy ? usdc : tok, To = buy ? T.find((x) => x.mint === P.t.mint) : T.find((x) => x.mint === STK_USDC);
   if (!F) return toast(buy ? 'No USDC in this wallet.' : `This wallet doesn't hold ${P.t.c}.`);
@@ -17113,7 +17147,7 @@ async function stkGo(btn) {
   let slip = 50; if (P.lim > 0 && P.est > 0) {   /* the limit is the price per share before Liquidfi's fee, which comes off the amount first */
     const minOut = (buy ? P.amt / P.lim : P.amt * P.lim) * (1 - SOL_FEE.bps / 1e4), room = 1 - minOut / (P.est * (1 - SOL_FEE.bps / 1e4));
     if (room <= 0) return toast('The price is right at your limit. Try again in a moment, or adjust the limit.'); slip = Math.max(1, Math.min(50, Math.floor(room * 1e4))); }
-  return solSwapCore(F, To, P.amt, btn, buy ? 'Review Buy Order' : 'Review Sell Order', `${buy ? 'Buy' : 'Sell'} ${P.t.c} · ${P.t.iss}`, { slip, mfq: skQ(P.t) });
+  return solSwapCore(F, To, P.amt, btn, buy ? 'Review Buy Order' : 'Review Sell Order', stkIsCoin() ? `${buy ? 'Buy' : 'Sell'} ${P.t.c}${stkCoin() && !stkCoin().ver ? ' · not verified' : ''}` : `${buy ? 'Buy' : 'Sell'} ${P.t.c} · ${P.t.iss}`, { slip, mfq: skQ(P.t) });
 }
 /* ---------- v2.50b Limit on stocks (Jeff: "Why not route like we already do with SOL? We need to be consistant." · "We still
    routing as before so it will still sweep the AMM's then post"): the same order types as Trade SOL. Limit takes everything shown at
@@ -17133,33 +17167,35 @@ function skBest(t) {   /* best bid / ask per share for this token: every venue r
   return { bid, ask, last: ls ? ls.px : 0, lastBuy: ls ? ls.buy : false, mid: bid && ask ? (bid + ask) / 2 : bid || ask || SOLSTK[t.mint] || 0 };
 }
 function skEqHtml(t) {
-  const B = skBest(t), c3 = (l, v, cl) => `<div><div class="mu" style="font-size:12.5px">${l}</div><b class="${cl}">${v > 0 ? v.toFixed(2) : '–'}</b></div>`;
+  const B = skBest(t), c3 = (l, v, cl) => `<div><div class="mu" style="font-size:12.5px">${l}</div><b class="${cl}">${v > 0 ? stkP(v) : '–'}</b></div>`;
   return B.bid || B.ask || B.last ? c3('Bid', B.bid, 'buy') + c3('Ask', B.ask, 'sell') + c3('Last', B.last, B.lastBuy ? 'buy' : 'sell') : '<div style="grid-column:1/-1">Loading market…</div>';
 }
-const stkModeSeg = (m) => `<div class="seg" id="ktMode"><button data-act="stkMode" data-v="mkt" class="${m === 'mkt' ? 'on' : ''}">Market</button><button data-act="stkMode" data-v="lim" class="${m === 'lim' ? 'on' : ''}">Limit</button><button data-act="stkMode" data-v="stop" class="${m === 'stop' ? 'on' : ''}">Stop</button></div>`;
+const stkModeSeg = (m) => stkIsCoin() ? `<div class="seg" id="ktMode"><button data-act="stkMode" data-v="mkt" class="${m === 'mkt' ? 'on' : ''}">Market</button><button data-act="stkMode" data-v="lim" class="${m === 'lim' ? 'on' : ''}">Limit</button></div>` : `<div class="seg" id="ktMode"><button data-act="stkMode" data-v="mkt" class="${m === 'mkt' ? 'on' : ''}">Market</button><button data-act="stkMode" data-v="lim" class="${m === 'lim' ? 'on' : ''}">Limit</button><button data-act="stkMode" data-v="stop" class="${m === 'stop' ? 'on' : ''}">Stop</button></div>`;
 const SK_NOTE = { lim: 'Takes Manifest’s book first, then everything else shown at or better than your price across Solana (each piece fill or kill), then posts the rest on Manifest at your price.', ioc: 'Takes Manifest’s book first, then everything else shown at or better than your price; the rest is cancelled. Nothing is posted.', fok: 'All of it now at or better than your price, or nothing trades.', post: 'Posts on Manifest at your price and never trades on arrival. If it would cross Manifest’s book it is rejected.' };
 function skLimSheet(side, c, px0, sh0) {
-  if (solNet() !== 'mainnet') return toast('Stock tokens trade on Solana Mainnet only.');
-  if (!usStockGate()) return;
+  if (solNet() !== 'mainnet') return toast('Trading here runs on Solana Mainnet only.');
+  if (!stkGate()) return;
   const W = solList(); if (!W.length) return toast('Add a Solana wallet first (Accounts → Add wallet).');
   if (!W.some((w) => w.addr === solSel)) solSel = W[0].addr;
   const T = stkToks(STK.name), buy = side === 'buy', tk = (c && T.find((t) => t.c === c)) || T.find((t) => STK.mfKey[t.mint] && STK.mfKey[t.mint] !== 'none') || T[0]; if (!tk) return;
   Object.assign(SKL, { side, c: tk.c, mfFree: null }); STKT.mode = 'lim'; STKT.side = side; pending = null;
-  sheet(`<div class="r"><h2 style="margin:0">${buy ? 'Buy' : 'Sell'} ${esc(STK.name)}</h2></div>
+  const CN = stkCoin();
+  sheet(`<div class="r"><h2 style="margin:0">${buy ? 'Buy' : 'Sell'} ${esc(stkTitle())}</h2></div>
     ${stkModeSeg('lim')}
     ${W.length > 1 ? `<label>Solana wallet<select id="kxW">${W.map((w) => `<option value="${esc(w.addr)}"${w.addr === solSel ? ' selected' : ''}>${esc(w.name)} · ${short(w.addr)}</option>`).join('')}</select></label>` : ''}
-    <span class="lbl">Token</span>
-    <div class="ustabs" id="kxTok">${T.map((t) => `<button data-act="skTok" data-v="${esc(t.c)}" class="${t.c === tk.c ? 'on' : ''}">${esc(t.c)} · ${esc(t.iss)}</button>`).join('')}</div>
+    <span class="lbl"${CN ? ' style="display:none"' : ''}>Token</span>
+    <div class="ustabs" id="kxTok"${CN ? ' style="display:none"' : ''}>${T.map((t) => `<button data-act="skTok" data-v="${esc(t.c)}" class="${t.c === tk.c ? 'on' : ''}">${esc(t.c)} · ${esc(t.iss)}</button>`).join('')}</div>
     <div class="eqline" id="eqLine" data-src="stk:${tk.mint}">${skEqHtml(tk)}</div>
     <label><span>Order type</span><select id="kxLt"><option value="lim">Limit</option><option value="post">Post-only</option><option value="ioc">Immediate or cancel (IOC)</option><option value="fok">Fill or kill (FOK)</option></select></label>
     <div class="mu" id="kxLtNote" style="font-size:13px"></div>
-    <label><span>Limit price (USDC per share)</span><input id="kxPx" inputmode="decimal" placeholder="0.00" value="${px0 || ''}"></label>
-    <label><span>Shares</span><input id="kxSh" inputmode="decimal" placeholder="0" value="${sh0 || ''}"></label>
+    <label><span>Limit price (USDC per ${CN ? esc(CN.c) : 'share'})</span><input id="kxPx" inputmode="decimal" placeholder="0.00" value="${px0 || ''}"></label>
+    <label><span>${CN ? esc(CN.c) : 'Shares'}</span><input id="kxSh" inputmode="decimal" placeholder="0" value="${sh0 || ''}"></label>
     <div class="mu" id="kxHave" style="font-size:13px"></div>
     <div class="g4"><button class="b-out sm" data-kxpct="25">25%</button><button class="b-out sm" data-kxpct="50">50%</button><button class="b-out sm" data-kxpct="75">75%</button><button class="b-out sm" data-kxpct="100">Max</button></div>
     <div class="card rows" id="kxEst" style="padding:4px 14px;font-size:15px"></div>
+    ${stkVerBox('kxVer')}
     <button class="b-light big" style="background:var(--${buy ? 'buy' : 'sell'});color:#0B0E13" id="kxGo" data-act="skReview">Review Limit ${buy ? 'Buy' : 'Sell'}</button>
-    <div class="mu" style="font-size:12px;line-height:1.4">Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.</div>`);
+    <div class="mu" style="font-size:12px;line-height:1.4">${CN ? `A coin you added (${esc(short(CN.mint))}). Liquidfi doesn't vet it. What can't fill now rests on Manifest only if this coin has a Manifest market; otherwise use IOC or FOK.` : `Tokenized stocks: not offered to US persons. Each token is issued by the company named next to it and tracks ${esc(STK.name)}; it is not the share itself.`}</div>`);
   const ls = $('#kxLt'); ls.value = SKL.lt in SK_NOTE ? SKL.lt : 'lim'; SKL.lt = ls.value; ls.onchange = () => { SKL.lt = ls.value; skLimPaint(); };
   $('#kxPx').oninput = skLimPaint; $('#kxSh').oninput = skLimPaint;
   const w = $('#kxW'); if (w) w.onchange = () => { solSel = w.value; stkFromPaint(); skMinePaint().catch(() => {}); skStopPaintCards().catch(() => {}); SKL.mfFree = null; skLimPaint(); skLimLoad(); };
@@ -17254,11 +17290,11 @@ async function skSweepRun(o, t, buy, sh, lim, capBps, onStep) {   /* plan → bu
 }
 async function skReview(btn) {
   const o = solOwn(solSel), d = SOLA[solSel]; if (!o) return toast("This wallet's key isn't on this phone."); if (!d) return toast('Still loading. Try again in a moment.');
-  if (solNet() !== 'mainnet') return toast('Stock tokens trade on Solana Mainnet only.'); if (!usStockGate()) return;
+  if (solNet() !== 'mainnet') return toast('Trading here runs on Solana Mainnet only.'); if (!stkGate()) return; if (!stkVerOk('kxVer')) return;
   const t = skTokOf(SKL.c); if (!t) return; const q = skQ(t), buy = SKL.side === 'buy', lt = SKL.lt;
   const sh = numIn(($('#kxSh') || {}).value), lim = numIn(($('#kxPx') || {}).value);
-  if (!(sh > 0)) return toast('Enter the number of shares.'); if (!(lim > 0)) return toast('Enter your limit price.');
-  const ref = skBest(t).mid; if (ref > 0 && Math.abs(lim / ref - 1) > 0.2) return toast(`That limit is more than 20% from the market (${ref.toFixed(2)}). Check the price.`);
+  if (!(sh > 0)) return toast(`Enter the number of ${stkU()}.`); if (!(lim > 0)) return toast('Enter your limit price.');
+  const ref = skBest(t).mid; if (ref > 0 && Math.abs(lim / ref - 1) > 0.2) return toast(`That limit is more than 20% from the market (${stkP(ref)}). Check the price.`);
   const usdc = skUsdc(d), held = skHeld(d, t), mf = ltPost(lt) && SKL.mfFree && SKL.mfFree.q === q ? SKL.mfFree : { quote: 0, base: 0 };
   if (buy && sh * lim > usdc + mf.quote + 1e-6) return toast(`That needs about $${m2(sh * lim)} USDC; you have $${m2(usdc)}${mf.quote >= 0.01 ? ' + $' + m2(mf.quote) + ' on Manifest' : ''}.`);
   if (!buy && sh > held + mf.base + 1e-9) return toast(`At most ${stkN(held + mf.base)} ${t.c}${mf.base >= 0.000001 ? ' (including ' + stkN(mf.base) + ' on Manifest)' : ''}.`);
@@ -17267,7 +17303,7 @@ async function skReview(btn) {
   try {
     let M = null, plan = [], fokQ = null; const needPost = ltPost(lt);
     if (needPost) { M = await mfLoad(q); const opp = (buy ? M.asks : M.bids).filter((x) => x.sz > 0), best = opp.length ? mfPxS(q, buy ? Math.min(...opp.map((x) => x.px)) : Math.max(...opp.map((x) => x.px))) : null;
-      if (lt === 'post' && best != null && (buy ? lim >= best : lim <= best)) { back(); return toast(`Post-only: ${lim} would trade against Manifest's ${buy ? 'offer' : 'bid'} at ${best.toFixed(2)}. Use Limit, or a ${buy ? 'lower' : 'higher'} price.`, 6000); } }
+      if (lt === 'post' && best != null && (buy ? lim >= best : lim <= best)) { back(); return toast(`Post-only: ${lim} would trade against Manifest's ${buy ? 'offer' : 'bid'} at ${stkP(best)}. Use Limit, or a ${buy ? 'lower' : 'higher'} price.`, 6000); } }
     const sweepMax = Math.min(sh, buy ? usdc / lim : held), kk = solK(t.mint);
     let mfT = null;   /* v2.50w: Manifest's book first, exact (the core works in tokens: shares ÷ k, price × k) */
     if (ltSweep(lt) && sweepMax * lim >= MNF_MIN_USD) { try { M = M || await mfLoad(q); const W = mfTakeWalk(M, buy, lim * kk, o.addr, { base: BigInt(Math.floor(sweepMax / kk * 10 ** M.bd)) }); if (W.quote >= MNF_MIN_USD) mfT = W; } catch (e) {} }
@@ -17277,9 +17313,9 @@ async function skReview(btn) {
       if (!(p > 0) || (buy ? p > lim : p < lim) || (buy && s2 < sh * 0.999)) { back(); return toast(`FOK: all ${stkN(sh)} ${t.c} can't fill at ${buy ? 'or under' : 'or over'} ${lim} right now (${p > 0 ? 'about ' + p.toFixed(2) : 'no price'}). Nothing sent.`, 6000); } }
     const take = plan.reduce((a, x) => a + x.sh, 0) + mfSh, rest = Math.max(0, sh - take);
     const items = [{ k: buy ? 'Buy' : 'Sell', v: `${stkN(sh)} ${t.c} · ${t.iss}`, hl: 1 }, { k: buy ? 'Limit (at most)' : 'Limit (at least)', v: `$${lim} per share` }, { k: 'Order type', v: ST_LT[lt] }];
-    if (lt === 'fok') items.push({ k: 'Take now', v: `all ${stkN(sh)} ${t.c} or nothing`, n: `quoted about ${skQpx(t, fokQ, buy).toFixed(2)} · Jupiter route` });
-    if (mfT) items.push({ k: '① Take now · Manifest', v: `${stkN(mfSh)} ${t.c}`, n: `${mfT.n} order${mfT.n > 1 ? 's' : ''} on Manifest's book, about $${(mfT.px / kk).toFixed(2)} · exact size or nothing` });
-    if (plan.length) items.push(...plan.map((x) => ({ k: `${mfT ? '② ' : ''}Take now`, v: `${stkN(x.sh)} ${t.c} · ${x.dx}`, n: `quoted about ${x.est.toFixed(2)} · fill or kill, capped at its quote` })));
+    if (lt === 'fok') items.push({ k: 'Take now', v: `all ${stkN(sh)} ${t.c} or nothing`, n: `quoted about ${stkP(skQpx(t, fokQ, buy))} · Jupiter route` });
+    if (mfT) items.push({ k: '① Take now · Manifest', v: `${stkN(mfSh)} ${t.c}`, n: `${mfT.n} order${mfT.n > 1 ? 's' : ''} on Manifest's book, about $${stkP(mfT.px / kk)} · exact size or nothing` });
+    if (plan.length) items.push(...plan.map((x) => ({ k: `${mfT ? '② ' : ''}Take now`, v: `${stkN(x.sh)} ${t.c} · ${x.dx}`, n: `quoted about ${stkP(x.est)} · fill or kill, capped at its quote` })));
     else if (mfT) {}
     else if (ltSweep(lt) && sweepMax * lim < MNF_MIN_USD) items.push({ k: 'Take now', v: 'nothing', n: `taking now spends wallet funds and this wallet has little ${buy ? 'USDC' : t.c} free; the order uses your Manifest balance` });
     else if (ltSweep(lt)) items.push({ k: 'Take now', v: 'nothing', n: `no venue shows a price ${buy ? 'at or under' : 'at or over'} ${lim} right now` });
@@ -17323,7 +17359,7 @@ async function skRun(o, t, buy, sh, lim, lt, capBps) {
   try { const d = await solLoad(o.addr, true), M = await mfLoad(q, true), P = await mfPostIxs(o, d, M, buy, rest / k, lim * k);
     const r = await solSendIxs(o, P.ixs);
     if (r.state === 'ok') { const T0 = mftOf(o.addr); T0.pend = { bid: buy ? 1 : 0, sol: +(rest / k).toFixed(9), px: +P.px.toFixed(6), q, t: Date.now(), sym: t.c }; T0.lt = T0.lt || {}; T0.lt[mfLtKey(q, buy, P.px)] = lt === 'post' ? 'post' : 'lim'; mftSave(); skUse(o.addr, q); if (STK.M) delete STK.M[t.mint]; }
-    posted = r.state === 'ok' ? `${stkN(rest)} ${t.c} posted on Manifest at ${(P.px / k).toFixed(2)}` : `posting ${stkN(rest)} ${t.c} on Manifest ${r.state === 'pending' ? 'not confirmed yet: check Your Manifest orders in a minute' : 'failed (' + (r.state === 'failed' ? solTxErr(r.err) : r.state) + '): nothing posted'}`;
+    posted = r.state === 'ok' ? `${stkN(rest)} ${t.c} posted on Manifest at ${stkP(P.px / k)}` : `posting ${stkN(rest)} ${t.c} on Manifest ${r.state === 'pending' ? 'not confirmed yet: check Your Manifest orders in a minute' : 'failed (' + (r.state === 'failed' ? solTxErr(r.err) : r.state) + '): nothing posted'}`;
   } catch (e) { const m = e.message || String(e); posted = `${stkN(rest)} ${t.c} not posted: ${/would cross|0x6\b|PostOnly/i.test(m) ? "Manifest's book moved through your price (post-only refused)" : m}`; }
   return lt === 'post' ? `Post-only: ${posted}.` : got > 1e-9 ? `Limit: took ${stkN(got)} ${t.c} now${note}; ${posted}.` : `Limit: ${posted}${note}.`;
 }
@@ -17500,8 +17536,8 @@ async function skMinePaint() {
   }
   if (cur !== 'stk') return;
   const PD = (mftOf(o.addr) || {}).pend, pt = PD && mfIsStk(PD.q) && T.find((t) => skQ(t) === PD.q), pend = pt && Date.now() - PD.t < 60000 && !rows.some((r) => r.q === PD.q && !!r.x.bid === !!PD.bid && Math.abs(r.x.px - PD.px) < 1e-6)
-    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)"><span><b class="${PD.bid ? 'grn' : 'red'}">${PD.bid ? 'Buy' : 'Sell'}</b> ${stkN(PD.sol * solK(pt.mint))} ${esc(pt.c)} @ <span class="mono">${(PD.px / solK(pt.mint)).toFixed(2)}</span><br><span class="mu" style="font-size:12.5px">Manifest · just placed · confirming…</span></span><span class="amb" style="font-size:13px">confirming</span></div>` : '';
-  el.innerHTML = pend + (rows.length || pend ? rows.map(({ t, q, x, k }) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)"><span><b class="${x.bid ? 'grn' : 'red'}">${x.bid ? 'Buy' : 'Sell'}</b> ${stkN(x.sz * k)} ${esc(t.c)} @ <span class="mono">${(x.px / k).toFixed(2)}</span><br><span class="mu" style="font-size:12.5px">Manifest · ${mfLtOf(o.addr, q, x) === 'post' ? 'post-only' : 'limit'} · #${x.seq}</span></span><span style="display:flex;gap:6px"><button class="b-out sm" data-act="skEdit" data-q="${q}" data-seq="${x.seq}">Edit</button><button class="b-redout sm" data-act="skCancel" data-q="${q}" data-seq="${x.seq}">Cancel</button></span></div>`).join('') : '<div class="mu" style="padding:8px 0">No open Manifest orders.</div>')
+    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)"><span><b class="${PD.bid ? 'grn' : 'red'}">${PD.bid ? 'Buy' : 'Sell'}</b> ${stkN(PD.sol * solK(pt.mint))} ${esc(pt.c)} @ <span class="mono">${stkP(PD.px / solK(pt.mint))}</span><br><span class="mu" style="font-size:12.5px">Manifest · just placed · confirming…</span></span><span class="amb" style="font-size:13px">confirming</span></div>` : '';
+  el.innerHTML = pend + (rows.length || pend ? rows.map(({ t, q, x, k }) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)"><span><b class="${x.bid ? 'grn' : 'red'}">${x.bid ? 'Buy' : 'Sell'}</b> ${stkN(x.sz * k)} ${esc(t.c)} @ <span class="mono">${stkP(x.px / k)}</span><br><span class="mu" style="font-size:12.5px">Manifest · ${mfLtOf(o.addr, q, x) === 'post' ? 'post-only' : 'limit'} · #${x.seq}</span></span><span style="display:flex;gap:6px"><button class="b-out sm" data-act="skEdit" data-q="${q}" data-seq="${x.seq}">Edit</button><button class="b-redout sm" data-act="skCancel" data-q="${q}" data-seq="${x.seq}">Cancel</button></span></div>`).join('') : '<div class="mu" style="padding:8px 0">No open Manifest orders.</div>')
     + free.map((f) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0"><span>Filled, on Manifest: <span class="mono">${[f.bS >= 0.000001 ? stkN(f.bS) + ' ' + esc(f.t.c) : '', f.qS >= 0.01 ? '$' + m2(f.qS) + ' USDC' : ''].filter(Boolean).join(' + ')}</span><br><span class="mu" style="font-size:12.5px">Part-fills wait here; they move to your wallet by themselves when the order fills (a leftover under $1 is cancelled) or you cancel</span></span><button class="b-acc sm" data-act="mfWalletMove" data-q="${f.q}">Move to wallet</button></div>`).join('');
 }
 async function skCancel(q, seq, btn) {
@@ -17517,14 +17553,15 @@ async function skCancel(q, seq, btn) {
 async function skEdit(q, seq) {
   const o = solOwn(solSel); let M, x; try { M = await mfLoad(q); x = o && mfMine(M, o.addr).find((y) => String(y.seq) === String(seq)); } catch (e) {}
   if (!x) { toast('That order is gone (filled or already cancelled).'); return skMinePaint(); }
-  const m = SOL_MINTS.mainnet[q.slice(4)], tk = { mint: q.slice(4), c: m.c, d: m.d, t22: m.t22 }, k = solK(tk.mint), lt = mfLtOf(solSel, q, x), d = SOLA[solSel], s = mfSeat(M, o.addr);
+  const m = SOL_MINTS.mainnet[q.slice(4)] || solMints()[q.slice(4)]; if (!m) return toast("That coin isn't on this phone's list any more.");
+  const tk = { mint: q.slice(4), c: m.c, d: m.d, t22: m.t22 }, k = solK(tk.mint), lt = mfLtOf(solSel, q, x), d = SOLA[solSel], s = mfSeat(M, o.addr);
   SKL.re = { seq: String(seq), q, bid: !!x.bid, lt }; pending = null;
   const avS = (d ? skHeld(d, tk) : 0) + (s ? Number(s.base) / 10 ** M.bd * k : 0) + (x.bid ? 0 : x.sz * k), avQ = (d ? skUsdc(d) : 0) + (s ? Number(s.quote) / 10 ** M.qd : 0) + (x.bid ? x.sz * x.px : 0);
   EDITP = { amt: '#seSh', px: '#sePx', needPx: !!x.bid, dp: 6, max: (p) => (x.bid ? (p > 0 ? avQ / p : 0) : avS) };
   sheet(`<h2>Change ${x.bid ? 'buy' : 'sell'} order</h2>
-    <div class="mu" style="font-size:13.5px">Now: ${x.bid ? 'buy' : 'sell'} ${stkN(x.sz * k)} ${esc(tk.c)} @ ${(x.px / k).toFixed(2)} · ${lt === 'post' ? 'post-only' : 'limit'} · Manifest</div>
+    <div class="mu" style="font-size:13.5px">Now: ${x.bid ? 'buy' : 'sell'} ${stkN(x.sz * k)} ${esc(tk.c)} @ ${stkP(x.px / k)} · ${lt === 'post' ? 'post-only' : 'limit'} · Manifest</div>
     <div class="eqline" id="eqLine" data-src="stk:${tk.mint}">${skEqHtml(tk)}</div>
-    <label class="fld"><span>Limit price (USDC per share)</span><input id="sePx" inputmode="decimal" value="${(x.px / k).toFixed(2)}"></label>
+    <label class="fld"><span>Limit price (USDC per ${stkIsCoin() ? esc(stkU()) : 'share'})</span><input id="sePx" inputmode="decimal" value="${x.px / k >= 1 ? (x.px / k).toFixed(2) : +(x.px / k).toPrecision(5)}"></label>
     <label class="fld"><span>Shares</span><input id="seSh" inputmode="decimal" value="${+(x.sz * k).toFixed(6)}"></label>
     ${editPctHtml(x.bid ? `$${fx(avQ, 2)} USDC` : `${stkN(avS)} ${esc(tk.c)}`)}
     <div class="mu" style="font-size:13.5px">One step: the old order is replaced by the new one in the same transaction, so it stays on the book the whole time. No Liquidfi fee. If the new price would trade right away, nothing changes.</div>
@@ -17540,7 +17577,7 @@ async function skReplace(btn) {
     if (!x) throw new Error('That order is gone (filled or already cancelled). Nothing was changed.');
     const other = (R.bid ? M.asks : M.bids).filter((y) => !mfMine(M, o.addr).some((z) => String(z.seq) === String(y.seq)));
     const best = other.length ? mfPxS(R.q, R.bid ? Math.min(...other.map((y) => y.px)) : Math.max(...other.map((y) => y.px))) : null;
-    if (best != null && (R.bid ? px >= best : px <= best)) throw new Error(`At ${px} it would trade right away (best ${R.bid ? 'offer' : 'bid'} on Manifest is ${best.toFixed(2)}). Your order was not changed. To trade now, cancel it and place a new order.`);
+    if (best != null && (R.bid ? px >= best : px <= best)) throw new Error(`At ${px} it would trade right away (best ${R.bid ? 'offer' : 'bid'} on Manifest is ${stkP(best)}). Your order was not changed. To trade now, cancel it and place a new order.`);
     if (Math.abs(sh - x.sz * k) < 1e-6 && Math.abs(px - x.px / k) < 0.005) { closeSheet(); return toast('Nothing to change.'); }
     const d = await solLoad(o.addr, true), P = await mfReplaceIxs(o, d, M, x, sh / k, Math.abs(px - x.px / k) < 0.005 ? x.px : px * k);
     mfCxMark(o.addr, M.q, [x.seq]);
@@ -17549,7 +17586,7 @@ async function skReplace(btn) {
       throw new Error(r.state === 'pending' ? 'Not confirmed yet: check Your Manifest orders in a minute.' : `Not changed: ${r.state === 'failed' ? (/0x6\b|PostOnly/i.test(JSON.stringify(r.err || '')) ? 'the new price would trade right away' : solTxErr(r.err)) : r.state}. Your order is as it was.`); }
     const T = mftOf(o.addr); T.lt = T.lt || {}; T.lt[mfLtKey(M.q, R.bid, P.px)] = R.lt; T.pend = { bid: R.bid ? 1 : 0, sol: +(sh / k).toFixed(9), px: +P.px.toFixed(6), q: M.q, t: Date.now(), sym }; mftSave();
     closeSheet(); delete SOLA[o.addr]; if (STK.M) delete STK.M[R.q.slice(4)]; mfAfterTx(o.addr); SKL.re = null;
-    toast(`Order changed: ${R.bid ? 'buy' : 'sell'} ${stkN(sh)} ${sym} @ ${(P.px / k).toFixed(2)}.`, 6000);
+    toast(`Order changed: ${R.bid ? 'buy' : 'sell'} ${stkN(sh)} ${sym} @ ${stkP(P.px / k)}.`, 6000);
     if (cur === 'stk') skMinePaint().catch(() => {});
   } catch (e) { toast(e.message || String(e), 9000); if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = 'Replace order'; } }
   finally { MF_BUSY--; }
@@ -18446,7 +18483,7 @@ const MF_Q = { USDC: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', USDT: 'Es9v
    screens convert to shares (solK) for what they show. */
 const mfIsStk = (q) => String(q || '').startsWith('STK:');
 const mfQn = (q) => (mfIsStk(q) ? 'USDC' : q);
-const mfSymQ = (q) => (mfIsStk(q) ? ((SOL_MINTS.mainnet[q.slice(4)] || {}).c || 'token') : 'SOL');
+const mfSymQ = (q) => (mfIsStk(q) ? ((SOL_MINTS.mainnet[q.slice(4)] || solMints()[q.slice(4)] || {}).c || 'token') : 'SOL');
 const mfKq = (q) => (mfIsStk(q) ? solK(q.slice(4)) : 1);   /* shares per token */
 const mfBase = (q, tok) => (mfIsStk(q) ? `${stkN(tok * mfKq(q))} ${mfSymQ(q)}` : `${solAmt(tok)} SOL`);   /* base amount in words (shares for stocks) */
 const mfPxS = (q, px) => (mfIsStk(q) ? px / mfKq(q) : px);   /* price per token → per share */
@@ -18460,7 +18497,7 @@ async function mfKeyFor(q) {
   MF_LOOKERR = '';
   if (!mfIsStk(q)) { if (MF_BUILTIN['mf:' + q]) return MF_BUILTIN['mf:' + q]; ST.mfKey = ST.mfKey || {}; if (ST.mfKey['mf:' + q]) return ST.mfKey['mf:' + q]; }
   const isStk = mfIsStk(q), base = isStk ? q.slice(4) : WSOL, quote = isStk ? STK_USDC : MF_Q[q];
-  if (isStk) { const t = SOL_MINTS.mainnet[base]; if (!t || !t.stock) return 'none'; }
+  const tB = isStk ? SOL_MINTS.mainnet[base] || solMints()[base] : null; if (isStk && !tB) return 'none';   /* v2.52a: a stock, or a coin you added */
   const kept = (S.mfKeys = S.mfKeys || {}), kk = base + ':' + quote;
   if (isStk && STK.mfKey[base]) return STK.mfKey[base];
   if (kept[kk] && Date.now() - kept[kk].at < 7 * 864e5) { if (isStk) STK.mfKey[base] = kept[kk].mk; return kept[kk].mk || 'none'; }
@@ -18468,7 +18505,7 @@ async function mfKeyFor(q) {
   try { const u = (S.stopUrl || DEFAULT_STOP_URL).replace(/\/+$/, '') + `/mf/market?base=${base}&quote=${quote}`;
     const r = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
     if (r.ok) { const j = await r.json(); return keep(j.market); } } catch (e) {}
-  const r2 = await getJ(`${JUP}/quote?inputMint=${base}&outputMint=${quote}&amount=${isStk ? 10 ** SOL_MINTS.mainnet[base].d : 100000000}&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);   /* the old way, last */
+  const r2 = await getJ(`${JUP}/quote?inputMint=${base}&outputMint=${quote}&amount=${isStk ? 10 ** tB.d : 100000000}&slippageBps=50&onlyDirectRoutes=true&dexes=Manifest`).catch(() => null);   /* the old way, last */
   const a = r2 && r2.routePlan && r2.routePlan[0] && r2.routePlan[0].swapInfo.ammKey; if (a) return keep(a);
   MF_LOOKERR = 'lookup'; return 'none';
 }
@@ -18478,7 +18515,7 @@ async function mfLoad(q = ST.q, fresh) {   /* fresh read of a pair's Manifest ma
   const r = await solRpc('getAccountInfo', [mk, { encoding: 'base64', commitment: 'confirmed', ...(fresh || mfFreshUntil > Date.now() ? { minContextSlot: 1 + (Date.now() % 997) } : {}) }]); const v = r && r.value; if (!v || !v.data) throw new Error("Couldn't read the Manifest market.");
   if (v.owner && v.owner !== MNF_PROG) throw new Error('That market is not a Manifest market. Stopped.');
   const M = mfFull(ub64(v.data[0]));
-  if (mfIsStk(q)) { const mint = q.slice(4), t = SOL_MINTS.mainnet[mint]; if (M.baseMint !== mint || M.quoteMint !== STK_USDC || M.bd !== t.d) throw new Error('Unexpected Manifest market layout. Stopped.');
+  if (mfIsStk(q)) { const mint = q.slice(4), t = SOL_MINTS.mainnet[mint] || solMints()[mint]; if (!t || M.baseMint !== mint || M.quoteMint !== STK_USDC || M.bd !== t.d) throw new Error('Unexpected Manifest market layout. Stopped.');
     M.sym = t.c; M.t22 = !!t.t22; MFT._mk = MFT._mk || {}; if (MFT._mk[mk] !== q) { MFT._mk[mk] = q; mftSave(); } }   /* remembered so history can name the stock */
   else { if (M.baseMint !== WSOL || M.quoteMint !== MF_Q[q]) throw new Error('Unexpected Manifest market layout. Stopped.'); M.sym = 'SOL'; }
   M.key = mk; M.q = q; M.qn = mfQn(q); return M;
@@ -21401,26 +21438,29 @@ async function solTaxRpc(method, params) {
     try { return await solRpc(method, params); }
     catch (e) { const m = String(e && e.message || '');
       if (/paused/i.test(m)) throw new Error("Solana history is paused on Liquidfi's server today (busy day). Try the tax files again tomorrow.");
-      if (/limit|cap/i.test(m) && /day|today/i.test(m)) throw new Error("This phone reached today's Solana reading limit. Try again tomorrow; it picks up the whole year again.");
-      if (i >= 4) throw e; await sleep([1500, 4000, 8000, 15000][i]); }
+      if (/allowance|limit|cap/i.test(m) && /day|today/i.test(m)) throw new Error("This phone reached today's Solana reading limit. Try again tomorrow; it picks up the whole year again.");
+      if (/not allowed/i.test(m) || i >= 4) throw e; await sleep([1500, 4000, 8000, 15000][i]); }
   }
 }
 async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
   const now = Date.now(), span = Math.max(1, now - t0), sigs = new Map();
   try { await jlTokens(); } catch (e) {}   // Jupiter Lend share-token mints, to spot Earn deposits
-  const accts = [addr];
-  for (const prog of [SOL_PROG.tok, SOL_PROG.tok22]) { try { const r = await solTaxRpc('getTokenAccountsByOwner', [addr, { programId: prog }, { encoding: 'jsonParsed', commitment: 'confirmed' }]); for (const x of (r && r.value) || []) accts.push(x.pubkey); } catch (e) {} }
+  const accts = [addr], amint = {}, jlM = new Set((JLT || []).map((j) => j.address)), pre = new Map();
+  for (const prog of [SOL_PROG.tok, SOL_PROG.tok22]) { try { const r = await solTaxRpc('getTokenAccountsByOwner', [addr, { programId: prog }, { encoding: 'jsonParsed', commitment: 'confirmed' }]); for (const x of (r && r.value) || []) { accts.push(x.pubkey); try { amint[x.pubkey] = x.account.data.parsed.info.mint; } catch (e) {} } } catch (e) {} }
+  /* v2.51u: a Jupiter Lend share account is read back to its start (only those), so a withdrawal this year can be split into
+     what was put in and the interest, even when the deposit was in an earlier year */
   for (let ai = 0; ai < accts.length; ai++) {
-    let before;
+    let before; const lendAcct = jlM.has(amint[accts[ai]]);
     for (let pn = 0; pn < 200; pn++) {
       const L = (await solTaxRpc('getSignaturesForAddress', [accts[ai], { limit: 1000, commitment: 'confirmed', ...(before ? { before } : {}) }])) || [];
       let old = false, tl = now;
-      for (const x of L) { tl = (x.blockTime || 0) * 1000; if (tl < t0) { old = true; break; } if (tl < t1 && !sigs.has(x.signature)) sigs.set(x.signature, { t: tl, err: !!x.err }); }
+      for (const x of L) { if (!x.blockTime) continue; tl = x.blockTime * 1000; if (tl < t0) { if (lendAcct) { if (!x.err) pre.set(x.signature, { t: tl, err: false, pre: true }); continue; } old = true; break; } if (tl < t1 && !sigs.has(x.signature)) sigs.set(x.signature, { t: tl, err: !!x.err }); }
       pg(0.25 * (ai + Math.min(1, (now - tl) / span)) / accts.length, `Reading ${short(addr)}: ${sigs.size} transactions found…`);
       if (old || L.length < 1000) break; before = L[L.length - 1].signature;
     }
   }
-  const list = [...sigs].map(([sig, v]) => ({ sig, ...v })).sort((a, b) => a.t - b.t), TX = new Array(list.length);
+  const list = [...pre, ...sigs].map(([sig, v]) => ({ sig, ...v })).sort((a, b) => a.t - b.t), TX = new Array(list.length); let miss = 0;
+  const pos = {};   // Jupiter Lend, by share mint: shares held and what was put in for them
   for (let i = 0; i < list.length; i += 4) {
     await Promise.all(list.slice(i, i + 4).map(async (x, j) => { TX[i + j] = await solTaxRpc('getTransaction', [x.sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]); }));
     pg(0.25 + 0.75 * Math.min(1, (i + 4) / list.length), `Reading ${short(addr)}: ${Math.min(i + 4, list.length)} of ${list.length} transactions…`);
@@ -21429,14 +21469,15 @@ async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
   const USDM = ['EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'];
   const nmOf = (mint) => (mint === 'SOL' ? 'SOL' : solCoinNm(mint)), seat = {}, EPS = 1e-9;
   for (let i = 0; i < list.length; i++) {
-    const t = TX[i], x = list[i]; if (!t || !t.meta) continue;
+    const t = TX[i], x = list[i]; if (!t || !t.meta) { if (!x.pre) miss++; continue; }
     const m = t.meta, msg = (t.transaction || {}).message || {}, K = (msg.accountKeys || []).map((k) => (typeof k === 'string' ? k : k.pubkey));
     const ai = K.indexOf(addr), payer = K[0] === addr, fee = payer ? (m.fee || 0) / 1e9 : 0, base = { t: x.t || (t.blockTime || 0) * 1000, hash: x.sig };
     let feeUsed = false; const push = (r) => { if (fee && !feeUsed) { r.fa = n7(fee); r.fk = 'SOL'; feeUsed = true; } rows.push(r); };
-    if (m.err) { if (fee) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee (transaction failed)' }); continue; }
+    if (m.err) { if (fee && !x.pre) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee (transaction failed)' }); continue; }
     let sol = ai >= 0 ? ((m.postBalances || [])[ai] - (m.preBalances || [])[ai]) / 1e9 + fee : 0;
     const tk = {}; const add = (L, sg) => { for (const b of L || []) if (b.owner === addr) tk[b.mint] = (tk[b.mint] || 0) + sg * (+(b.uiTokenAmount || {}).uiAmountString || 0); };
     add(m.postTokenBalances, 1); add(m.preTokenBalances, -1);
+    if (tk[WSOL]) { sol += tk[WSOL]; delete tk[WSOL]; }   // wrapped SOL is SOL
     const prs = [...(msg.instructions || []).map((y) => y.programId), ...(m.innerInstructions || []).flatMap((y) => y.instructions || []).map((y) => y.programId)];
     // Liquidfi's fee inside a trade or Earn deposit: what the fee wallet gained in this transaction
     const lf = []; if (payer && SOL_FEE.owner && SOL_FEE.owner !== addr && !own(SOL_FEE.owner)) {
@@ -21448,11 +21489,18 @@ async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
     if (ch.some((c) => c.mint !== 'SOL')) ch = ch.filter((c) => c.mint !== 'SOL' || Math.abs(c.v) > 0.0025);   // token-account rent next to a token move: a refundable deposit, not a trade
     const out = ch.filter((c) => c.v < 0), inn = ch.filter((c) => c.v > 0), amt = (c) => n7(Math.abs(c.v));
     const isJl = (c) => typeof solJl === 'function' && solJl(c.mint);
+    const lendDep = out.length && inn.length && inn.some(isJl) && !out.some(isJl), lendWd = out.length && inn.length && out.some(isJl) && !inn.some(isJl);
+    let wdSplit = null;
+    if (lendDep) { const sh = inn.find(isJl), u = out.reduce((a, c) => a + Math.abs(c.v), 0), P = pos[sh.mint] || (pos[sh.mint] = { sh: 0, cost: 0 }); P.sh += sh.v; P.cost += u; }
+    else if (lendWd) { const sh = out.find(isJl), s = Math.abs(sh.v), P = pos[sh.mint], A = inn.reduce((a, c) => a + c.v, 0);
+      if (P && P.sh > 1e-12) { const part = Math.min(1, s / P.sh), prin = P.cost * part; P.sh = Math.max(0, P.sh - s); P.cost = Math.max(0, P.cost - prin); wdSplit = { prin: Math.min(prin, A), int: A - prin }; } }
+    if (x.pre) continue;   // an earlier year's lending move: only counted toward what was put in
     const lfRows = () => { for (const f of lf) rows.push({ ...base, sa: n7(f.v), sc: nmOf(f.mint), label: 'cost', desc: 'Liquidfi fee' }); };   // after the trade line, so the trade keeps the plain hash
     if (prs.includes(MNF_PROG) && payer) {   // Manifest: money onto / off the order book
       const mk = (((msg.instructions || []).find((y) => y.programId === MNF_PROG && (y.accounts || []).length > 1) || {}).accounts || [])[1] || 'mf';
       const S2 = seat[mk] || (seat[mk] = { b: 0, q: 0, bm: null, qm: null });
-      for (const c of ch) { if (USDM.includes(c.mint)) { S2.q -= c.v; S2.qm = c.mint; } else { S2.b -= c.v; S2.bm = c.mint; } }
+      const stk = ch.some((c) => c.mint !== 'SOL' && !USDM.includes(c.mint));   // a stock market: SOL changes here are only account rent
+      for (const c of ch) { if (USDM.includes(c.mint)) { S2.q -= c.v; S2.qm = c.mint; } else if (!(stk && c.mint === 'SOL')) { S2.b -= c.v; S2.bm = c.mint; } }
       const bTol = S2.bm === 'SOL' ? 0.003 : 1e-6;
       if (S2.b > bTol && S2.q < -0.005) { push({ ...base, sa: n7(S2.b), sc: nmOf(S2.bm), ra: n7(-S2.q), rc: nmOf(S2.qm), desc: 'Order filled on Manifest (dated when the money came back to the wallet)' }); S2.b = 0; S2.q = 0; }
       else if (S2.b < -bTol && S2.q > 0.005) { push({ ...base, sa: n7(S2.q), sc: nmOf(S2.qm), ra: n7(-S2.b), rc: nmOf(S2.bm), desc: 'Order filled on Manifest (dated when the money came back to the wallet)' }); S2.b = 0; S2.q = 0; }
@@ -21461,7 +21509,13 @@ async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
       continue;
     }
     if (out.length && inn.length && inn.some(isJl) && !out.some(isJl)) { for (const c of out) push({ ...base, sa: amt(c), sc: nmOf(c.mint), label: 'liquidity in', desc: 'Earn: lent on Jupiter Lend' }); }
-    else if (out.length && inn.length && out.some(isJl) && !inn.some(isJl)) { for (const c of inn) push({ ...base, ra: amt(c), rc: nmOf(c.mint), label: 'liquidity out', desc: 'Earn: withdrew from Jupiter Lend' }); }
+    else if (out.length && inn.length && out.some(isJl) && !inn.some(isJl)) {
+      const c = inn[0], nm = nmOf(c.mint);
+      if (wdSplit && inn.length === 1) {
+        push({ ...base, ra: n7(wdSplit.prin), rc: nm, label: 'liquidity out', desc: 'Earn: withdrew from Jupiter Lend (what you put in)' });
+        if (wdSplit.int > 1e-9) push({ ...base, ra: n7(wdSplit.int), rc: nm, label: 'lending interest', desc: 'Earn: interest from Jupiter Lend' });
+      } else for (const y of inn) push({ ...base, ra: amt(y), rc: nmOf(y.mint), label: 'liquidity out', desc: "Earn: withdrew from Jupiter Lend (includes any interest; the deposit wasn't found)" });
+    }
     else if (out.length && inn.length) {
       const ven = typeof solVen === 'function' ? solVen(m) : '', d = 'Swap' + (ven ? ' · ' + ven : '');
       push({ ...base, sa: amt(out[0]), sc: nmOf(out[0].mint), ra: amt(inn[0]), rc: nmOf(inn[0].mint), desc: d });
@@ -21483,6 +21537,7 @@ async function taxSolana(addr, t0, t1, mine, rows, pg = () => {}) {
     lfRows();
     if (fee && !feeUsed) rows.push({ ...base, sa: n7(fee), sc: 'SOL', label: 'cost', desc: 'Network fee' });
   }
+  if (miss) TAX.warn = (TAX.warn || '') + ` ${miss} Solana transaction${miss > 1 ? 's' : ''} couldn't be read from ${short(addr)} (try again for a complete file).`;
   pg(1);
 }
 async function xrpUsdHours(t0, t1, pg = () => {}, prod = 'XRP-USD') {   // Coinbase hourly closes (XRP-USD, or SOL-USD for Solana), keyed by hour
@@ -21518,7 +21573,7 @@ function stmtMake(rows, year, pick) {
     const x = FD[k] || (FD[k] = { t: Date.parse(day + 'T23:59:59Z'), w: r.w, cur, amt: 0, usd: 0, hasUsd: true, n: 0 }); x.amt += +r.sa || 0; x.n++; if (r.usd === '' || r.usd == null) x.hasUsd = false; else x.usd += +r.usd; }
   for (const r of rows) {
     if (isTrade(r) || used.has(r) || isNf(r)) continue;
-    const type = r.label === 'liquidity in' ? 'Pool deposit' : r.label === 'liquidity out' ? 'Pool withdrawal' : r.label === 'cost' ? 'Fee' : +r.ra > 0 && !(+r.sa > 0) ? 'Received' : 'Sent';
+    const type = r.label === 'liquidity in' ? (/Jupiter Lend/.test(r.desc || '') ? 'Lending deposit' : 'Pool deposit') : r.label === 'liquidity out' ? (/Jupiter Lend/.test(r.desc || '') ? 'Lending withdrawal' : 'Pool withdrawal') : r.label === 'lending interest' ? 'Interest' : r.label === 'cost' ? 'Fee' : +r.ra > 0 && !(+r.sa > 0) ? 'Received' : 'Sent';
     const qty = +r.ra > 0 && type !== 'Fee' && type !== 'Pool deposit' && type !== 'Sent' ? r.ra : r.sa, cur = qty === r.ra ? r.rc : r.sc;
     O.push([ts(r.t), type, n(qty), cur, r.fa || '', r.fa ? r.fk : '', r.usd, r.desc || '', short(r.w), r.hash || '']);
   }
@@ -21541,7 +21596,7 @@ async function taxMake() {
   const stl = by('x'), xrw = by('r'), sow = by('s'), mine = new Set(pick), rows = [];
   if (TAX.busy) return;
   $('#taxGo').disabled = true; $('#taxOut').innerHTML = ''; TAX.file = null; TAX.sfile = null;
-  TAX.busy = true; TAX.pct = 0; TAX.at = Date.now(); TAX.tapUntil = 0; taxWake();
+  TAX.busy = true; TAX.warn = ''; TAX.pct = 0; TAX.at = Date.now(); TAX.tapUntil = 0; taxWake();
   TAX.own = new Set([...OWN().map((o) => o.addr), ...xrList().filter((w) => w.own).map((w) => w.addr), ...solList().map((w) => w.addr)]);   // snapshot: still right if the wallet locks
   const nW = stl.length + xrw.length + sow.length, RD = 0.8; let wi = 0; taxProg(0, 'Starting…');
   try {
@@ -21572,10 +21627,10 @@ async function taxMake() {
     TAX.name = `liquidfi-taxes-${year}.csv`; TAX.file = new Blob([csv.replace(/\u2026/g, '...').replace(/\u00b7/g, '-').replace(/[^\x00-\x7e]/g, '?')], { type: 'text/csv' });   // plain ASCII: Excel on Windows garbles UTF-8 symbols
     const noUsd = rows.filter((r) => !r.usd).length;
     taxProg(1); if (cur !== 'set') { MUNDO = null; TAX.tapUntil = Date.now() + 10000; toast(`Tax files for ${year} are ready. Tap here to open them.`, 10000); }
-    taxSt(`<span class="grn">Ready: ${rows.length} lines for ${year}.</span>${noUsd ? ` ${noUsd} without a dollar value (tokens with no market); your tax tool can price them.` : ''}`);
+    taxSt(`<span class="grn">Ready: ${rows.length} lines for ${year}.</span>${noUsd ? ` ${noUsd} without a dollar value (tokens with no market); your tax tool can price them.` : ''}${TAX.warn ? `<span class="amb">${esc(TAX.warn)}</span>` : ''}`);
     $('#taxOut').innerHTML = `<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px"><b>Tax software file</b> <span class="mu" style="font-size:13px">Koinly format · every line</span></div><div class="g2"><button class="b-light" data-act="taxShare">Share</button><button class="b-out" data-act="taxSave">Save to phone</button></div>
       <div style="font-size:15px;margin-top:6px"><b>Statement</b> <span class="mu" style="font-size:13px">broker style · ${SM.trades} buys and sells, totals by asset</span></div><div class="g2"><button class="b-light" data-act="taxShare" data-f="s">Share</button><button class="b-out" data-act="taxSave" data-f="s">Save to phone</button></div></div>`;
-  } catch (e) { const b = $('#taxBar'); if (b) b.innerHTML = ''; taxSt(`<span class="red">${esc(niceErr(e))}</span> Try again in a minute.`); if (cur !== 'set') toast('Tax files stopped with an error. Open Settings to try again.', 6000); }
+  } catch (e) { const b = $('#taxBar'); if (b) b.innerHTML = ''; { const em = niceErr(e); taxSt(`<span class="red">${esc(em)}</span>${/tomorrow/i.test(em) ? '' : ' Try again in a minute.'}`); } if (cur !== 'set') toast('Tax files stopped with an error. Open Settings to try again.', 6000); }
   TAX.busy = false; try { if (TAX.wl) TAX.wl.release(); } catch (e) {} TAX.wl = null; bumpIdle();
   $('#taxGo').disabled = false;
 }
@@ -23828,6 +23883,8 @@ async function drawTrade() {
   { const p = TP(), nB = kName(p.b), nQ = kName(p.q); $('#tPair').textContent = `${nB}/${nQ} ▾`; $('#tSideB').textContent = 'Buy'; $('#tSideS').textContent = 'Sell'; $('#tAmtL').textContent = `Amount (${nB})`; $('#tPxL').textContent = `Limit price (${nQ} per ${nB})`;
     if (!stopPairOK() && T.mode === 'stop') T.mode = 'mkt';
     const sb = $('#tMode [data-v=stop]'); if (sb) sb.style.display = stopPairOK() ? '' : 'none';   /* no Stop button on pairs it can't run on (e.g. against XLM) */ feedOpts(); $('#tStopOff').style.display = 'none'; tStream(); tBalPaint(ACC[tradeAddr]); { const cs = vSym('cb', kName(p.b), kName(p.q)); chShow('trade', cs ? cs.id : null); } }
+  { const p = TP(), un = [p.b, p.q].filter((k) => !stKnownK(k)), w = $('#tWarn'), key = un.join(',');   /* v2.52a: a token not on Liquidfi's list: warning + confirm, no stops */
+    if (w && w.dataset.k !== key) { w.dataset.k = key; w.innerHTML = un.length ? `<div class="note red" style="font-size:13.5px">${un.map((k) => esc(kName(k))).join(' and ')} ${un.length > 1 ? "aren't" : "isn't"} on Liquidfi's list (issuer ${un.map((k) => esc(short(k.split(':')[1] || ''))).join(', ')}). Fakes copy real names: check the issuer on the token's own website.</div><label style="flex-direction:row;align-items:flex-start;gap:10px;font-size:13.5px" class="red"><input type="checkbox" id="tVer" style="width:20px;height:20px;flex:none;margin-top:1px">I checked the issuer. Let me trade it.</label><div class="mu" style="font-size:12.5px">Market and limit orders on Stellar's order book. Stops aren't offered for tokens you add.</div>` : ''; w.style.display = un.length ? 'flex' : 'none'; } }
   $$('#tMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === T.mode));
   $$('#tSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === T.side));
   $('#tPxW').style.display = T.mode === 'lim' ? '' : 'none'; $('#tMktNote').style.display = T.mode === 'mkt' ? '' : 'none'; $('#tStopW').style.display = T.mode === 'stop' ? 'flex' : 'none';
@@ -23872,7 +23929,8 @@ function tBalPaint(a) {   // Available on the current pair: spendable base + quo
 const uKey = () => NS().usdc.code + ':' + NS().usdc.issuer;
 const TP = () => { const p = NS().tPair; return p && p.b && p.q && p.b !== p.q ? p : { b: 'XLM', q: uKey() }; };
 const isDefPair = () => { const p = TP(); return p.b === 'XLM' && p.q === uKey(); };
-const stopPairOK = () => { const p = TP(); return p.q !== 'XLM' && p.b !== p.q; };   // stops: any Stellar coin against USDC (or another non-XLM quote)
+const stKnownK = (k) => k === 'XLM' || k === uKey() || [...(KNOWN[S.net] || []), ...(S.net === 'public' ? ST_WRAP : []), ...(NS().extraKnown || []).filter((t) => !t.user)].some((t) => t.code + ':' + t.issuer === k);   /* the built-in list, wrapped coins, and tokens verified on their website (Assets) */
+const stopPairOK = () => { const p = TP(); return p.q !== 'XLM' && p.b !== p.q && stKnownK(p.b) && stKnownK(p.q); };   /* v2.52a: no stops on tokens you add */   // stops: any Stellar coin against USDC (or another non-XLM quote)
 const stopMid = () => (isDefPair() ? mid() : tMid());
 // exchange prices (Coinbase, Kraken, Binance) are XLM in US dollars: only comparable when the pair is XLM against a dollar coin
 const stopExOK = () => { const p = TP(); return p.b === 'XLM' && STABLE_SYMS.includes(kName(p.q)); };
@@ -23913,10 +23971,15 @@ function ssBase() {
   pair('EURC', 'USDC', 'st', 'Stellar DEX', 1); pair('PYUSD', 'USDC', 'st', 'Stellar DEX', 1);
   pair('XRP', 'RLUSD', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('XRP', 'USDC', 'xr', 'XRP Ledger DEX', 1, ['ripple']); pair('RLUSD', 'USDC', 'xr', 'XRP Ledger DEX', 1, ['ripple']);   /* v2.51a: tradeable from the pair picker (its tab button is gone) */
   pair('SOL', 'USDC', 'so', 'Solana · Jupiter', 1, ['solana']); pair('SOL', 'USDT', 'so', 'Solana · Jupiter', 1, ['solana']);
-  for (const c of ['JUP', 'JTO']) pair(c, 'USDC', 'so', 'Solana · Jupiter', 0);
-  pair('cbBTC', 'USDC', 'so', 'Solana · Jupiter · Bitcoin on Solana', 0, ['bitcoin', 'coinbase']);   /* v2.49v */   /* v2.49t: PYTH dropped (Jeff: "Toss it") */
+  for (const c of ['JUP', 'JTO']) pair(c, 'USDC', 'so', 'Solana · Jupiter', 1);   /* v2.52a: tradeable (they open as coins) */
+  pair('cbBTC', 'USDC', 'so', 'Solana · Jupiter · Bitcoin on Solana', 1, ['bitcoin', 'coinbase']);
+  /* v2.52a: coins you added, on each network */
+  if (solNet() === 'mainnet') for (const [mint, m] of Object.entries(solAdded())) L.push({ id: 'coin:' + mint, t: 'coin', key: mint, name: m.c, sym: '', sub: `${m.ver ? '' : 'Not verified · '}Solana · added by you · ${short(mint)}`, words: [m.c, m.nm || '', mint], trade: 1, ico: m.c, user: 1 });
+  for (const c of xtUserCoins()) L.push({ id: 'xrc:' + c.k, t: 'xrc', key: c.k, name: 'XRP/' + c.tok, sym: '', sub: `${c.ver ? '' : 'Not verified · '}XRP Ledger · added by you · ${short(c.iss)}`, words: [c.tok, 'XRP' + c.tok, c.iss], trade: 1, ico: c.tok, user: 1 });
+  for (const t of (NS().extraKnown || []).filter((t) => t.user)) L.push({ id: 'stc:' + t.code + ':' + t.issuer, t: 'stc', key: t.code + ':' + t.issuer, name: t.code + '/XLM', sym: '', sub: `${t.ver ? '' : 'Not verified · '}Stellar · added by you · ${short(t.issuer)}`, words: [t.code, t.code + 'XLM', t.issuer], trade: 1, ico: t.code, user: 1 });   /* v2.49v */   /* v2.49t: PYTH dropped (Jeff: "Toss it") */
   /* v2.49s (Jeff: "We dont need all the coins from CB ... all we want is the top coins"): a fixed list of the top coins, view only in Markets */
-  for (const [c, nm] of [['BTC', 'bitcoin'], ['ETH', 'ethereum'], ['XRP', 'ripple'], ['SOL', 'solana'], ['XLM', 'stellar'], ['DOGE', 'dogecoin'], ['ADA', 'cardano'], ['LINK', 'chainlink'], ['AVAX', 'avalanche'], ['LTC', 'litecoin']]) pair(c, 'USD', 'cx', 'Coinbase · Kraken · Binance', 0, [nm]);
+  for (const [c, nm] of [['BTC', 'bitcoin'], ['ETH', 'ethereum'], ['XRP', 'ripple'], ['SOL', 'solana'], ['XLM', 'stellar'], ['DOGE', 'dogecoin'], ['ADA', 'cardano'], ['LINK', 'chainlink'], ['AVAX', 'avalanche'], ['LTC', 'litecoin'], ['ZEC', 'zcash']]) pair(c, 'USD', 'cx', 'Coinbase · Kraken · Binance', 0, [nm]);
+  pair('XMR', 'USD', 'cx', 'Kraken (Coinbase and Binance don\'t list it)', 0, ['monero']);   /* v2.51w (Jeff: "Xmr we need to add. Zec too") */
   return L;
 }
 function ssFind(q) {
@@ -23928,7 +23991,7 @@ function ssFind(q) {
 function symSearch(mode) {
   SS.mode = mode; pending = null;
   sheet(`<h2>${mode === 'add' ? 'Add a symbol' : 'Pick a market'}</h2>
-    <input id="ssQ" placeholder="Search: XLM, SOL, XRP, SpaceX, Anthropic…" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-size:17px">
+    <input id="ssQ" placeholder="Search or paste a coin address" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:17px">
     <div id="ssR" style="display:flex;flex-direction:column"></div>
     ${mode === 'trade' && cur === 'trade' ? '<button class="b-out sm" data-act="tPairAny" style="align-self:flex-start">Any Stellar pair ›</button>' : ''}
     <button class="b-out" data-act="closeSheet">Cancel</button>`);
@@ -23936,19 +23999,85 @@ function symSearch(mode) {
   setTimeout(() => { const e = $('#ssQ'); if (e) e.focus(); }, 50);
   ssPaint();
 }
+/* v2.52a (Jeff: "Make it user can add a coin on their own too"): paste a coin's address in the search box: a Solana mint, an XRP
+   Ledger issuer (r…) or a Stellar CODE:G… → its details and "Add". Unverified coins can be added, with a red warning. */
+function ssAddrKind(q) {
+  const t = String(q || '').trim(); if (!t || /\s/.test(t)) return null;
+  const st = t.match(/^([A-Za-z0-9]{1,12})[:\-](G[A-Z2-7]{55})$/); if (st) return { k: 'st', code: st[1], iss: st[2] };
+  if (/^G[A-Z2-7]{55}$/.test(t)) return { k: 'sti', iss: t };
+  try { if (/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(t) && xrpl.isValidClassicAddress(t)) return { k: 'xr', iss: t }; } catch (e) {}
+  if (solAddrOk(t)) return { k: 'so', mint: t };
+  return null;
+}
+async function ssLookup(A) {
+  const seq = (SS.lq = (SS.lq || 0) + 1), el = () => (SS.lq === seq ? $('#ssR') : null), out = [];
+  try {
+    if (A.k === 'so') {
+      if (solNet() !== 'mainnet') throw new Error('Adding Solana coins works on Mainnet.');
+      if ([STK_USDC, WSOL, (SJA.USDT || [])[0]].includes(A.mint)) throw new Error('That is SOL or a dollar coin: trade it on Trade SOL (SOL/USDC or SOL/USDT).');
+      const B = SOL_MINTS.mainnet[A.mint]; if (B && B.stock) { out.push({ t: 'stk', key: B.stock, name: B.stock, sub: 'Already on Liquidfi · Solana stock', ico: B.c }); }
+      else if (B || solAdded()[A.mint]) { const m = B || solAdded()[A.mint]; out.push({ t: 'coin', key: A.mint, name: m.c, sub: B ? 'Already on Liquidfi · Solana' : 'Added by you · Solana', ico: m.c }); }
+      else { const j = await fetch('https://lite-api.jup.ag/tokens/v2/search?query=' + A.mint).then((r) => r.json()); const x = Array.isArray(j) ? j.find((t) => t.id === A.mint) : null;
+        if (!x) throw new Error("Jupiter doesn't know this coin, so it can't be priced or traded here.");
+        const sym = String(x.symbol || '').slice(0, 12).replace(/[^\w.$-]/g, '') || short(A.mint), ver = x.isVerified === true, stock = solStockLike(x) ? String(x.name || sym).replace(/\s*xStock$/i, '').slice(0, 30) : null;
+        const clash = Object.values({ ...SOL_MINTS.mainnet, ...solAdded() }).some((m) => m.c.toLowerCase() === sym.toLowerCase());
+        out.push({ t: 'addso', key: A.mint, name: sym, ico: sym, add: { c: sym, d: +x.decimals || 0, t22: String(x.tokenProgram || '').startsWith('Tokenz') ? 1 : 0, nm: String(x.name || '').slice(0, 40), ver: ver ? 1 : 0, ...(stock ? { stock } : {}) },
+          sub: `${ver ? '✓ verified by Jupiter' : 'NOT verified'} · ${String(x.name || '').slice(0, 30)} · liquidity about $${fx(+x.liquidity || 0, 0)}`, warn: [!ver ? `${sym} isn't verified and could be a fake of a real coin.` : '', clash ? `Another coin is already called ${sym}: check the address on the coin's own website.` : '', (+x.liquidity || 0) < 50000 ? 'Low liquidity: it may be hard to sell.' : '', stock ? 'Looks like a tokenized stock: not offered to US persons.' : ''].filter(Boolean) }); }
+    } else if (A.k === 'xr') {
+      const g = await xr('gateway_balances', { account: A.iss, ledger_index: 'validated' }), ob = (g && g.obligations) || {};
+      const cs = Object.keys(ob).slice(0, 12); if (!cs.length) throw new Error("That XRP Ledger address hasn't issued any tokens.");
+      let dom = ''; try { const a = (await xr('account_info', { account: A.iss, ledger_index: 'validated' })).account_data; dom = a && a.Domain ? new TextDecoder().decode(new Uint8Array(a.Domain.match(/../g).map((h) => parseInt(h, 16)))) : ''; } catch (e) {}
+      let toml = ''; if (dom && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(dom)) { try { toml = await (await fetch(`https://${dom}/.well-known/xrp-ledger.toml`)).text(); } catch (e) {} }
+      for (const c2 of cs) { const nm = xrCur(c2), B = xrCoins().find((c) => c.cur === c2 && c.iss === A.iss), ver = !!toml && toml.split(/\[\[(?:TOKENS|CURRENCIES)\]\]/).slice(1).some((b) => b.includes(A.iss) && (b.toUpperCase().includes('"' + nm.toUpperCase() + '"') || b.toUpperCase().includes('"' + c2 + '"')));
+        out.push(B ? { t: 'xrb', key: B.k, name: 'XRP/' + B.tok, sub: 'Already on Liquidfi · XRP Ledger', ico: B.tok }
+          : { t: 'addxr', key: xtUserK(c2, A.iss), name: 'XRP/' + nm, ico: nm, add: { cur: c2, iss: A.iss, tok: nm, ver: ver ? 1 : 0 }, sub: `${ver ? '✓ listed on ' + dom : 'NOT verified' + (dom ? ' (not listed on ' + dom + ')' : ' (no website)')} · ${fx(+ob[c2] || 0, 0)} issued`, warn: ver ? [] : [`${nm} isn't verified and could be a fake of a real token.`] }); }
+    } else if (A.k === 'st' || A.k === 'sti') {
+      const j = await H(`/assets?asset_issuer=${A.iss}${A.k === 'st' ? '&asset_code=' + encodeURIComponent(A.code) : ''}&limit=12`), R2 = ((j._embedded || {}).records || []);
+      if (!R2.length) throw new Error("No Stellar token with that issuer" + (A.k === 'st' ? ' and code' : '') + '.');
+      for (const a of R2) { const k = a.asset_code + ':' + a.asset_issuer, kn = stKnownK(k);
+        out.push(kn ? { t: 'stb', key: k, name: a.asset_code + '/XLM', sub: 'Already on Liquidfi · Stellar', ico: a.asset_code }
+          : { t: 'addst', key: k, name: a.asset_code + '/XLM', ico: a.asset_code, add: { code: a.asset_code, issuer: a.asset_issuer, user: 1, ver: 0 }, sub: `NOT verified · Stellar · ${short(a.asset_issuer)} · ${fx(+(a.accounts || {}).authorized || +a.num_accounts || 0, 0)} holders`, warn: [`${a.asset_code} isn't on Liquidfi's list and could be a fake of a real token.`] }); }
+    }
+  } catch (e) { const x = el(); if (x) x.innerHTML = `<div class="note amb">${esc(e.message || String(e))}</div>`; return; }
+  const x = el(); if (!x) return; SS.list = [];
+  x.innerHTML = out.map((r) => { const i = SS.list.push(r) - 1;
+    return `<div class="card" style="gap:6px;margin:6px 0"><div class="r"><span style="display:flex;align-items:center;gap:8px">${cic(r.ico)}<b>${esc(r.name)}</b></span>${r.add ? `<button class="b-light sm" style="width:auto;padding:0 14px" data-act="ssAdd" data-i="${i}">Add</button>` : `<button class="b-out sm" style="width:auto;padding:0 14px" data-act="ssPick" data-i="${i}">Open ›</button>`}</div>
+      <div class="mu" style="font-size:13px">${esc(r.sub)}</div>${(r.warn || []).map((w) => `<div class="red" style="font-size:13px">${esc(w)}</div>`).join('')}</div>`; }).join('');
+}
+function ssAdd(i) {
+  const x = (SS.list || [])[+i]; if (!x || !x.add) return;
+  if (x.t === 'addso') { solAdded()[x.key] = x.add; saveS(); toast(`${x.add.c} added${x.add.ver ? '' : ' (not verified)'}.`); return ssPick(i, { t: 'coin', key: x.key, name: x.add.c }); }
+  if (x.t === 'addxr') { const A = xrAddList(); if (!A.some((y) => y.cur === x.add.cur && y.iss === x.add.iss)) A.push(x.add); saveS(); toast(`${x.add.tok} added${x.add.ver ? '' : ' (not verified)'}.`); return ssPick(i, { t: 'xrc', key: x.key, name: x.name }); }
+  if (x.t === 'addst') { const N = NS(); N.extraKnown = N.extraKnown || []; if (!N.extraKnown.some((k) => k.code === x.add.code && k.issuer === x.add.issuer)) N.extraKnown.push(x.add); saveS(); toast(`${x.add.code} added (not verified).`); return ssPick(i, { t: 'stc', key: x.key, name: x.name }); }
+}
 function ssPaint() {
-  const el = $('#ssR'); if (!el) return; const q = $('#ssQ').value, R = ssFind(q); SS.list = [];
+  const el = $('#ssR'); if (!el) return; const q = $('#ssQ').value;
+  { const A = ssAddrKind(q); if (A) { el.innerHTML = '<div class="mu" style="padding:10px 0">Looking up that address…</div>'; ssLookup(A); return; } SS.lq = (SS.lq || 0) + 1; }
+  const R = ssFind(q); SS.list = [];
   const row = (x) => { const i = SS.list.push(x) - 1, on = SS.mode === 'add' && (x.t === 'stk' ? watch().some((w) => w.stk === x.key) : watch().some((w) => symKey(w) === x.name));
     return `<button class="ssrow" data-act="ssPick" data-i="${i}">${cic(x.ico)}<span class="enm"><b>${esc(x.name)}${x.sym ? ` <small class="mu" style="font-weight:500">${esc(x.sym)}</small>` : ''}</b><span class="mu">${esc(x.sub)}</span></span><span class="mu">${on ? '✓ on list' : '›'}</span></button>`; };
   if (!q.trim()) { el.innerHTML = (R.recent.length ? `<span class="lbl">Recent</span>${R.recent.map(row).join('')}` : '') + `<span class="lbl">${R.recent.length ? 'More' : 'Popular'}</span>${R.pop.map(row).join('')}`; return; }
   el.innerHTML = R.hits.length ? R.hits.map(row).join('')
-    : `<div class="mu" style="padding:10px 0">Nothing matches “${esc(q.trim())}”. Liquidfi lists the main coins on Stellar, the XRP Ledger and Solana, the top coins, and verified stock tokens.</div>`;
+    : `<div class="mu" style="padding:10px 0">Nothing matches “${esc(q.trim())}”. Liquidfi lists the main coins on Stellar, the XRP Ledger and Solana, the top coins, and verified stock tokens. Not on the list? Paste the coin's address here (a Solana mint, an XRP Ledger issuer r…, or a Stellar CODE:G…).</div>`;
 }
-function ssPick(i) {
-  const x = (SS.list || [])[+i]; if (!x) return;
-  S.symRecent = [x.id, ...(S.symRecent || []).filter((y) => y !== x.id)].slice(0, 8); saveS();
-  if (SS.mode === 'add') return addSymOk(x.t === 'stk' ? x.key : x.name);
+
+function ssPick(i, x0) {
+  let x = x0 || (SS.list || [])[+i]; if (!x) return;
+  if (x.t === 'xrb') x = { t: 'xrc', key: x.key, name: x.name }; if (x.t === 'stb') x = { t: 'stc', key: x.key, name: x.name };
+  if (x.t === 'pair' && x.net === 'so' && ['JUP', 'JTO', 'cbBTC'].includes(x.b) && SJA[x.b] && SS.mode !== 'add') {   /* v2.52a: JUP, JTO, cbBTC open as coins (tradeable) */
+    const [mint, dd] = SJA[x.b]; if (!solMints()[mint] && solNet() === 'mainnet') { solAdded()[mint] = { c: x.b, d: dd, t22: 0, nm: x.b, ver: 1 }; saveS(); } x = { t: 'coin', key: mint, name: x.b }; }
+  if (x.id) { S.symRecent = [x.id, ...(S.symRecent || []).filter((y) => y !== x.id)].slice(0, 8); saveS(); }
+  if (SS.mode === 'add') {
+    if (x.t === 'coin') { const sk = '@' + x.key; if (watch().some((w) => w.stk === sk)) return toast(x.name + ' is already on the list.'); watch().push({ b: x.name, q: 'USD', stk: sk }); saveS(); closeSheet(); toast(x.name + ' added.'); vTick = 1; if (cur === 'mkt') { paintMkt(); pollMkts(); } return; }
+    if (x.t === 'xrc' || x.t === 'stc') { closeSheet(); return toast('Added. Open it from Trade (tap the pair name). Markets lists coins on Solana and the built-in pairs.', 6000); }
+    return addSymOk(x.t === 'stk' ? x.key : x.name);
+  }
   closeSheet();
+  if (x.t === 'coin') { if (solNet() !== 'mainnet') return toast('Coins you add trade on Solana Mainnet only.'); const L = solList(); if (!L.length) return toast('Add a Solana wallet first (Accounts → Add wallet).'); if (!L.some((w) => w.addr === solSel)) solSel = L[0].addr;
+    STK.name = '@' + x.key; STK.back = ['trade', 'xtrade', 'strade'].includes(cur) ? cur : cur === 'stk' ? STK.back || 'mkt' : 'mkt'; return cur === 'stk' ? drawStk() : go('stk'); }
+  if (x.t === 'xrc') { const L = xrList().filter((w) => w.own); if (!L.length) return toast('Add an XRP wallet first (Accounts → Add wallet).'); if (!L.some((w) => w.addr === xrSel)) xrSel = L[0].addr;
+    if (cur === 'xtrade') return xtSetQ(x.key); XT.rv = false; try { xtUseQ(x.key); } catch (e) {} const N = NS(); N.xtq = { ...(N.xtq || {}), [xrSel]: x.key }; saveS(); return go('xtrade'); }
+  if (x.t === 'stc') { if (!firstWallet()) return toast('Add a Stellar wallet first (Accounts → Add wallet).'); NS().tPair = { b: x.key, q: 'XLM' }; saveS(); return cur === 'trade' ? tPairSet(x.key, 'XLM') : go('trade'); }
   if (x.t === 'stk') { STK.name = x.key; if (SS.mode === 'trade') STK.back = ['trade', 'xtrade', 'strade'].includes(cur) ? cur : cur === 'stk' ? STK.back || 'mkt' : 'mkt'; return go('stk'); }   /* v2.51f: picked in Trade → back (and the Trade tab) stay in Trade */
   if (x.net === 'st') { const A = tPairAssets(), k = (n) => (n === 'XLM' ? 'XLM' : n === 'USDC' ? uKey() : (A.find((y) => y.n === n && !/unverified/.test(y.lbl)) || {}).k);
     const b = k(x.b), qk = k(x.q); if (!b || !qk) return toast(`${x.name} isn't set up on this wallet yet.`);
@@ -24026,6 +24155,7 @@ function spendable(a, isXLM) {
   const b = a.balances.find(isUSDC); return b ? Math.max(0, +b.balance - +b.selling_liabilities - stopHold(a, uKey())) : 0;
 }
 async function tradeReview() {
+  { const p = TP(); if ((!stKnownK(p.b) || !stKnownK(p.q)) && !($('#tVer') || {}).checked) return toast("This token isn't on Liquidfi's list. Tick the box to confirm you checked its issuer.", 5000); }
   const q = +$('#tAmt').value; if (!(q > 0)) return toast('Enter an amount.');
   const a = ACC[tradeAddr]; if (!a) return toast('Account not funded.');
   await stopsKnown(tradeAddr);
@@ -25276,7 +25406,7 @@ document.addEventListener('click', async (e) => {
     accSwap: () => uSwap('st', homeAddr), uFlip: () => usFlip(), uMax: () => usMax(), uGo: () => usGo(t),
     uView: () => { if ($('#uAmt')) US.amt = $('#uAmt').value; US.view = t.dataset.v; usPaint(); }, uPick: () => usPickV(t.dataset.v), uTab: () => { US.tab = t.dataset.v; usPaint(); },
     uDet: () => { S.usDet = S.usDet === false; saveS(); const el = $('#uSum'); if (el) el.style.display = S.usDet === false ? 'none' : ''; t.textContent = S.usDet === false ? 'Details ▾' : 'Details ▴'; }, nonUsGo: () => { if (!$('#nonUsOk') || !$('#nonUsOk').checked) return toast('Tick the box to confirm.'); S.nonUS = Date.now(); if (GEO.at && !geoBlocked()) { S.geoOk = S.geoAt = GEO.at; S.geoUS = 0; } saveS(); closeSheet(); if (PXS.gate) { PXS.gate = false; return setTimeout(() => pxSheet(), 50); } if (NONUS_FROM === 'swap') { NONUS_FROM = ''; return setTimeout(() => usPaint(US.amt || ''), 50); }
-      { const el = NONUS_EL; NONUS_EL = null; if (el && el.isConnected && !el.closest('#sheet')) return setTimeout(() => el.click(), 50); } toast('Confirmed. Tap again to continue.'); }, solAssets: () => solAssetsSheet(), solAddCheck: () => solAddCheck(), solAddGo: () => solAddGo(), solAddDel: () => solAddDel(t.dataset.mint), xrAddCheck: () => xrAddCheck(), xrAddGo: () => xrAddGo(t.dataset.xc, t.dataset.xi, t.dataset.xn), wPnl: () => wPnlSheet(t.dataset.addr || homeAddr), pxSheet: () => { const c = t.dataset.c; pxSheet(c === 'l2' ? (L2.sym || {}).b : c === 'trade' ? kName(TP().b) : c); }, pxAdd: () => pxAdd(), pxDel: () => pxDel(t.dataset.id), pxEdit: () => pxEdit(t.dataset.id, t.dataset.p), pxSave: () => pxSave(t.dataset.id), pxDelBar: () => pxDelBar(t.dataset.id), pxHitX: () => { L2.pxHit = null; pxBar(); }, pxStk: () => { PXS.gate = true; if (usStockGate()) { PXS.gate = false; pxSheet(); } }, pxPct: () => pxPct(t.dataset.v), uHist: () => { closeSheet(); XSW.get = 'x'; go('xswap'); },
+      { const el = NONUS_EL; NONUS_EL = null; if (el && el.isConnected && !el.closest('#sheet')) return setTimeout(() => el.click(), 50); } toast('Confirmed. Tap again to continue.'); }, solAssets: () => solAssetsSheet(), solAddCheck: () => solAddCheck(), solAddGo: () => solAddGo(), solAddDel: () => solAddDel(t.dataset.mint), xrAddCheck: () => xrAddCheck(), xrAddGo: () => xrAddGo(t.dataset.xc, t.dataset.xi, t.dataset.xn, t.dataset.xv !== '0'), wPnl: () => wPnlSheet(t.dataset.addr || homeAddr), pxSheet: () => { const c = t.dataset.c; pxSheet(c === 'l2' ? (L2.sym || {}).b : c === 'trade' ? kName(TP().b) : c); }, pxAdd: () => pxAdd(), pxDel: () => pxDel(t.dataset.id), pxEdit: () => pxEdit(t.dataset.id, t.dataset.p), pxSave: () => pxSave(t.dataset.id), pxDelBar: () => pxDelBar(t.dataset.id), pxHitX: () => { L2.pxHit = null; pxBar(); }, pxStk: () => { PXS.gate = true; if (usStockGate()) { PXS.gate = false; pxSheet(); } }, pxPct: () => pxPct(t.dataset.v), uHist: () => { closeSheet(); XSW.get = 'x'; go('xswap'); },
     xsOpen: () => { if (cur === 'xrp') return uSwap('xr', xrSel); XSW.get = 'x'; XSW.from = cur === 'xrp' ? xrSel : (XS.from.XLM ? homeAddr : null); XSW.to = cur === 'xrp' || XS.from.XLM ? null : homeAddr; if ($('#xsAmt')) $('#xsAmt').value = ''; go('xswap'); },
     xsMax: () => { if (XSW.av > 0) { const w = xsW(XSW.from), same = XSW.get && XSW.get !== 'x';
       const v = same ? Math.floor(((XSW.av - 0.0001) / (1 + XR_FEE.bps / 10000)) * 1e6) / 1e6 : (() => { const dp = w ? XS.coins[w.ck].dp : 6; return Math.floor(XSW.av * 10 ** dp + 1e-6) / 10 ** dp; })();   /* a market sell adds its fee on top · v2.42w: rounds down, never up */
@@ -25484,14 +25614,14 @@ document.addEventListener('click', async (e) => {
     saveBots: () => { const bad = []; $$('[data-baddr]').forEach((i) => { const v = i.value.trim(); if (v && !SDK.StrKey.isValidEd25519PublicKey(v)) bad.push(NS().bots[+i.dataset.baddr].name); else NS().bots[+i.dataset.baddr].addr = v; }); saveS(); toast(bad.length ? 'Not valid: ' + bad.join(', ') : 'Saved.'); },
     mnOk: () => switchMainnet(),
     editOk: () => editOk(t.dataset.id),
-    geoRe: () => geoRe(), addSym: () => symSearch('add'), mSort: () => mSortTap(t.dataset.k), mSortOff: () => { S.mSort = null; MSORT.ord = null; saveS(); paintMkt(); }, ssPick: () => ssPick(t.dataset.i), tPairAny: () => tPairSheet(),
+    geoRe: () => geoRe(), addSym: () => symSearch('add'), mSort: () => mSortTap(t.dataset.k), mSortOff: () => { S.mSort = null; MSORT.ord = null; saveS(); paintMkt(); }, ssPick: () => ssPick(t.dataset.i), ssAdd: () => ssAdd(t.dataset.i), tPairAny: () => tPairSheet(),
     stkShow: () => { STK.show = t.dataset.v; stkPaint(); stkChart().catch(() => {}); }, stkRm: () => { const i = watch().findIndex((x) => x.stk === STK.name); if (i >= 0) { watch().splice(i, 1); saveS(); toast(STK.name + ' removed.'); } go('mkt'); }, stkBuy: () => (STKT.mode === 'lim' ? skLimSheet('buy', SKL.c) : STKT.mode === 'stop' ? skStopSheet('buy', SKS.c) : stkTicket('buy')), stkSell: () => (STKT.mode === 'lim' ? skLimSheet('sell', SKL.c) : STKT.mode === 'stop' ? skStopSheet('sell', SKS.c) : stkTicket('sell')),
     stkMode: () => { const sd = STKT.side || 'buy', c0 = STKT.mode === 'stop' ? SKS.c : STKT.mode === 'lim' ? SKL.c : (STKT.iss !== 'auto' ? STKT.iss : null); if (t.dataset.v === 'lim') skLimSheet(sd, c0 || SKL.c); else if (t.dataset.v === 'stop') skStopSheet(sd, c0 || SKS.c); else stkTicket(sd, c0 || 'auto'); },
     skSTok: () => { SKS.c = t.dataset.v; const tk = skTokOf(SKS.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skStopPaint(); }, skSKind: () => { SKS.kind = t.dataset.v; skStopPaint(); }, skSReview: () => skStopReview(t),
     skTok: () => { SKL.c = t.dataset.v; SKL.mfFree = null; const tk = skTokOf(SKL.c), eq = $('#eqLine'); if (tk && eq) { eq.dataset.src = 'stk:' + tk.mint; eq.innerHTML = skEqHtml(tk); } skLimPaint(); skLimLoad(); },
     skReview: () => skReview(t), skEdit: () => skEdit(t.dataset.q, t.dataset.seq), skCancel: () => skCancel(t.dataset.q, t.dataset.seq, t), skReGo: () => skReplace(t), stkGo: () => stkGo(t),
     stkIss: () => { STKT.iss = t.dataset.v; document.querySelectorAll('[data-act=stkIss]').forEach((x) => x.classList.toggle('on', x.dataset.v === STKT.iss)); stkEst(); },
-    stkRow: () => { const r = stkSide(t.dataset.s)[+t.dataset.i]; if (!r) return; const buy = t.dataset.s === 'asks'; if (STKT.mode === 'lim') return skLimSheet(buy ? 'buy' : 'sell', r.c, r.px.toFixed(2), String(+r.n.toFixed(6))); stkTicket(buy ? 'buy' : 'sell', r.c, buy ? String(Math.round(r.n * r.px * 100) / 100) : String(+r.n.toFixed(6))); },
+    stkRow: () => { const r = stkSide(t.dataset.s)[+t.dataset.i]; if (!r) return; const buy = t.dataset.s === 'asks'; if (STKT.mode === 'lim') return skLimSheet(buy ? 'buy' : 'sell', r.c, r.px >= 1 ? r.px.toFixed(2) : String(+r.px.toPrecision(5)), String(+r.n.toFixed(6))); stkTicket(buy ? 'buy' : 'sell', r.c, buy ? String(Math.round(r.n * r.px * 100) / 100) : String(+r.n.toFixed(6))); },
     addSymOk: () => addSymOk(),
     rmSym: () => rmSym(),
   };
