@@ -295,7 +295,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.52g</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.52j</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -621,7 +621,6 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div id="sNew" style="display:none;flex-direction:column;gap:10px">
     <label>Name for this address<input id="sNName" placeholder="e.g. Coinbase"></label>
     <div style="display:flex;flex-direction:column;gap:6px"><span class="mu" style="font-size:14px">Address (G…)</span><div class="scanrow"><input id="sNAddr" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off" aria-label="Address"><button class="b-out" data-act="scanSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Scan</button></div><div id="sScan"></div></div>
-    <label>Exchange deposit memo, only if an exchange gave you one <span class="mu" style="font-size:13px">(saved with this address and sent every time, public). For a message, use the Memo box below.</span><input id="sNMemo" autocomplete="off"></label>
     <button class="b-out" data-act="saveAddr">Check and save address</button>
   </div>
   <div class="g2"><label>Asset<select id="sAsset"></select></label><label>Amount<input id="sAmt" inputmode="decimal" placeholder="0"></label></div>
@@ -734,7 +733,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.52g</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.52j</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -767,7 +766,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.52g · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.52j · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16209,7 +16208,9 @@ const SOL_MINTS = {   /* the coins Liquidfi names; anything else shows as an unk
     /* v2.49v (Jeff: "Yes add them"): Coinbase's BTC on Solana; Jupiter-verified mint, priced from Jupiter (jpx) */
     cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij: { c: 'cbBTC', d: 8, jpx: 1 },
     /* v2.46g tokenized stocks (xStocks by Backed; Jupiter-verified mints, the Xs… ones; copycats with the same names are common, never match by name) */
-    XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W: { c: 'SPYx', d: 8, t22: 1, stock: 'S&P 500' }, Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ: { c: 'QQQx', d: 8, t22: 1, stock: 'Nasdaq 100' }, Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh: { c: 'NVDAx', d: 8, t22: 1, stock: 'NVIDIA' }, XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB: { c: 'TSLAx', d: 8, t22: 1, stock: 'Tesla' }, XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp: { c: 'AAPLx', d: 8, t22: 1, stock: 'Apple' }, XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX: { c: 'MSFTx', d: 8, t22: 1, stock: 'Microsoft' }, XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN: { c: 'GOOGLx', d: 8, t22: 1, stock: 'Alphabet' }, Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg: { c: 'AMZNx', d: 8, t22: 1, stock: 'Amazon' }, Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu: { c: 'METAx', d: 8, t22: 1, stock: 'Meta' }, Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu: { c: 'COINx', d: 8, t22: 1, stock: 'Coinbase' }, XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ: { c: 'MSTRx', d: 8, t22: 1, stock: 'Strategy' }, XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1: { c: 'CRCLx', d: 8, t22: 1, stock: 'Circle' }, XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg: { c: 'HOODx', d: 8, t22: 1, stock: 'Robinhood' }, Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re: { c: 'GLDx', d: 8, t22: 1, stock: 'Gold ETF' }, XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL: { c: 'ANTx', d: 8, t22: 1, stock: 'Anthropic' },
+    XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W: { c: 'SPYx', d: 8, t22: 1, stock: 'S&P 500' }, Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ: { c: 'QQQx', d: 8, t22: 1, stock: 'Nasdaq 100' }, Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh: { c: 'NVDAx', d: 8, t22: 1, stock: 'NVIDIA' }, XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB: { c: 'TSLAx', d: 8, t22: 1, stock: 'Tesla' }, XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp: { c: 'AAPLx', d: 8, t22: 1, stock: 'Apple' }, XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX: { c: 'MSFTx', d: 8, t22: 1, stock: 'Microsoft' }, XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN: { c: 'GOOGLx', d: 8, t22: 1, stock: 'Alphabet' }, Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg: { c: 'AMZNx', d: 8, t22: 1, stock: 'Amazon' }, Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu: { c: 'METAx', d: 8, t22: 1, stock: 'Meta' }, Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu: { c: 'COINx', d: 8, t22: 1, stock: 'Coinbase' }, XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ: { c: 'MSTRx', d: 8, t22: 1, stock: 'Strategy' }, XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1: { c: 'CRCLx', d: 8, t22: 1, stock: 'Circle' }, XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg: { c: 'HOODx', d: 8, t22: 1, stock: 'Robinhood' }, Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re: { c: 'GLDx', d: 8, t22: 1, stock: 'Gold ETF' }, XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav: { c: 'MUx', d: 8, t22: 1, stock: 'Micron' }, Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj: { c: 'SNDKx', d: 8, t22: 1, stock: 'SanDisk' }, XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM: { c: 'INTCx', d: 8, t22: 1, stock: 'Intel' },
+    /* v2.52j (Jeff: "Yea add them"): Micron, SanDisk, Intel xStocks (mints checked on two sources each; the Backpack MU / INTC mints look alike: exact mint only) */
+    XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL: { c: 'ANTx', d: 8, t22: 1, stock: 'Anthropic' },
     /* v2.49r: Anthropic by Backpack Securities (Jupiter-verified mint, tagged backpack; many fake "Anthropic" tokens exist: exact mint only) */
     ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe: { c: 'ANT', d: 6, t22: 1, stock: 'Anthropic', iss: 'Backpack' }, Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8: { c: 'SPCXx', d: 8, t22: 1, stock: 'SpaceX', iss: 'Backed' },
     /* v2.49n: SpaceX by Backpack Securities (Jupiter-verified mint; its address starts with "SPCXx": always match the full mint, never the name) */
@@ -16442,7 +16443,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.52g';
+const APP_VER = 'v2.52j';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17037,7 +17038,7 @@ function stkFromPaint() { const b = $('#kFrom'); if (!b) return; const L = solNe
 function drawStk() {
   if (!STK.name || (stkIsCoin() && !stkCoin())) STK.name = stkGroups()[0]; const T = stkToks(STK.name), C = stkCoin();
   $('#kTitle').textContent = stkTitle() + ' ▾'; { const bk = $('#s-stk .back'); if (bk) bk.dataset.go = STK.back || 'mkt'; } $('#kSub').textContent = C ? `${C.ver ? '' : 'Not verified · '}${short(C.mint)} · Solana` : `${T.length} token${T.length === 1 ? '' : 's'} · Solana`; stkFromPaint();
-  { const w = $('#kWarn'); if (w) { w.innerHTML = C ? (C.ver ? '' : `<div class="note red" style="font-size:13.5px">${esc(C.c)} isn't verified by Jupiter. Fakes copy real coins' names: check this address (${esc(short(C.mint))}) on the coin's own website before trading.</div>`) + `<div class="mu" style="font-size:12.5px">A coin you added: market and limit orders. Stops aren't offered for coins you add (they may not trade often).</div><div class="amb" id="kLiq" style="font-size:13px;display:none"></div>` : ''; w.style.display = C ? 'flex' : 'none'; } }
+  { const w = $('#kWarn'); if (w) { w.innerHTML = C ? (C.ver ? '' : `<div class="note red" style="font-size:13.5px">${esc(C.c)} isn't verified by Jupiter. Fakes copy real coins' names: check this address (${esc(short(C.mint))}) on the coin's own website before trading.</div>`) + `<div class="mu" style="font-size:12.5px">${SOL_MINTS.mainnet[C.mint] ? 'Market and limit orders against USDC. Stops are for SOL and the stocks.' : "A coin you added: market and limit orders. Stops aren't offered for coins you add (they may not trade often)."}</div><div class="amb" id="kLiq" style="font-size:13px;display:none"></div>` : ''; w.style.display = C ? 'flex' : 'none'; } }
   { const rm = $('#kRm'); if (rm) { const on = !C && watch().some((x) => x.stk === STK.name); rm.style.display = on ? '' : 'none'; rm.textContent = `Remove ${STK.name} from Markets`; } }
   if (C) { stkLiq(C).catch(() => {}); if (STKT.mode === 'stop') STKT.mode = 'mkt'; }
   if (STK.lastName !== STK.name) { STK.rows = { bids: [], asks: [] }; STK.mf = {}; STK.M = {}; STK.sales = []; STK.salesAt = 0; STK.show = 'all'; STK.lastName = STK.name; }
@@ -17422,7 +17423,7 @@ function skStopPaint() {
     + (SKS.kind === 'mkt' ? `When it ${dn ? 'falls' : 'rises'} to ${sv > 0 ? sv.toFixed(2) : 'your stop'}, it ${dn ? 'sells' : 'buys'} ${esc(t.c)} at market, at most ${sstCap()}% ${dn ? 'below' : 'above'} the stop${sv > 0 ? ` (${sw.toFixed(2)})` : ''}. <a href="#" data-go="set">Change in Settings</a>`
       : `When it ${dn ? 'falls' : 'rises'} to ${sv > 0 ? sv.toFixed(2) : 'your stop'}, it places your limit order for ${esc(t.c)}.`);
 }
-const STK_STOPTK = { SPYx: 'SPY', QQQx: 'QQQ', NVDAx: 'NVDA', TSLAx: 'TSLA', AAPLx: 'AAPL', MSFTx: 'MSFT', GOOGLx: 'GOOGL', AMZNx: 'AMZN', METAx: 'META', COINx: 'COIN', MSTRx: 'MSTR', CRCLx: 'CRCL', HOODx: 'HOOD', GLDx: 'GLD', ANTx: 'ANT', ANT: 'ANT', SPCXx: 'SPCX', SPCX: 'SPCX' };
+const STK_STOPTK = { SPYx: 'SPY', QQQx: 'QQQ', NVDAx: 'NVDA', TSLAx: 'TSLA', AAPLx: 'AAPL', MSFTx: 'MSFT', GOOGLx: 'GOOGL', AMZNx: 'AMZN', METAx: 'META', COINx: 'COIN', MSTRx: 'MSTR', CRCLx: 'CRCL', HOODx: 'HOOD', GLDx: 'GLD', MUx: 'MU', SNDKx: 'SNDK', INTCx: 'INTC', ANTx: 'ANT', ANT: 'ANT', SPCXx: 'SPCX', SPCX: 'SPCX' };
 const STK_STOPX = { SPY: 'NYSE Arca', GLD: 'NYSE Arca' };   /* the rest list on Nasdaq */
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-kspct]'); if (!b || !$('#ksSh')) return;
   const t = skTokOf(SKS.c), d = SOLA[solSel]; if (!t || !d) return toast('Still loading. Try again in a moment.');
@@ -23985,6 +23986,8 @@ function ssBase() {
   pair('SOL', 'USDC', 'so', 'Solana · Jupiter', 1, ['solana']); pair('SOL', 'USDT', 'so', 'Solana · Jupiter', 1, ['solana']);
   for (const c of ['JUP', 'JTO']) pair(c, 'USDC', 'so', 'Solana · Jupiter', 1);   /* v2.52a: tradeable (they open as coins) */
   pair('cbBTC', 'USDC', 'so', 'Solana · Jupiter · Bitcoin on Solana', 1, ['bitcoin', 'coinbase']);
+  /* v2.52i (Jeff: "How do I add USDG?"): Liquidfi's other built-in Solana coins open as coins too (traded against USDC) */
+  for (const [mint, m] of Object.entries(SOL_MINTS.mainnet)) if (!m.stock && !['USDC', 'USDT', 'cbBTC'].includes(m.c)) L.push({ id: 'coin:' + mint, t: 'coin', key: mint, name: m.c, sym: '', sub: `Solana · Jupiter · built in${m.usd ? ' · dollar coin' : m.eur ? ' · euro coin' : m.lst ? ' · staked SOL' : ''}`, words: [m.c, mint], trade: 1, ico: m.c });
   /* v2.52a: coins you added, on each network */
   if (solNet() === 'mainnet') for (const [mint, m] of Object.entries(solAdded())) L.push({ id: 'coin:' + mint, t: 'coin', key: mint, name: m.c, sym: '', sub: `${m.ver ? '' : 'Not verified · '}Solana · added by you · ${short(mint)}`, words: [m.c, m.nm || '', mint], trade: 1, ico: m.c, user: 1 });
   for (const c of xtUserCoins()) L.push({ id: 'xrc:' + c.k, t: 'xrc', key: c.k, name: 'XRP/' + c.tok, sym: '', sub: `${c.ver ? '' : 'Not verified · '}XRP Ledger · added by you · ${short(c.iss)}`, words: [c.tok, 'XRP' + c.tok, c.iss], trade: 1, ico: c.tok, user: 1 });
@@ -24948,7 +24951,7 @@ function drawSend() {
   $('#sFrom').value = homeAddr || firstWallet();
   const sv = NS().saved;
   $('#sTo').innerHTML = `<option value="">Choose…</option>` + sv.map((x, i) => `<option value="${i}">${esc(x.name)} · ${short(x.addr)}</option>`).join('') + `<option value="new">+ New address</option>`; ONCE_ST = null;
-  $('#sNew').style.display = 'none'; $('#sMemoW').style.display = 'flex'; $('#sPriv').checked = false; sPrivPaint();
+  $('#sNew').style.display = 'none'; $('#sMemoW').style.display = 'flex'; $('#sPriv').checked = false; $('#sMemo').value = ''; delete $('#sMemo').dataset.auto; sPrivPaint();
   $('#sAsset').innerHTML = '';   // a fresh Send starts on XLM
   sendAssets();
 }
@@ -24959,20 +24962,23 @@ async function sendAssets() {
     if (keep && [...$('#sAsset').options].some((o) => o.value === keep)) $('#sAsset').value = keep; }
 }
 async function saveAddr() {
-  const name = $('#sNName').value.trim(), addr = $('#sNAddr').value.trim(), memo = $('#sNMemo').value.trim();   /* v2.52f: the name is only needed to save */
+  /* v2.52h (Jeff: "Lets only have 1 memo field. It can be for exchange or regular memo."): the one Memo box below; an exchange's memo is
+     remembered with the address only when that account says a memo is required (exchanges set it) */
+  const name = $('#sNName').value.trim(), addr = $('#sNAddr').value.trim(), typed = $('#sMemo').value.trim(), memo = $('#sPriv').checked ? '' : typed;
   if (!SDK.StrKey.isValidEd25519PublicKey(addr)) return toast('That is not a valid Stellar address (G…).');
   knownAddrs(); const la = lookAlike(addr);
   if (la) return toast(`⚠ This looks like ${short(la)} but the middle is different: a scam look-alike. Copy the address from the real source (exchange page or QR), never from your history.`, 9000);
   let a = null; try { a = await acct(addr); } catch (e) {}
   const memoReq = a && a.data && a.data['config.memo_required'] === 'MQ==';
-  if (memoReq && !memo) return toast('This account says a memo is required. Add the memo first.');
+  if (memoReq && $('#sPriv').checked) return toast("This account (an exchange) needs a public memo it can read. Turn Private off.", 7000);
+  if (memoReq && !memo) return toast('This account says a memo is required (exchanges do). Type it in the Memo box first.', 7000);
   const chunks = addr.match(/.{1,4}/g).join(' ');
   pending = null;
   sheet(`<h2>Check the address</h2><div class="mu" style="font-size:15px">Compare every group with the source (exchange page, QR). Then type the last 4 characters.</div>
     <div class="card"><div class="addr" style="font-size:16px;line-height:1.7">${esc(chunks)}</div><div class="mu" style="font-size:14px">${a ? 'Exists on ' + netWord() + (memoReq ? ' · memo required' : '') : '<span class="amb">Not on ' + netWord() + ' yet (XLM sends will create it, min 1 XLM)</span>'}</div></div>
     <label>Last 4 characters<input id="chk4" autocomplete="off" autocapitalize="characters"></label>
     <button class="b-light big" data-act="saveAddrOk">Save address</button><button class="b-out" data-act="saveAddrOnce">Send once, don't save</button><button class="b-out" data-act="closeSheet">Cancel</button>`);
-  window._newAddr = { name, addr, memo };
+  window._newAddr = { name, addr, memo: memoReq ? memo : '' };
 }
 /* v2.52f (Jeff: "what if I dont want to save the address?" · "add the send once dont save feature"): the same checks (look-alike,
    every group shown, last 4 typed), then it's the To for this Send only: never kept in the address book, gone when Send closes */
@@ -24983,7 +24989,7 @@ function saveAddrOnce() {
   ONCE_ST = { ...n, name: n.name || 'One-time address', once: 1 }; closeSheet();
   const sel = $('#sTo'); [...sel.options].filter((o) => o.value === 'once').forEach((o) => o.remove());
   sel.insertAdjacentHTML('beforeend', `<option value="once">${esc(ONCE_ST.name)} · ${short(ONCE_ST.addr)} · this send only</option>`);
-  const m0 = $('#sMemo').value, p0 = $('#sPriv').checked; sel.value = 'once'; sendToChanged(); if (!ONCE_ST.memo) $('#sMemo').value = m0; $('#sPriv').checked = p0; sPrivPaint();   /* keep a memo typed while adding */
+  const m0 = $('#sMemo').value, p0 = $('#sPriv').checked; sel.value = 'once'; sendToChanged(); $('#sMemo').value = m0; delete $('#sMemo').dataset.auto; $('#sPriv').checked = p0; sPrivPaint();   /* keep the memo typed while adding */
   toast("Checked. It's set for this send only, not saved.");
 }
 function saveAddrOk() {
@@ -24991,11 +24997,12 @@ function saveAddrOk() {
   if (($('#chk4').value || '').trim().toUpperCase() !== n.addr.slice(-4)) return toast('Last 4 do not match.');
   if (!n.name) return toast("Give the address a name to save it, or tap Send once, don't save.");
   const m0 = $('#sMemo').value, p0 = $('#sPriv').checked;   /* v2.52f: keep a memo (and Private) typed while adding the address */
-  NS().saved.push(n); saveS(); closeSheet(); drawSend(); $('#sTo').value = String(NS().saved.length - 1); sendToChanged(); if (!n.memo) $('#sMemo').value = m0; $('#sPriv').checked = p0; sPrivPaint(); toast('Saved.');
+  NS().saved.push(n); saveS(); closeSheet(); drawSend(); $('#sTo').value = String(NS().saved.length - 1); sendToChanged(); $('#sMemo').value = m0; $('#sPriv').checked = p0; sPrivPaint(); toast(n.memo ? 'Saved, with its memo (this account requires one).' : 'Saved.');
 }
 function sendToChanged() {
   const v = $('#sTo').value; $('#sNew').style.display = v === 'new' ? 'flex' : 'none'; $('#sMemoW').style.display = 'flex';   // v2.52e (Jeff: "What happened to our memo encryption?"): the message memo (public or private) stays visible while adding an address
-  const s = v === 'once' ? ONCE_ST : NS().saved[+v]; $('#sMemo').value = s && s.memo ? s.memo : '';
+  const s = v === 'once' ? ONCE_ST : NS().saved[+v], mb = $('#sMemo');
+  if (s && s.memo) { mb.value = s.memo; mb.dataset.auto = '1'; $('#sPriv').checked = false; sPrivPaint(); } else if (mb.dataset.auto) { mb.value = ''; delete mb.dataset.auto; }
 }
 function sPrivPaint() {
   const on = $('#sPriv').checked; $('#sMemo').maxLength = on ? 31 : 28;
@@ -25012,6 +25019,7 @@ async function sendReview() {
   if (xsMemoAddr(to.addr)) return toast('That is a NEAR Intents swap address. Use Swap: it adds the swap\'s own memo for you. Coins sent here by hand can be lost.', 9000);   /* v2.49i */
   let dest = null; try { dest = await acct(to.addr); } catch (e) {}
   if (dest && dest.data && dest.data['config.memo_required'] === 'MQ==' && !memoS) return toast('This receiver requires a memo.');
+  if (dest && dest.data && dest.data['config.memo_required'] === 'MQ==' && $('#sPriv').checked) return toast("This receiver (an exchange) needs a public memo it can read. Turn Private off.", 7000);
   let op;
   if (!dest) { if (key !== 'XLM') return toast('That account does not exist yet; only XLM (1+) can create it.'); if (amt < 1) return toast('Creating an account needs at least 1 XLM.'); op = SDK.Operation.createAccount({ destination: to.addr, startingBalance: amt7(amt) }); }
   else { if (key !== 'XLM' && !dest.balances.some((b) => aKey(b) === key)) return toast('The receiver has no trustline for this asset.'); op = SDK.Operation.payment({ destination: to.addr, asset, amount: amt7(amt) }); }
@@ -25435,7 +25443,7 @@ document.addEventListener('click', async (e) => {
     secEye: () => { const el = $('#' + t.dataset.for); if (!el) return; const on = el.classList.toggle('show'); secMask(el); t.classList.toggle('on', on); t.setAttribute('aria-label', on ? 'Hide what you typed' : 'Show what you typed'); },
     scanClose: () => scanStop(),
     scanWatch: () => { const X = ($('#xChain .on') || { dataset: {} }).dataset.v === 'xrp'; scanInline($('#xScan'), (r) => { $('#xAddr').value = r.addr; toast('Address scanned: ' + short(r.addr)); }, X ? parseXrpQR : parseAddrQR, X ? 'an XRP Ledger address (r…)' : 'a Stellar address (G…)'); },
-    scanSend: () => scanInline($('#sScan'), (r) => { $('#sNAddr').value = r.addr; $('#sNMemo').value = r.memo || ''; toast('Address scanned: ' + short(r.addr) + (r.memo ? ' · memo ' + r.memo : '')); }),
+    scanSend: () => scanInline($('#sScan'), (r) => { $('#sNAddr').value = r.addr; if (r.memo) { $('#sMemo').value = r.memo; $('#sPriv').checked = false; sPrivPaint(); } toast('Address scanned: ' + short(r.addr) + (r.memo ? ' · memo ' + r.memo : '')); }),
     scrBack: () => go(backTo[cur] || 'home'),
     accSend: () => { if (!OWN().length) return toast('Add a wallet first.'); if (!OWN().some((o) => o.addr === homeAddr)) homeAddr = firstWallet(); go('send'); },
     accRcv: phGate(() => { if (!allAccts().length) return toast('Add a wallet first.'); rcvWant = OWN().some((o) => o.addr === homeAddr) ? homeAddr : firstWallet(); go('receive'); }),
