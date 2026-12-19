@@ -99,7 +99,7 @@ details.actrow.actflash{background:#F5B5441f;border-radius:10px;transition:backg
 .hseg{display:flex;gap:2px;padding:3px;border-radius:12px;background:#121821;border:1px solid var(--bd)}.hseg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mu)}.hseg button.on{background:#E9EDF2;color:#0B0E13}
 .hcoin{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}.hcoin:last-child{border-bottom:none}.thero{display:flex;flex-direction:column;gap:2px;padding:2px 2px 0}.thero .tp{display:flex;align-items:baseline;gap:10px}.thero .tp b{font-size:34px;font-weight:800;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.5px}.thero .tp span{font-weight:700;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace}.thero .ts{font-size:12.5px;color:var(--mu);font-family:ui-monospace,Menlo,Consolas,monospace}
 .tbar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:10px;margin-top:4px}.tbar button{all:unset;cursor:pointer;flex:1;text-align:center;padding:15px 0;border-radius:16px;font-weight:800;font-size:17px;color:#0B0E13;box-shadow:0 8px 24px rgba(0,0,0,.45)}.tbar .tb{background:var(--buy)}.tbar .ts2{background:var(--sell)}
-.tkt{display:none}.tkt.open{display:flex;flex-direction:column;gap:12px;position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:88vh;overflow-y:auto;z-index:8;background:var(--s1);border-top:1px solid var(--bd);border-radius:22px 22px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.6)}
+.tkt,.tkt.open{display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px}.tkt > div:first-child,.tkth,.tbar{display:none !important}   /* v2.53n (Jeff: "lets go back to 1 page"): the order form sits on the Trade screen again, with the book and sales */
 .tkth{display:flex;align-items:center;justify-content:space-between;gap:10px}.tkth b{font-size:21px;font-weight:800}.tkth button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#232A35;font-size:16px}
 #tktbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7;display:none}#tktbg.on{display:block}
 .ushd{display:flex;align-items:center;justify-content:space-between;gap:8px}.ushd h2{margin:0}
@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53m</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53n</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -741,7 +741,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53m</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53n</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +775,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.53m · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.53n · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -4266,7 +4266,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.53m';
+const APP_VER = 'v2.53n';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -13164,12 +13164,12 @@ function tktTitle(k) {
   let b = ''; try { b = c.base(); } catch (e) {}
   t.textContent = `${side} ${b}`.trim();
 }
-function tktOpen(k, side) {
+function tktOpen(k, side) {   /* v2.53n: the form is on the page: pick the side and bring it into view */
   const c = TKT[k], box = $('#tkt-' + k); if (!c || !box) return;
   if (side) { const b = $(c.seg + ` [data-v="${side}"]`); if (b && !b.classList.contains('on')) b.click(); }
-  tktTitle(k); box.classList.add('open'); $('#tktbg').classList.add('on'); TKT_OPEN = k;
+  tktTitle(k); TKT_OPEN = k; try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
 }
-function tktClose() { $$('.tkt.open').forEach((b) => b.classList.remove('open')); const bg = $('#tktbg'); if (bg) bg.classList.remove('on'); TKT_OPEN = null; }
+function tktClose() { TKT_OPEN = null; }
 function tktHero(id, bid, ask, last, lastBuy, fmt) {
   const k = Object.keys(TKT).find((x) => TKT[x].q === id), el = k && $('#hero-' + k); if (!el) return;
   if (k === 'xtrade' && $('#rvP') && $('#rvP').style.display !== 'none') { el.innerHTML = ''; return; }
