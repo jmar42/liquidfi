@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53f</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53h</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -741,7 +741,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53f</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53h</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +775,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.53f · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.53h · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -14423,16 +14423,17 @@ const nftHid = () => NS().nftHide || (NS().nftHide = {}), nftShowAnyway = () => 
 const nftHidden = (k) => !!nftHid()[k] || (!!(nftMetaAll()[k] || {}).spam && !nftShowAnyway()[k]);
 
 /* every NFT in the wallets the Portfolio is showing → [{ k, net, code, iss, mint, n, by: [{ name, addr, watch, n }] }] */
-function nftList() {
-  const G = {};
-  for (const w of portAccts()) { if (!w.a) continue;
+function nftList(all) {
+  const G = {}, W = all ? [...persAccts().map((o) => ({ name: o.name, addr: o.addr, a: ACC[o.addr] })), ...watched().map((b) => ({ name: b.name, addr: b.addr, a: (BOT[b.addr] || {}).a, watch: true }))] : portAccts();
+  for (const w of W) { if (!w || !w.a) continue;
     for (const b of w.a.balances) { if (!isNFT(b)) continue; const k = `st:${b.asset_code}:${b.asset_issuer}`, n = Math.round(+b.balance * 1e7);
       const g = G[k] || (G[k] = { k, net: 'st', code: b.asset_code, iss: b.asset_issuer, n: 0, by: [] }); g.n += n; g.by.push({ name: w.name, addr: w.addr, watch: !!w.watch, n }); } }
-  if (S.net === 'public') for (const w of solList()) { const d = SOLA[w.addr]; if (!d) continue;
+  if (solNet() === 'mainnet' && (all || S.net === 'public')) for (const w of solList()) { const d = SOLA[w.addr]; if (!d) continue;   /* v2.53h: Solana's own network setting decides (the Solana page hid them from its list even with Stellar on Testnet) */
     for (const t of d.toks) { if (t.c || t.d !== 0 || String(t.raw) !== '1') continue; const k = 'so:' + t.mint; if ((NFT.meta[k] || {}).notNft) continue;
       const g = G[k] || (G[k] = { k, net: 'so', mint: t.mint, t22: t.t22, n: 0, by: [] }); g.n += 1; g.by.push({ name: w.name, addr: w.addr, watch: !solOwn(w.addr), n: 1, ata: t.ata }); } }
   return Object.values(G);
 }
+const nftCand = (t) => !t.c && t.d === 0 && String(t.raw) === '1' && !(NFT.meta['so:' + t.mint] || {}).notNft;   /* a Solana token that may be an NFT (one unit, no decimals) */
 const nftName = (g) => (nftMetaAll()[g.k] || {}).name || g.code || 'NFT';
 
 /* ---- links and files ---- */
@@ -14656,7 +14657,7 @@ const NFT_OLD = 7 * 86400e3, NFT_RETRY = 6 * 3600e3;
 const nftStale = (k) => { const m = nftMetaAll()[k]; if (!m) return true; if (m.err || m.miss) return Date.now() - m.at > NFT_RETRY; return !m.fixed && Date.now() - m.at > NFT_OLD; };
 const nftNeedsPic = (k) => { const m = nftMetaAll()[k] || {}; return !nftThumbAll()[k] && m.img && (m.noimg === undefined || (m.noimg === 1 && Date.now() - m.at > NFT_RETRY)); };
 function nftWarm(L) {
-  if (!NFT.ready) { nftLoad().then(() => { if (typeof paintPort === 'function') paintPort(); }); return; }
+  if (!NFT.ready) { nftLoad().then(() => { if (typeof paintPort === 'function') paintPort(); if (cur === 'sol' && SOLPAINT) SOLPAINT(); L.forEach((g) => nftPaintTile(g.k)); nftWarm(L); }); return; }
   for (const g of L) if ((nftStale(g.k) || (!nftHidden(g.k) && nftNeedsPic(g.k))) && !NFT.busy[g.k] && !(Date.now() - (NFT.fail[g.k] || 0) < 120000) && !NFT.q.some((x) => x.k === g.k)) NFT.q.push(g);
   if (!NFT.run) nftRun();
 }
@@ -14693,21 +14694,23 @@ function nftTileArt(k) {
 }
 function nftTile(g) {
   const m = nftMetaAll()[g.k] || {}, sub = [g.n > 1 ? `×${g.n}` : '', g.net === 'st' ? 'Stellar' : 'Solana', m.vid ? 'video' : ''].filter(Boolean).join(' · ');
-  return `<button class="nftt" data-nft="${esc(g.k)}"><span class="nfti" id="${nftId(g.k)}">${nftTileArt(g.k)}</span><b>${esc(nftName(g))}</b><span class="mu" style="font-size:12.5px">${esc(sub)}</span></button>`;
+  return `<button class="nftt" data-nft="${esc(g.k)}"><span class="nfti ${nftId(g.k)}">${nftTileArt(g.k)}</span><b>${esc(nftName(g))}</b><span class="mu" style="font-size:12.5px">${esc(sub)}</span></button>`;
 }
-function nftPaintTile(k) { const el = document.getElementById(nftId(k)); if (el) el.innerHTML = nftTileArt(k); if (el && el.nextElementSibling) { const g = nftList().find((x) => x.k === k); if (g) el.nextElementSibling.textContent = nftName(g); } }
-function nftSection() {
-  const L = nftList(); if (!L.length) return '';
+function nftPaintTile(k) {   /* the same NFT can show on Portfolio and on its wallet's page */
+  const els = document.querySelectorAll('.' + nftId(k)); if (!els.length) return; const g = nftList(true).find((x) => x.k === k);
+  els.forEach((el) => { el.innerHTML = nftTileArt(k); if (g && el.nextElementSibling) el.nextElementSibling.textContent = nftName(g); }); }
+function nftSection(addr) {   /* v2.53g: also on each wallet's page (addr), with that wallet's copies */
+  const L = addr ? nftList(true).filter((g) => g.by.some((b) => b.addr === addr)).map((g) => ({ ...g, n: g.by.filter((b) => b.addr === addr).reduce((t, b) => t + b.n, 0) })) : nftList(); if (!L.length) return '';
   const vis = L.filter((g) => !nftHidden(g.k)), hid = L.filter((g) => nftHidden(g.k)); nftWarm(L);
-  return `<span class="lbl">Collectibles · ${vis.length}</span>${vis.length ? `<div class="nftg">${vis.map(nftTile).join('')}</div>` : '<div class="mu" style="font-size:14px">All hidden.</div>'}`
-    + (hid.length ? `<details class="obal" id="nftHidD" style="margin-top:6px"${NFT.hidOpen ? ' open' : ''}><summary class="mu">Hidden · ${hid.length} <span style="font-size:13px">(spam or hidden by you)</span></summary><div class="nftg" style="margin-top:8px">${hid.map(nftTile).join('')}</div></details>` : '');
+  return `<span class="lbl"${addr ? ' style="display:block;margin-top:10px"' : ''}>Collectibles · ${vis.length}</span>${vis.length ? `<div class="nftg">${vis.map(nftTile).join('')}</div>` : '<div class="mu" style="font-size:14px">All hidden.</div>'}`
+    + (hid.length ? `<details class="obal"${addr ? '' : ' id="nftHidD"'} style="margin-top:6px"${!addr && NFT.hidOpen ? ' open' : ''}><summary class="mu">Hidden · ${hid.length} <span style="font-size:13px">(spam or hidden by you)</span></summary><div class="nftg" style="margin-top:8px">${hid.map(nftTile).join('')}</div></details>` : '');
 }
 
 /* ---- one NFT ---- */
 function nftFree() { NFT.urls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (e) {} }); NFT.urls = []; }
 const nftObj = (b) => { const u = URL.createObjectURL(b); NFT.urls.push(u); return u; };
 function nftOpen(k) {
-  const g = nftList().find((x) => x.k === k); if (!g) return toast('That collectible is no longer in these wallets.');
+  const g = nftList(true).find((x) => x.k === k); if (!g) return toast('That collectible is no longer in these wallets.');
   nftFree(); NFT.open = { k, blob: null, ty: '' }; const m = nftMetaAll()[k] || {}, hid = nftHidden(k), own = g.by.filter((b) => !b.watch);
   const ex = g.net === 'st' ? `${NET().expert}/asset/${encodeURIComponent(g.code)}-${g.iss}` : `https://solscan.io/token/${g.mint}`;
   const facts = [g.net === 'st' ? `${g.n} ${g.n === 1 ? 'copy' : 'copies'} (${(g.n / 1e7).toFixed(7)} ${esc(g.code)})` : '1 NFT', g.net === 'st' ? 'Stellar' : 'Solana',
@@ -14750,7 +14753,7 @@ async function nftVideo(k) {
   catch (e) { if ($('#nftV')) $('#nftV').innerHTML = `<div class="note amb">Video unavailable right now (${esc(e.message || 'no answer')}).</div><button class="b-out sm" data-nfta="video" data-k="${esc(k)}">Try again</button>`; }
 }
 async function nftSave(k) {
-  const g = nftList().find((x) => x.k === k), m = nftMetaAll()[k] || {}; if (!g) return;
+  const g = nftList(true).find((x) => x.k === k), m = nftMetaAll()[k] || {}; if (!g) return;
   let b = NFT.open && NFT.open.k === k ? NFT.open.blob : null, ty = NFT.open && NFT.open.ty;
   try { if (!b) { if (!m.img && !m.vid) return toast('There is no picture to save for this one.'); toast('Getting the file…'); b = await nftFetch(m.img || m.vid, 120000, m.img ? NFT_CAP.img : NFT_CAP.vid); ty = await nftSniff(b); } }
   catch (e) { if (m.img && /^https:/i.test(m.img) && !ipfsParse(m.img)) { window.open(m.img, '_blank', 'noopener'); return; } return toast("Couldn't get the file right now. Try again later.", 5000); }
@@ -14759,7 +14762,7 @@ async function nftSave(k) {
   toast('✓ Saved to your downloads.');
 }
 async function nftRefresh(k) {   /* v2.53e (Jeff): read the NFT's details and picture again now, instead of waiting for the weekly check */
-  const g = nftList().find((x) => x.k === k); if (!g || NFT.busy[k]) return; const b = document.querySelector('[data-nfta="refresh"]'); if (b) { b.disabled = true; b.textContent = 'Refreshing…'; }
+  const g = nftList(true).find((x) => x.k === k); if (!g || NFT.busy[k]) return; const b = document.querySelector('[data-nfta="refresh"]'); if (b) { b.disabled = true; b.textContent = 'Refreshing…'; }
   const old = NFT.meta[k], oldT = NFT.thumb[k]; delete NFT.meta[k]; delete NFT.thumb[k]; NFT.q = NFT.q.filter((x) => x.k !== k); if (NFT.mem) NFT.mem.clear();
   NFT.busy[k] = 1; let ok = true; try { await nftDo(g); } catch (e) { ok = false; } finally { delete NFT.busy[k]; }
   if (ok && !NFT.thumb[k] && oldT && NFT.meta[k] && old && NFT.meta[k].img === old.img) NFT.thumb[k] = oldT;   /* same picture, not reachable right now: keep the one we had */
@@ -14768,7 +14771,7 @@ async function nftRefresh(k) {   /* v2.53e (Jeff): read the NFT's details and pi
   nftPaintTile(k); if (NFT.open && NFT.open.k === k && $('#nftM')) nftOpen(k);
 }
 async function nftSend(k) {
-  const g = nftList().find((x) => x.k === k); if (!g) return; const w = g.by.find((b) => !b.watch); if (!w) return toast('Only a wallet with its key on this phone can send it.');
+  const g = nftList(true).find((x) => x.k === k); if (!g) return; const w = g.by.find((b) => !b.watch); if (!w) return toast('Only a wallet with its key on this phone can send it.');
   closeSheet();
   if (g.net === 'so') { solSel = w.addr; await solLoad(w.addr).catch(() => null); return solSendSheet({ coin: g.mint, amt: '1' }); }
   go('send'); $('#sFrom').value = w.addr; await sendAssets(); const key = `${g.code}:${g.iss}`;
@@ -16831,11 +16834,13 @@ async function drawSol() {
   const paint = SOLPAINT = () => { const d = SOLA[w.addr]; if (solSel !== w.addr) return;
     $('#soTot').textContent = d ? '$' + fx(solAllUsd(w.addr)) : '…';
     if (!d) return;
-    const rows = [{ c: 'SOL', a: d.sol, u: d.sol * SOLPX.sol }, ...d.toks.filter((t) => t.amt > 0 || t.c).map((t) => ({ m: t.mint, c: t.c || (JLT && (JLT.find((j) => j.address === t.mint) || {}).symbol) || 'Unknown token', a: t.amt, u: solTokUsd(t), n: t.c ? '' : (JLT && JLT.find((j) => j.address === t.mint)) ? '' : t.mint, jl: !!(JLT && JLT.find((j) => j.address === t.mint)) }))];
+    if (!JLT && !paint.jl && d.toks.some((t) => !t.c && t.amt > 0)) { paint.jl = 1; jlTokens().then(() => { if (SOLPAINT === paint) paint(); }).catch(() => {}); }   /* v2.53g: an Earn share (jlUSDC) showed as "Unknown token" until Earn was opened */
+    const rows = [{ c: 'SOL', a: d.sol, u: d.sol * SOLPX.sol }, ...d.toks.filter((t) => (t.amt > 0 || t.c) && !(solNet() === 'mainnet' && nftCand(t))).map((t) => ({ m: t.mint, c: t.c || (JLT && (JLT.find((j) => j.address === t.mint) || {}).symbol) || 'Unknown token', a: t.amt, u: solTokUsd(t), n: t.c ? '' : (JLT && JLT.find((j) => j.address === t.mint)) ? '' : t.mint, jl: !!(JLT && JLT.find((j) => j.address === t.mint)) }))];
     const sub = (r) => r.c === 'SOL' ? `${m2(Math.min(r.a, SOL_KEEP))} kept for fees` : r.n ? short(r.n) : r.jl ? 'Earn · Jupiter Lend · withdraw any time' : r.m && (solAdded()[r.m] || {}).ver === 0 ? 'Not verified · added by you' : 'Solana';
     const rw = (r) => `<div><div style="display:flex;align-items:center">${cic(r.c)}<div><div style="font-weight:600">${esc(r.c)}</div><div class="mu" style="font-size:13px">${esc(sub(r))}</div></div></div><div style="text-align:right"><div class="mono" style="font-weight:600">${m2(r.a)}</div>${r.u ? `<div class="mu" style="font-size:13px">$${fx(r.u)}</div>` : ''}</div></div>`;
     const known = rows.filter((r) => !r.n), junk = rows.filter((r) => r.n);   /* v2.46i: coins not on Liquidfi's list (airdropped spam is common on Solana) stay folded away, with no value */
-    $('#soBal').innerHTML = known.map(rw).join('') + (junk.length ? `<details class="obal"><summary class="mu">Other tokens · ${junk.length} <span style="font-size:13px">(not on Liquidfi's list)</span></summary>${junk.map((r) => rw({ ...r, u: 0 })).join('')}</details>` : '');
+    $('#soBal').innerHTML = known.map(rw).join('') + (junk.length ? `<details class="obal"><summary class="mu">Other tokens · ${junk.length} <span style="font-size:13px">(not on Liquidfi's list)</span></summary>${junk.map((r) => rw({ ...r, u: 0 })).join('')}</details>` : '')
+      + (solNet() === 'mainnet' && d.toks.some(nftCand) ? `<div style="display:block">${nftSection(w.addr)}</div>` : '');
     { const MI = (MFW[w.addr] || { items: [] }).items; if (MI.length) $('#soBal').insertAdjacentHTML('beforeend', MI.map((x) => { const qn = x.qn || x.q, f = [x.free.q >= 0.01 ? m2(x.free.q) + ' ' + qn : '', x.free.sol >= 0.000001 ? mfBase(x.q, x.free.sol) : ''].filter(Boolean).join(' + '), h = [x.held.q >= 0.01 ? m2(x.held.q) + ' ' + qn : '', x.held.sol >= 0.000001 ? mfBase(x.q, x.held.sol) : ''].filter(Boolean).join(' + ');
       return `<div><div><div style="font-weight:600">On Manifest · ${x.stk ? esc(x.sym || '') + '/USDC' : 'SOL/' + x.q}</div><div class="mu" style="font-size:13px">${f ? 'filled, not in the wallet yet: ' + f : ''}${f && h && x.orders ? ' · ' : ''}${h && x.orders ? `in ${x.orders} open order${x.orders > 1 ? 's' : ''}: ${h}` : ''}</div></div><div style="text-align:right">${f ? `<button class="b-acc sm" data-act="mfWalletMove" data-q="${x.q}">Move to wallet</button>` : `<button class="b-out sm" data-act="mfOpenOrders" data-q="${x.q}">Your orders →</button>`}</div></div>`; }).join('')); }
     $('#soFund').innerHTML = (vcOf(w.addr) ? `<div class="note amb">🔒 ${esc(vcMsg(vcOf(w.addr)))}</div>` : '') + (d.lam === 0 ? `<div class="note amb">Empty. Send it a little SOL first (about 0.01 SOL, ~$${fx(0.01 * (SOLPX.sol || 75))}): Solana needs SOL for fees and a small refundable deposit for each coin it holds.</div>` : d.sol < SOL_KEEP ? `<div class="note amb">Low on SOL. Keep at least ${SOL_KEEP} SOL for network fees and coin deposits.</div>` : '');
@@ -16850,7 +16855,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.53f';
+const APP_VER = 'v2.53h';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -22810,7 +22815,7 @@ function balRows(a) {
   let h = main.map((x) => row(x)).join('');
   for (const b of a.balances.filter((x) => x.asset_type === 'liquidity_pool_shares' && +x.balance > 0)) {   // Earn: one line per pool, so the rows add up to the total
     const u = poolUsd(b); h += `<div><div><div style="font-weight:600">${esc(poolNm(b.liquidity_pool_id))}</div><div class="mu" style="font-size:13px">Earn · withdraw any time</div></div><div style="text-align:right"><div class="mono" style="font-weight:600">${u == null ? '…' : '$' + fx(u)}</div></div></div>`; }
-  if (nfts.length) h += `<div class="bsec">COLLECTIBLES · ${nfts.length}</div>` + nfts.map((x) => row(x, 'NFT · ' + short(x.b.asset_issuer))).join('');
+  if (nfts.length) { const g = nftSection(a.account_id || a.id); h += g ? `<div style="display:block">${g}</div>` : `<div class="bsec">COLLECTIBLES · ${nfts.length}</div>` + nfts.map((x) => row(x, 'NFT · ' + short(x.b.asset_issuer))).join(''); }   /* a wallet Liquidfi doesn't list: the plain rows, never nothing */   /* v2.53g (Jeff: "I don't see the Melania NFT?"): the pictures on the wallet page too */
   if (other.length) h += `<details class="obal"><summary class="mu">Other tokens · ${other.length} <span style="font-size:13px">(no market or under 1¢)</span></summary>${other.map((x) => row(x)).join('')}</details>`;
   return h || '<div><span class="mu">No assets</span></div>';
 }
