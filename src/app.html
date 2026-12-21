@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53n</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54a</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -449,7 +449,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 <section class="scr" id="s-sol">
   <div class="top"><div class="l"><button class="ico back" id="soBack" data-go="bots" aria-label="Back">‹</button><div><h2 id="soName"></h2><div class="mono mu" style="font-size:13px" id="soAddr"></div></div></div><span id="soLive" style="font-size:13px"></span></div>
   <div class="card" style="gap:4px"><span class="mu" style="font-size:14px">Total value (USD est.)</span><span class="mono" style="font-size:31px;font-weight:600;color:var(--blu)" id="soTot">–</span></div>
-  <div id="soActs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+  <div id="soActs" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px"></div>
   <div id="soFund"></div>
   <div class="top" style="align-items:baseline"><span class="lbl">Balances</span><button class="b-out sm" data-act="solAssets" style="width:auto;min-height:30px;padding:0 12px">Assets ›</button></div>
   <div class="card rows" id="soBal" style="padding:4px 14px"></div>
@@ -741,7 +741,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53n</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54a</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +775,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.53n · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.54a · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -3853,6 +3853,8 @@ function rvPaintSales() {
   el.innerHTML = H3('Time (PT)') + H3('Price', 1) + H3('RLUSD', 1) + (S2.length ? S2.map((t) => `<span class="mu">${t.t ? new Date(t.t).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false }) : ''}</span><span class="${t.buy ? 'buy' : 'sell'}" style="text-align:right">${rv5(t.px)}</span><span style="text-align:right">${fx(t.x, 2)}</span>`).join('')
     : `<span class="mu">${RV.salesAt ? 'No RLUSD/USDC trades in the latest activity.' : 'loading…'}</span><span></span><span></span>`);
 }
+/* v2.53p: after Place / Swap the RLUSD / USDC form goes back to its start (Swap · Buy RLUSD, empty), like the other Trade screens */
+function rvFormReset() { RV.mode = 'swap'; RV.side = 'buy'; ['#rvAmt', '#rvPx'].forEach((k) => { if ($(k)) $(k).value = ''; }); RV.q = null; if ($('#rvGo')) rvForm(); }
 function rvForm() {
   const sw = RV.mode === 'swap', buy = RV.side === 'buy';
   $$('#rvMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === RV.mode)); $$('#rvSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === RV.side));
@@ -3935,7 +3937,7 @@ async function rvSwapRun(o, q, buy, Q, min, fee, drops) {
     let fn = '';
     if (fee) { try { const fa = xrFeeTo(me); if (fa && await xrFeeLive(fa)) { const f = await xrSubmit(o, { TransactionType: 'Payment', Destination: fa, Amount: String(Math.round(fee * 1e6)) }, drops); fn = f.state === 'ok' ? ` · fee ${xq4(fee)} XRP` : ' · fee not charged'; } } catch (e) { fn = ' · fee not charged'; } }
     tpTx(pd, 'xrp', r.hash); tPendSet(pd, '✓ Swapped', 'grn', `got ${fx(dv, 4)} ${g} for ${fx(q, 4)} ${buy ? 'USDC' : 'RLUSD'}${fn}`, true);
-    $('#rvAmt').value = ''; delete XRA[me]; if (cur === 'xtrade' && XT.rv) rvDraw();
+    delete XRA[me]; if (cur === 'xtrade' && XT.rv) rvDraw();
   } catch (e) { tPendSet(pd, 'Not swapped', 'red', (e && e.message ? e.message : String(e)) + ' Nothing was sent.', true); }
 }
 async function rvLimRun(o, q, p, buy, drops) {
@@ -3945,7 +3947,7 @@ async function rvLimRun(o, q, p, buy, drops) {
     const r = await xrSubmit(o, buy ? { TransactionType: 'OfferCreate', TakerPays: R2, TakerGets: U2 } : { TransactionType: 'OfferCreate', TakerGets: R2, TakerPays: U2 }, drops);
     if (r.state !== 'ok') { tPendSet(pd, r.state === 'pending' ? 'Still pending' : 'Not placed', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? "not confirmed yet: don't place it again" : xrErr(r.code), true); return; }
     tpTx(pd, 'xrp', r.hash); tPendSet(pd, '✓ Order placed', 'grn', 'on the RLUSD / USDC book (what crossed filled right away)', true);
-    $('#rvAmt').value = ''; delete XRA[me]; if (cur === 'xtrade' && XT.rv) rvDraw();
+    delete XRA[me]; if (cur === 'xtrade' && XT.rv) rvDraw();
   } catch (e) { tPendSet(pd, 'Not placed', 'red', (e && e.message ? e.message : String(e)) + ' Nothing was sent.', true); }
 }
 async function rvLoadOpen() {
@@ -3988,7 +3990,7 @@ async function rvEditOk(seq) {
     { t: `Was: ${i.sell ? 'Sell' : 'Buy'} ${fx(i.q, 2)} RLUSD @ ${rv5(i.px)}`, s: 'open now' },
     { t: `New: ${i.sell ? 'Sell' : 'Buy'} ${fx(q, 2)} RLUSD @ ${rv5(p)}`, s: 'if the new price crosses the book, it fills right away', hl: 1 },
     { t: `Network fee ${(drops / 1e6).toFixed(6).replace(/0+$/, '')} XRP`, s: XR_BOT_NOTE }], 'Send edit', async () => {
-    const pd = tPend(`Change order #${seq}: ${i.sell ? 'sell' : 'buy'} ${fx(q, 2)} RLUSD @ ${rv5(p)}`, 'xtrv', o.w.classicAddress);
+    const pd = tPend(`Change order #${seq}: ${i.sell ? 'sell' : 'buy'} ${fx(q, 2)} RLUSD @ ${rv5(p)}`, 'xtrv', o.w.classicAddress, true);
     try { const res = await xrSubmit(o, tx, drops);
       if (res.state === 'ok') { tPendSet(pd, '✓ Order changed', 'grn', 'the old order is gone; the new one is on the book', true); rvLoadOpen(); }
       else tPendSet(pd, res.state === 'pending' ? 'Still pending' : 'Not changed', res.state === 'pending' ? 'amb' : 'red', res.state === 'pending' ? "not confirmed yet: don't send it again" : xrErr(res.code), true);
@@ -4241,7 +4243,8 @@ async function drawSol() {
   const w = solList().find((x) => x.addr === solSel); if (!w) return go('bots'); $('#soBack').dataset.go = SOLBACK;
   $('#soName').textContent = w.name; $('#soAddr').textContent = short(w.addr) + (solNet() === 'devnet' ? ' · Devnet' : '');
   $('#soFull').textContent = w.addr;
-  $('#soActs').innerHTML = `<button class="b-light" data-act="solBuy" style="font-size:13.5px;padding:0 4px">Buy</button><button class="b-out" data-act="solSwap" style="font-size:13.5px;padding:0 4px">Swap</button><button class="b-out" data-act="solTrade" style="font-size:13.5px;padding:0 4px">Trade</button><button class="b-out" data-act="solSendSheet" style="font-size:13.5px;padding:0 4px">Send</button><button class="b-out" data-act="solRcv" style="font-size:13.5px;padding:0 4px">Receive</button>`;
+  $('#soActs').innerHTML = `<button class="b-light" data-act="solBuy" style="font-size:13.5px;padding:0 4px">Buy</button><button class="b-out" data-act="solSwap" style="font-size:13.5px;padding:0 4px">Swap</button><button class="b-out" data-act="solTrade" style="font-size:13.5px;padding:0 4px">Trade</button><button class="b-out" data-act="solSendSheet" style="font-size:13.5px;padding:0 4px">Send</button><button class="b-out" data-act="solRcv" style="font-size:13.5px;padding:0 4px">Receive</button>${mgOnHere() ? '<button class="b-out" data-act="mgSheet" style="font-size:13.5px;padding:0 4px">Cash</button>' : ''}`;
+  if (!MG.at || Date.now() - MG.at > 600000) mgInfo().then(() => { if (cur === 'sol' && solSel === w.addr && mgOnHere() && !$('#soActs [data-act="mgSheet"]')) $('#soActs').insertAdjacentHTML('beforeend', '<button class="b-out" data-act="mgSheet" style="font-size:13.5px;padding:0 4px">Cash</button>'); }).catch(() => {});
   const paint = SOLPAINT = () => { const d = SOLA[w.addr]; if (solSel !== w.addr) return;
     $('#soTot').textContent = d ? '$' + fx(solAllUsd(w.addr)) : '…';
     if (!d) return;
@@ -4266,7 +4269,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.53n';
+const APP_VER = 'v2.54a';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -4386,13 +4389,13 @@ function solTxSum0(addr, t) {
     /* v2.50b: which market? (the market is the 2nd account of every Manifest instruction; stock markets are remembered when used) */
     const mfAcc = ((((t.transaction || {}).message || {}).instructions || []).find((x) => x.programId === MNF_PROG && (x.accounts || []).length > 1) || {}).accounts, sq = mfAcc && MFT._mk && MFT._mk[mfAcc[1]], sMint = sq ? sq.slice(4) : null, sTok = sMint ? SOL_MINTS.mainnet[sMint] || solMints()[sMint] || null : null;
     const coins = (L) => L.filter((c) => c.mint !== 'SOL' || Math.abs(c.v) >= 0.001).map(f).join(' + ');
-    let od = '', odx = null; for (const x of (((t.transaction || {}).message || {}).instructions || []).filter((x) => x.programId === MNF_PROG)) { try { const d = b58d(x.data); if (d[0] !== 6) continue; let i = 1 + (d[1] ? 5 : 1); const nc = d[i] | (d[i + 1] << 8); i += 4; for (let c = 0; c < nc; c++) { i += 8; i += d[i] ? 5 : 1; }
+    let od = '', odx = null, ncx = 0; for (const x of (((t.transaction || {}).message || {}).instructions || []).filter((x) => x.programId === MNF_PROG)) { try { const d = b58d(x.data); if (d[0] !== 6) continue; let i = 1 + (d[1] ? 5 : 1); const nc = d[i] | (d[i + 1] << 8); i += 4; ncx += nc; for (let c = 0; c < nc; c++) { i += 8; i += d[i] ? 5 : 1; }
       const no = d[i] | (d[i + 1] << 8); i += 4; if (no) { const dv = new DataView(d.buffer, d.byteOffset); const at = Number(dv.getBigUint64(i, true)), mm = dv.getUint32(i + 8, true), ee = dv.getInt8(i + 12), bd = d[i + 13];
         if (sTok) { const k = solK(sMint), tok = at / 10 ** sTok.d, pxT = mm * 10 ** ee * 10 ** (sTok.d - 6); od = `${bd ? 'buy' : 'sell'} ${stkN(tok * k)} ${sTok.c} @ ${(pxT / k).toFixed(2)}`; odx = { bid: bd ? 1 : 0, sol: tok * k, px: pxT / k, sym: sTok.c }; }
         else { od = `${bd ? 'buy' : 'sell'} ${solAmt(at / 1e9)} SOL @ ${+(mm * 10 ** ee * 1000).toFixed(4)}`; odx = { bid: bd ? 1 : 0, sol: at / 1e9, px: mm * 10 ** ee * 1000 }; } } } catch (e) {} }
     const mq = [...out, ...inn].some((c) => c.c === 'USDT') ? 'USDT' : 'USDC';   /* v2.45x: "Placed sell order · 0.1 SOL at 72.0500 USDC · Manifest", like Stellar and XRP */
     txt = mfK.includes(2) || od ? (odx ? `Placed ${odx.bid ? 'buy' : 'sell'} order · ${mfOB(odx, odx.sol)} at ${odx.sym ? odx.px.toFixed(2) : pxW(odx.px)} ${mq} · Manifest` : 'Placed an order · Manifest') + (out.length && mfK.includes(2) ? ` · ${coins(out)} set aside for it` : '') : mfK.includes(3) ? (mfK.includes(6) ? 'Order cancelled' : 'Moved from Manifest') + (inn.length ? ` · ${coins(inn) || inn.map(f).join(' + ')}${mfK.includes(6) ? ' back to wallet' : ''}` : '') + (mfK.includes(6) ? ' · Manifest' : '') : mfK.includes(6) ? 'Order placed or cancelled · Manifest' : 'Manifest account update';
-    return { txt, fee: payer ? fee : 0, err: !!m.err, mf: { place: odx, moved: mfK.includes(3) ? inn.filter((c) => c.mint === 'SOL' || usdM0.includes(c.mint) || (sMint && c.mint === sMint)).map((c) => ({ c: c.c, sol: c.mint === 'SOL' || (!!sMint && c.mint === sMint), v: c.v })) : [] } };
+    return { txt, fee: payer ? fee : 0, err: !!m.err, mf: { place: odx, ncx, moved: mfK.includes(3) ? inn.filter((c) => c.mint === 'SOL' || usdM0.includes(c.mint) || (sMint && c.mint === sMint)).map((c) => ({ c: c.c, sol: c.mint === 'SOL' || (!!sMint && c.mint === sMint), v: c.v })) : [] } };
   }
   /* v2.42g (Jeff: "It says Swap. It should say sold .1 at $72.xx"): a SOL ↔ dollar swap reads as a trade, at the price, with
      Liquidfi's fee left out of the SOL amount, and the venue that filled it */
@@ -4546,6 +4549,148 @@ async function solSendGo() {
       tPendSet(p, r.state === 'pending' ? 'Not confirmed yet' : 'Not sent', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'check the wallet in a minute before trying again' : r.state === 'expired' ? 'it expired before Solana took it; nothing moved' : solTxErr(r.err), true);
       solResult(r, 'Send');
     } catch (e) { tPendSet(p, 'Not sent', 'red', e.message || String(e), true); toast(e.message || String(e), 6000); } }, false, 'b-acc', 'Sending…', true);
+}
+
+/* ---------- v2.54a Cash out / cash in (Jeff: "lets finish Money gram"). USDC on Solana through MoneyGram Ramps, non-custodial: the partner's
+   page runs in a frame (no outside code in this page, the same rule as the IPFS reader); when the user cashes out, the frame asks for a USDC
+   transfer and THIS wallet builds, shows and signs it. The secret key and the location rules (sanctions, no VPN) live on the Liquidfi server.
+   Partner terms §3: the partner's name is not used on our own buttons or text until they approve it in writing; their page shows it. */
+const MG_USDC = { mainnet: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', devnet: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU' };
+const MG_HOSTS = { sandbox: 'playground.xramps.moneygram.com', production: 'xramps.moneygram.com' };
+const MG_END = ['completed', 'paid_out', 'failed', 'quote_expired', 'refunded', 'refund_failed'];
+const MG_ST = { created: 'Started', validated: 'Started', pending_kyc: 'Checking ID', pending_commit: 'Waiting', committed: 'Waiting for your cash', awaiting_funds: 'Waiting for your USDC', funds_received: 'USDC received', completed: 'Ready', paid_out: 'Picked up', failed: 'Failed', quote_expired: 'Expired', refund_requested: 'Refund asked', refund_mgi_pending: 'Refund on the way', refund_mgi_success: 'Refund on the way', refunded: 'Refunded', refund_failed: 'Refund failed' };
+const MG = { info: null, at: 0, ov: null, poll: {} };
+function mgRecs() { try { const L = JSON.parse(localStorage.getItem('ksw_mg') || '[]'); return Array.isArray(L) ? L : []; } catch (e) { return []; } }
+function mgSave(L) { try { localStorage.setItem('ksw_mg', JSON.stringify(L.slice(0, 30))); } catch (e) {} }
+function mgPut(r) { const L = mgRecs(), i = L.findIndex((x) => x.id === r.id); if (i >= 0) L[i] = { ...L[i], ...r }; else L.unshift(r); mgSave(L); return L; }
+async function mgInfo(fresh) {
+  if (!S.stopUrl) return null;
+  if (!fresh && MG.info && Date.now() - MG.at < 600000) return MG.info;
+  try { MG.info = await stopApi('/mg/info', {}); MG.at = Date.now(); } catch (e) { MG.info = null; MG.at = Date.now(); }
+  return MG.info;
+}
+const mgOnHere = () => !!(MG.info && MG.info.on && MG.info.net === solNet());
+/* exact decimal string → base units (no floating point) */
+function mgUnits(s, d) { const m = /^(\d{1,12})(?:\.(\d{1,18}))?$/.exec(String(s || '').trim()); if (!m) return null; const f = (m[2] || '').padEnd(d, '0'); if (f.length > d && /[1-9]/.test(f.slice(d))) return null; return BigInt(m[1]) * 10n ** BigInt(d) + BigInt(f.slice(0, d) || '0'); }
+function mgSheet() {
+  const o = solOwn(solSel); if (!o) return toast('Choose one of your Solana wallets.');
+  if (!mgOnHere()) return toast(MG.info && MG.info.on ? `Cash out / in runs on Solana ${MG.info.net === 'devnet' ? 'Devnet (test mode): switch Settings → Network to Testnet' : 'Mainnet: switch Settings → Network to Mainnet'}.` : 'Cash out / in is not available yet.');
+  const d = SOLA[o.addr], mint = MG_USDC[solNet()], u = d && d.toks.find((t) => t.mint === mint), test = MG.info.env !== 'production';
+  const L = mgRecs().filter((r) => r.addr === o.addr);
+  sheet(`<div><h2>Cash out / cash in</h2><div class="mu" style="font-size:14.5px">USDC on Solana${test ? ' · <b class="amb">test mode (Devnet)</b>' : ''} · from ${esc(o.name)}</div></div>
+    <button class="b-grn big" data-act="mgGo" data-v="off-ramp">Cash out · USDC → cash</button>
+    <div class="mu" style="font-size:13.5px;margin-top:-6px">Send USDC from this wallet and pick up cash at a store. You have ${u ? m2(u.amt) : '0.00'} USDC.</div>
+    <button class="b-out big" data-act="mgGo" data-v="on-ramp">Cash in · cash → USDC</button>
+    <div class="mu" style="font-size:13.5px;margin-top:-6px">Pay cash at a store; USDC comes to this wallet.</div>
+    <div class="mu" style="font-size:13px">The partner checks your ID and shows its fee and the exact amounts before you confirm. A cash out sends USDC only after you approve it here. Not available in sanctioned regions or over a VPN.</div>
+    ${L.length ? `<span class="lbl">Recent</span><div class="card rows" id="mgList" style="padding:4px 14px">${L.slice(0, 8).map(mgRow).join('')}</div>` : ''}`);
+  L.filter((r) => !MG_END.includes(r.st)).slice(0, 5).forEach((r) => mgPoll(r, 1));
+}
+const mgStTxt = (r) => (r.type === 'cash-in' && r.st === 'completed' ? 'Done' : MG_ST[r.st] || r.st || 'Started');
+function mgRow(r) {
+  const st = mgStTxt(r), bad = /fail|expired/i.test(r.st || ''), ok = ['completed', 'paid_out', 'refunded'].includes(r.st);
+  return `<div class="r" data-mgr="${esc(r.id)}" style="gap:10px"><span style="display:flex;flex-direction:column;min-width:0"><span>${r.type === 'cash-in' ? 'Cash in' : 'Cash out'}${r.amt ? ' · ' + esc(String(r.amt)) + ' USDC' : ''}</span><span class="mu" style="font-size:12.5px">${r.ref ? 'Ref ' + esc(r.ref) + ' · ' : ''}${esc(new Date(r.at).toLocaleString())}</span></span>
+    <span style="display:flex;align-items:center;gap:8px;white-space:nowrap"><b class="${bad ? 'red' : ok ? 'grn' : 'amb'}" style="font-size:13.5px">${esc(st)}</b><button class="b-out sm" data-act="mgView" data-id="${esc(r.id)}">View</button></span></div>`;
+}
+function mgPaintList() { const el = $('#mgList'); if (!el) return; const o = solOwn(solSel); el.innerHTML = mgRecs().filter((r) => o && r.addr === o.addr).slice(0, 8).map(mgRow).join(''); }
+async function mgGo(mode, view) {
+  const o = solOwn(solSel); if (!o || !mgOnHere()) return;
+  const env = MG.info.env, ts = Date.now();
+  let j; try { j = await stopApi('/mg/session', { address: o.addr, mode, ts, sig: stopSig(solKp(o), `liquidfi-stops:mg:${env}:${o.addr}:${mode}:${ts}`) }); }
+  catch (e) { return toast(e.message || String(e), 7000); }
+  let u; try { u = new URL(j.url); } catch (e) { return toast('The cash partner sent a bad page address.'); }
+  if (u.protocol !== 'https:' || u.hostname !== MG_HOSTS[j.env] || j.env !== env || j.net !== solNet()) return toast('The cash partner sent an unexpected page. Nothing was opened.');
+  closeSheet(); mgFrame(o, mode, j, u.origin, view);
+}
+function mgFrame(o, mode, j, origin, view) {
+  mgClose();
+  const ov = document.createElement('div'); ov.id = 'mgOv';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;max-width:480px;margin:0 auto';
+  ov.innerHTML = `<div class="r" style="padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--bd)"><b>${mode === 'on-ramp' ? 'Cash in' : 'Cash out'}${j.env !== 'production' ? ' · test mode' : ''}</b><button class="b-out sm" data-act="mgClose">Close</button></div>`;
+  const f = document.createElement('iframe'); f.src = j.url; f.title = 'Cash out / cash in'; f.allow = 'camera; clipboard-write'; f.style.cssText = 'flex:1;border:0;width:100%;background:#fff';
+  ov.appendChild(f); document.body.appendChild(ov); navPush({ t: 'mg' });
+  const st = MG.ov = { o, mode, j, origin, f, ov, view, tx: null, busy: 0 };
+  st.on = (e) => mgMsg(st, e); window.addEventListener('message', st.on);
+}
+function mgClose(fromBack) { const st = MG.ov; if (!st) return; MG.ov = null;
+  if (!fromBack) { const top = NAV.slice().reverse().find((x) => x.t === 'mg'); if (top) top.t = 'dead'; } window.removeEventListener('message', st.on); try { st.f.src = 'about:blank'; } catch (e) {} st.ov.remove(); if (MG.ask) { const a = MG.ask; MG.ask = null; a(false); } }
+function mgPost(st, type, payload) { try { st.f.contentWindow.postMessage({ type, payload }, st.origin); } catch (e) {} }
+async function mgMsg(st, e) {
+  if (MG.ov !== st || e.origin !== st.origin || e.source !== st.f.contentWindow) return;   /* only the partner's frame, nothing else */
+  const m = e.data || {}, p = m.payload || {}, net = solNet(), mint = MG_USDC[net];
+  if (m.type === 'RAMPS_READY') {
+    const cfg = { sessionToken: st.j.token, wallet: { address: st.o.addr, chain: 'solana', asset: 'USDC', walletType: 'non-custodial' } };
+    if (st.view) Object.assign(cfg, { mode: 'view', transactionId: st.view }); else cfg.transaction = { type: st.mode, asset: 'USDC' };
+    return mgPost(st, 'RAMPS_CONFIG', cfg);
+  }
+  if (m.type === 'RAMPS_CHECK_BALANCE') {
+    const d = await solLoad(st.o.addr, true).catch(() => SOLA[st.o.addr]), t = d && d.toks.find((x) => x.mint === mint), bal = t ? t.amt : 0;
+    return mgPost(st, 'RAMPS_BALANCE_RESULT', { balance: bal, sufficient: bal + 1e-9 >= (+p.amount || 0), asset: 'USDC', walletAddress: st.o.addr });
+  }
+  if (m.type === 'RAMPS_TRANSACTION_CREATED') {
+    st.tx = p; if (p.id) mgPut({ id: String(p.id), addr: st.o.addr, type: p.type || (st.mode === 'on-ramp' ? 'cash-in' : 'cash-out'), amt: p.amount, st: p.status || 'created', at: Date.now(), env: st.j.env, fee: p.fees && p.fees.total != null ? `${p.fees.total} ${p.fees.currency || ''}`.trim() : null });
+    return;
+  }
+  if (m.type === 'RAMPS_SIGN_TRANSACTION') {
+    if (st.busy) return; st.busy = 1;
+    try { const h = await mgSign(st, p); mgPost(st, 'RAMPS_SIGN_SUCCESS', { txHash: h, walletAddress: st.o.addr }); }
+    catch (er) { mgPost(st, 'RAMPS_SIGN_ERROR', { error: er.message || String(er) }); if (!/cancel/i.test(er.message || '')) toast(er.message || String(er), 7000); }
+    finally { st.busy = 0; }
+    return;
+  }
+  if (m.type === 'RAMPS_TRANSACTION_COMPLETE') {
+    if (p.id) { const r = mgPut({ id: String(p.id), addr: st.o.addr, type: p.type || (st.mode === 'on-ramp' ? 'cash-in' : 'cash-out'), amt: p.amount, st: p.status || 'created', ref: p.referenceNumber || null, at: Date.now(), env: st.j.env }).find((x) => x.id === String(p.id)); mgPoll(r); }
+    return;
+  }
+  if (m.type === 'RAMPS_TRANSACTION_FAILED') { if (p.transactionId) mgPut({ id: String(p.transactionId), addr: st.o.addr, st: 'failed', why: String(p.reason || '').slice(0, 200) }); return toast('Not done: ' + String(p.reason || 'the transfer failed').slice(0, 200), 8000); }
+  if (m.type === 'RAMPS_OPEN_URL') { try { const u = new URL(p.url); if (u.protocol === 'https:') window.open(u.href, '_blank', 'noopener'); } catch (er) {} return; }
+  if (m.type === 'RAMPS_CLOSE') { mgClose(); if (cur === 'sol') drawSol(); }
+}
+/* the partner asks for a USDC transfer; this wallet checks every field, shows it, and signs only on the user's OK */
+async function mgSign(st, t) {
+  const o = st.o, net = solNet(), mint = MG_USDC[net];
+  if (t.chain !== 'solana' || (t.asset && t.asset !== 'USDC')) throw new Error('Only USDC on Solana can be sent here.');
+  if (t.tokenAddress && t.tokenAddress !== mint) throw new Error('That is not USDC on this network. Nothing was sent.');
+  if (t.tokenDecimals != null && +t.tokenDecimals !== 6) throw new Error('Unexpected token details. Nothing was sent.');
+  const rn = t.requiredNetwork; if (rn && (rn === 'mainnet') !== (net === 'mainnet')) throw new Error(`This transfer is for Solana ${rn}; Liquidfi is on ${net === 'mainnet' ? 'Mainnet' : 'Devnet'}. Nothing was sent.`);
+  if (!solAddrOk(t.to) || t.to === o.addr) throw new Error('Bad destination. Nothing was sent.');
+  const units = mgUnits(t.amount, 6); if (!units || units <= 0n) throw new Error('Bad amount. Nothing was sent.');
+  const amt = Number(units) / 1e6, d = await solLoad(o.addr, true), u = d && d.toks.find((x) => x.mint === mint);
+  if (!u || BigInt(u.raw != null ? u.raw : Math.round(u.amt * 1e6)) < units) throw new Error(`Not enough USDC: this needs ${t.amount}, you have ${u ? +u.amt.toFixed(6) : 0}.`);
+  if (d.sol < 0.00002) throw new Error('This wallet needs a little SOL for the network fee.');
+  const src = u.ata || await solAta(o.addr, mint), ixs = [ixTokPay(src, mint, t.to, o.addr, units, 6, false)];
+  if (t.memo) { const mm = String(t.memo); if (mm.length > 200) throw new Error('Bad memo. Nothing was sent.'); ixs.push(ixSolMemo(o.addr, mm)); }
+  const ok = await new Promise((res) => {
+    MG.ask = res;
+    sheet(`<div><h2>Send ${esc(m2(amt))} USDC for cash out?</h2><div class="mu" style="font-size:14.5px">Solana${net === 'devnet' ? ' Devnet (test)' : ''} · from ${esc(o.name)}</div></div>
+      <div class="card rows" style="padding:4px 14px"><div class="r"><span>Send</span><b class="mono">${esc(t.amount)} USDC</b></div><div class="r"><span>To</span><span class="mono" style="font-size:13px">${esc(t.to.slice(0, 6))}…${esc(t.to.slice(-6))}</span></div>${t.memo ? `<div class="r"><span>Memo</span><span class="mono" style="font-size:13px">${esc(String(t.memo).slice(0, 60))}</span></div>` : ''}<div class="r"><span>Network fee</span><span>about 0.00001 SOL</span></div>${st.tx && st.tx.fees && st.tx.fees.total != null ? `<div class="r"><span>Cash partner fee</span><span>${esc(String(st.tx.fees.total))} ${esc(st.tx.fees.currency || '')}</span></div>` : ''}</div>
+      <div class="mu" style="font-size:13px">The cash partner's account for this cash out. After it lands, they give you a reference number for pickup.</div>
+      <button class="b-grn big" data-act="mgSignOk">Send USDC</button><button class="b-out" data-act="mgSignNo">Cancel</button>`);
+  });
+  if (!ok) throw new Error('Cancelled. Nothing was sent.');
+  await solSim(o, ixs);
+  const pd = tPend(`Cash out ${m2(amt)} USDC`, 'solsend', o.addr);
+  const r = await solSendIxs(o, ixs, null);
+  if (r.state === 'ok') { tpTx(pd, 'sol', r.sig); tPendSet(pd, '✓ Sent', 'grn', 'the cash partner has it; your reference number comes next', true); delete SOLA[o.addr]; if (st.tx && st.tx.id) mgPut({ id: String(st.tx.id), addr: o.addr, sig: r.sig }); return r.sig; }
+  tPendSet(pd, r.state === 'pending' ? 'Not confirmed yet' : 'Not sent', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'check the wallet in a minute' : r.state === 'expired' ? 'it expired; nothing moved' : solTxErr(r.err), true);
+  if (r.state === 'pending' && r.sig) return r.sig;
+  throw new Error(r.state === 'expired' ? 'The transfer expired before Solana took it. Nothing moved.' : 'The transfer did not go through: ' + solTxErr(r.err));
+}
+function mgAnswer(ok) { const a = MG.ask; MG.ask = null; if (a) { pending = null; closeSheet(); a(ok); } }
+async function mgPoll(r, once) {
+  if (!r || !r.id || MG.poll[r.id] || MG_END.includes(r.st)) return; MG.poll[r.id] = 1;
+  const o = solOwn(r.addr); let n = 0;
+  try {
+    while (o && n++ < (once ? 1 : 60)) {
+      const env = r.env || (MG.info && MG.info.env) || 'sandbox', ts = Date.now();
+      let j; try { j = await stopApi('/mg/status', { address: o.addr, id: r.id, ts, sig: stopSig(solKp(o), `liquidfi-stops:mg-st:${env}:${o.addr}:${r.id}:${ts}`) }); } catch (e) { break; }
+      const s = j.status || (j.tx || {}).status;
+      if (s && s !== r.st) { r = mgPut({ id: r.id, st: s, ref: (j.tx || {}).referenceNumber || r.ref || null }).find((x) => x.id === r.id); mgPaintList();
+        if (['completed', 'paid_out', 'refunded', 'refund_failed', 'failed'].includes(s)) toast(`${r.type === 'cash-in' ? 'Cash in' : 'Cash out'}: ${mgStTxt(r)}${r.type === 'cash-in' && s === 'completed' ? ', USDC is in your wallet' : ''}${r.ref && s === 'completed' && r.type !== 'cash-in' ? ' for pickup · ref ' + r.ref : ''}`, 8000); }
+      if (MG_END.includes(s)) break;
+      if (!once) await sleep(15000);
+    }
+  } finally { delete MG.poll[r.id]; }
 }
 
 /* v2.40q (Jeff: "why not just send SOL fees instead of USDC?"): Liquidfi's fee is paid in SOL, worth SOL_FEE.bps of what you
@@ -5710,6 +5855,11 @@ function stHave() {
   const d = SOLA[solSel], Q = stQ(); if (!d) return { sol: 0, q: 0, qt: null };
   const t = d.toks.find((x) => x.mint === Q.mint); return { sol: Math.max(0, d.sol - SOL_KEEP), q: t ? t.amt : 0, qt: t };
 }
+/* v2.53o (Jeff: "After I submit the order ... It should go back to the initial Buy order entry"): the inline form goes back to Market · Buy, empty */
+function stFormReset() {
+  ['#stAmt', '#stPx', '#stStop', '#stSl'].forEach((k) => { if ($(k)) $(k).value = ''; }); if ($('#stDays')) $('#stDays').value = '30'; ST.mode = 'mkt'; ST.side = 'buy';   /* SOL stops default to 30 days */
+  if (cur === 'strade' && $('#stGo')) { stPaintForm(); stEst(); }
+}
 function stPaintForm() {
   $$('#stSide button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.side)); $$('#stMode button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.mode)); $$('#stQ button').forEach((b) => b.classList.toggle('on', b.dataset.v === ST.q));
   const h = stHave(), g = $('#stGo'); g.textContent = ST.mode === 'stop' ? `Review ${ST.side === 'buy' ? 'Buy' : 'Sell'} Stop` : ST.mode === 'lim' ? `Review ${ST_LT[ST.lt] || 'Limit'} ${ST.side === 'buy' ? 'Buy' : 'Sell'}` : ST.side === 'buy' ? 'Review Buy Order' : 'Review Sell Order'; g.className = (ST.side === 'buy' ? 'b-grn' : 'b-red') + ' big'; g.disabled = false; sstPaintForm();
@@ -6726,17 +6876,18 @@ function mfTrack(addr, M) {
   for (const [k, [pa, px, bid, q]] of Object.entries(T.snap)) { if (q !== M.q) continue; const na = now[k] ? now[k][0] : 0;
     if (!now[k] && !T.cx[k]) full++;
     if (now[k] && na < pa) { T.shr = T.shr || {}; T.shr[k] = 1; }
-    if (now[k] ? na < pa : !T.cx[k]) { const n = (pa - na) / 10 ** M.bd; if (n >= 0.000001) F.push({ t: Date.now(), bid, sol: +n.toFixed(9), px, q, ...(mfIsStk(q) ? { sym: M.sym, sh: +(n * mfKq(q)).toFixed(9), spx: +mfPxS(q, px).toFixed(6) } : {}) }); }
+    if (now[k] ? na < pa : !T.cx[k]) { const n = (pa - na) / 10 ** M.bd; if (n >= 0.000001) F.push({ t: Date.now(), bid, sol: +n.toFixed(9), px, q, ...(now[k] ? { part: 1 } : {}), ...(mfIsStk(q) ? { sym: M.sym, sh: +(n * mfKq(q)).toFixed(9), spx: +mfPxS(q, px).toFixed(6) } : {}) }); }
     if (!now[k]) { delete T.snap[k]; delete T.cx[k]; if (T.shr) delete T.shr[k]; } }
   Object.assign(T.snap, now);
   if (T.pend && T.pend.q === M.q && Object.values(now).some((v) => v[2] === T.pend.bid && Math.abs(v[1] - T.pend.px) < 1e-6)) delete T.pend;
   if (F.length) { T.fills.unshift(...F); if (T.fills.length > 60) T.fills.length = 60;
-    const w = solList().find((x) => x.addr === addr); toast(`Order filled: ${F.map(mfFillTxt).join('; ')}${w ? ' · ' + w.name : ''}`, 7000); }
+    const w = solList().find((x) => x.addr === addr); toast(`${F.every((f) => f.part) ? 'Part filled' : 'Order filled'}: ${F.map(mfFillTxt).join('; ')}${w ? ' · ' + w.name : ''}`, 7000); }
   mftSave();
   /* v2.42r (Jeff: "Why is it taking so long?"): a partly filled order whose leftover is worth under MF_TAIL dollars counts as filled:
      the leftover is cancelled and everything moves to the wallet in one transaction */
   const tails = mfMine(M, addr).filter((x) => x.sz >= MNF_DUST && x.sz * x.px < MF_TAIL && T.shr && T.shr[M.q + ':' + x.seq]).map((x) => String(x.seq));
-  if (s && (tails.length || ((Number(s.base) / 10 ** M.bd >= 0.000001 || Number(s.quote) / 10 ** M.qd >= 0.01) && (full || !mfMine(M, addr).some((x) => x.sz >= MNF_DUST))))) setTimeout(() => mfAuto(addr, M.q, tails), 0);
+  const free = s && (Number(s.base) / 10 ** M.bd >= 0.000001 || Number(s.quote) / 10 ** M.qd >= 0.01);
+  if (free && (tails.length || full || !mfMine(M, addr).some((x) => x.sz >= MNF_DUST))) setTimeout(() => mfAuto(addr, M.q, tails), 0);
   return F;
 }
 /* v2.42n (Jeff: "It should only move if the order is filled completely or the order is canceled"): partial fills stay on Manifest
@@ -6746,7 +6897,7 @@ function mfTrack(addr, M) {
 let MF_BUSY = 0; const MF_AUTO = {}, MF_TAIL = 1;
 async function mfMoveCore(o, q, d, tail = []) {   /* move everything this wallet has free on Manifest (and clear rounding dust + tiny leftovers) → amounts moved, or null */
   const M = await mfLoad(q), s = mfSeat(M, o.addr); if (!s) return null; d = d || await solLoad(o.addr, true);
-  const tl = mfMine(M, o.addr).filter((y) => y.sz >= MNF_DUST && tail.includes(String(y.seq)) && y.sz * y.px < MF_TAIL);
+  const tl = [];   /* v2.53q (Jeff: "move the rest but leave the order open"): a small leftover is never cancelled; only what's free moves */
   const dl = [...mfMine(M, o.addr).filter((y) => y.sz < MNF_DUST), ...tl]; mfCxMark(o.addr, M.q, dl.map((y) => y.seq));
   const mv = { sol: Number(s.base) / 10 ** M.bd, q: Number(s.quote) / 10 ** M.qd, c: M.qn || M.q, mq: M.q, tail: tl.reduce((a, y) => a + y.sz * y.px, 0) }, ixs = await mfWithdrawIxs(o, d, M, dl); if (!ixs.length) return null;
   const r = await solSendIxs(o, ixs); if (r.state !== 'ok') throw new Error('Move did not go through: ' + (r.state === 'failed' ? solTxErr(r.err) : r.state));
@@ -6762,8 +6913,8 @@ async function mfAuto(addr, q, tail = []) {
       /* v2.42p (Jeff: "Where's my fill?"): it filled within seconds of posting, before the app ever saw it resting */
       if (P && P.q === q && Date.now() - P.t < 864e5 && (P.bid ? Math.abs(m.sol - P.sol) <= Math.max(0.0005, P.sol * 0.002) : Math.abs(m.q - P.sol * P.px) <= Math.max(0.02, P.sol * P.px * 0.003))) {
         const f = { t: Date.now(), bid: P.bid, sol: P.sol, px: P.px, q, ...(mfIsStk(q) ? { sym: mfSymQ(q), sh: +(P.sol * mfKq(q)).toFixed(9), spx: +mfPxS(q, P.px).toFixed(6) } : {}) }; T.fills.unshift(f); if (T.fills.length > 60) T.fills.length = 60; delete T.pend; mftSave(); fl = 'Order filled: ' + mfFillTxt(f) + '. '; }
-      if (m.tail && !fl) fl = `Order filled (the last $${m.tail.toFixed(2)} was cancelled). `;
-      toast(`${fl}Moved ${mfMovedTxt(m)} from Manifest to your wallet${w ? ' · ' + w.name : ''}.`, 7000);
+      if (tail.length && !fl) fl = 'Part of your order filled. ';
+      toast(`${fl}Moved ${mfMovedTxt(m)} from Manifest to your wallet${w ? ' · ' + w.name : ''}.${tail.length ? ' The rest of the order stays open.' : ''}`, 7000);
       setTimeout(() => { if (cur === 'strade' && solSel === addr) stFills(); }, 4000);
       if (cur === 'strade' && addr === solSel) drawSTrade(); else if (cur === 'sol' && addr === solSel) drawSol(); else if (cur === 'stk' && addr === solSel) skMinePaint().catch(() => {}); } }
   catch (e) { MF_AUTO[k] = Date.now() + 300000; }
@@ -6784,14 +6935,25 @@ function mfStory(L, addr) {
   const out = {}, open = [];
   for (const s of [...(L || [])].filter((x) => !x.fill).sort((a, b) => (a.blockTime || 0) - (b.blockTime || 0))) {
     const x = SOLTX[s.signature + addr]; if (!x || !x.mf) continue; const P = x.mf.place;
-    if (P) { open.push({ ...P, sig: s.signature }); out[s.signature] = { txt: `Placed ${P.bid ? 'buy' : 'sell'} order · ${mfOB(P, P.sol)} at ${pxW(P.px)} ${P.c || 'USDC'} · Manifest`, trade: false, place: P }; continue; }
+    if (P) {
+      /* v2.53q (Jeff: "I did a price change"): a place that also cancels, with nothing set aside, is an Edit: the same order at its new price */
+      const cand = x.mf.ncx && !(x.mf.moved || []).length ? open.map((o, k) => k).reverse().filter((k) => open[k].bid === P.bid && !!open[k].sym === !!P.sym) : [], ei = cand.length ? cand.find((k) => Math.abs(open[k].sol - P.sol) <= Math.max(1e-6, P.sol * 0.002)) ?? cand[0] : undefined;   /* the same size first, else the newest */
+      if (ei != null) { const o0 = open[ei]; open[ei] = { ...P, sig: o0.sig }; out[s.signature] = { txt: `Changed ${P.bid ? 'buy' : 'sell'} order · ${mfOB(P, P.sol)} now at ${pxW(P.px)} ${P.c || 'USDC'} · Manifest`, trade: false, w: [o0.sig], edit: { ...P } }; continue; }
+      open.push({ ...P, sig: s.signature }); out[s.signature] = { txt: `Placed ${P.bid ? 'buy' : 'sell'} order · ${mfOB(P, P.sol)} at ${pxW(P.px)} ${P.c || 'USDC'} · Manifest`, trade: false, place: P }; continue; }
     const fills = [], backs = [], w = [], parts = [];
     for (const c of x.mf.moved || []) {
-      /* v2.42r: a fill may be short by a cancelled leftover worth under MF_TAIL dollars */
-      let i = open.findIndex((o) => (c.sol ? o.bid && c.v <= o.sol + 0.0005 && o.sol - c.v <= Math.max(0.0005, o.sol * 0.002, MF_TAIL / o.px) : !o.bid && c.v <= o.sol * o.px + 0.02 && o.sol * o.px - c.v <= Math.max(0.02, o.sol * o.px * 0.003, MF_TAIL)));
+      /* v2.42r: a fill may be short by a cancelled leftover worth under MF_TAIL dollars (only when this transaction cancelled something) */
+      const tl = x.mf.ncx ? MF_TAIL : 0;
+      let i = open.findIndex((o) => (c.sol ? o.bid && c.v <= o.sol + 0.0005 && o.sol - c.v <= Math.max(0.0005, o.sol * 0.002, tl / o.px) : !o.bid && c.v <= o.sol * o.px + 0.02 && o.sol * o.px - c.v <= Math.max(0.02, o.sol * o.px * 0.003, tl)));
       if (i >= 0) { const o = open.splice(i, 1)[0], n = c.sol ? c.v : c.v / o.px, nn = Math.abs(n - o.sol) <= Math.max(0.0005, o.sol * 0.002) ? o.sol : n;
-        fills.push(`${o.bid ? 'Bought' : 'Sold'} ${mfOB(o, nn)} at ${pxW(o.px)} ${c.sol ? 'USDC' : c.c} · Manifest`); w.push(o.sig); parts.push({ k: 'fill', o, c, n: nn }); continue; }
+        fills.push(`${o.bid ? 'Bought' : 'Sold'} ${mfOB(o, nn)} at ${pxW(o.px)} ${c.sol ? 'USDC' : c.c} · Manifest`); w.push(o.sig); parts.push({ k: 'fill', o, c, n: nn });
+        if (x.mf.ncx && nn < o.sol - Math.max(1e-6, o.sol * 0.002)) { const c2 = (x.mf.moved || []).find((y) => y !== c && y.sol !== c.sol); if (c2) parts.push({ k: 'cx', o, c: c2 }); }   /* the leftover was cancelled */
+        continue; }
       i = open.findIndex((o) => (c.sol ? !o.bid && Math.abs(o.sol - c.v) <= Math.max(0.0005, o.sol * 0.002) : o.bid && Math.abs(o.sol * o.px - c.v) <= Math.max(0.02, o.sol * o.px * 0.003)));
+      /* v2.53q (Jeff: "move the rest but leave the order open"): proceeds moved while the order still rests = a part fill; the order stays open, smaller */
+      if (i < 0 && !x.mf.ncx) { const j = open.findIndex((o) => (c.sol ? o.bid && c.v > 0 && c.v < o.sol : !o.bid && c.v > 0 && c.v < o.sol * o.px));
+        if (j >= 0) { const o = open[j], n = c.sol ? c.v : c.v / o.px; open[j] = { ...o, sol: Math.max(0, o.sol - n) };
+          fills.push(`${o.bid ? 'Bought' : 'Sold'} ${mfOB(o, n)} at ${pxW(o.px)} ${c.sol ? 'USDC' : c.c} · Manifest (rest still open)`); w.push(o.sig); parts.push({ k: 'pfill', o, c, n }); continue; } }
       if (i >= 0) { const o = open.splice(i, 1)[0]; backs.push(`Order cancelled · ${o.bid ? 'buy' : 'sell'} at ${pxW(o.px)} USDC · ${c.sol ? mfOB(o, c.v) : m2(c.v) + ' ' + c.c} back to wallet · Manifest`); w.push(o.sig); parts.push({ k: 'cx', o, c }); }
     }
     if (fills.length) out[s.signature] = { txt: fills.join('; '), trade: true, w, parts };
@@ -6805,30 +6967,30 @@ function mfStory(L, addr) {
 function solGroups(L, addr, STR) {
   const byT = [...(L || [])].filter((x) => !x.fill).sort((a, b) => (a.blockTime || 0) - (b.blockTime || 0)), G = {}, of = {};
   for (const s of byT) { const r = STR[s.signature]; if (r && r.place) { G[s.signature] = { id: s.signature, t: s.blockTime || 0, sigs: [s.signature], place: r.place }; of[s.signature] = s.signature; } }
-  for (const s of byT) { const r = STR[s.signature]; if (r && r.w) for (const ps of r.w) if (G[ps] && !G[ps].sigs.includes(s.signature)) { G[ps].sigs.push(s.signature); if (!of[s.signature]) of[s.signature] = ps; } }
+  for (const s of byT) { const r = STR[s.signature]; if (r && r.w) for (const ps of r.w) if (G[ps] && !G[ps].sigs.includes(s.signature)) { G[ps].sigs.push(s.signature); if (!of[s.signature]) of[s.signature] = ps; if (r.edit) { G[ps].px0 = G[ps].px0 || G[ps].place.px; G[ps].place = { ...G[ps].place, px: r.edit.px }; G[ps].et = s.blockTime || 0; } } }
   for (const s of byT) { const x = SOLTX[s.signature + addr]; if (!x || !x.ioc || of[s.signature]) continue;
     const g = Object.values(G).find((g) => { const dt = g.t - (s.blockTime || 0); return dt >= 0 && dt <= 30 && (!x.ioc.ok || x.ioc.bid === g.place.bid); });
     if (g) { g.sigs.unshift(s.signature); of[s.signature] = g.id; } }
   /* v2.42s (Jeff: "Are those the same order?"): part-fills the app saw while the order rested belong to that order's line */
   const bt = (sig) => (L.find((y) => y.signature === sig) || {}).blockTime || 0, TF = (mftOf(addr).fills || []);
-  for (const g of Object.values(G)) { const done = g.sigs.some((sg) => ((STR[sg] || {}).parts || []).some((q) => q.o.sig === g.id)), end = done ? Math.max(...g.sigs.map(bt)) + 90 : Infinity;
+  for (const g of Object.values(G)) { const done = g.sigs.some((sg) => ((STR[sg] || {}).parts || []).some((q) => q.o.sig === g.id && q.k !== 'pfill')), end = done ? Math.max(...g.sigs.map(bt)) + 90 : Infinity;
     g.pf = TF.filter((f) => f.bid === g.place.bid && !!f.sym === !!g.place.sym && Math.abs(+(f.spx || f.px) - g.place.px) < (f.sym ? 1e-3 : 1e-6) && f.t / 1000 >= g.t - 5 && f.t / 1000 <= end); }
   for (const g of Object.values(G)) g.last = g.sigs.reduce((a, b) => ((L.find((y) => y.signature === b) || {}).blockTime || 0) >= ((L.find((y) => y.signature === a) || {}).blockTime || 0) ? b : a);
   return { G, of };
 }
 function solGroupHtml(g, L, addr, STR) {   /* v2.42t (Jeff: "why so many updates? Maybe just 1"): one line, one short summary inside */
-  const P = g.place, sd = P.bid ? 'buy' : 'sell', Sd = P.bid ? 'Bought' : 'Sold', tr = [], route = []; let fee = 0, cx = null, mf = null, cxc = null;
+  const P = g.place, sd = P.bid ? 'buy' : 'sell', Sd = P.bid ? 'Bought' : 'Sold', tr = [], route = []; let fee = 0, cx = null, mf = null, cxc = null, done = false;
   const tm = (t) => (t ? new Date(t * 1000).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '');
   let lf = { sol: 0, usd: 0, val: 0 };
   for (const sig of g.sigs) { const x = SOLTX[sig + addr] || {}, r = STR[sig] || {}; fee += x.fee || 0;
     if (x.lfee && x.ioc && x.ioc.ok) { lf.sol += x.lfee.sol; lf.usd += x.lfee.usd; lf.val += x.ioc.sol * x.ioc.px; }
     if (x.ioc) { route.push(`${x.ioc.ven || 'Jupiter'} (IOC${x.ioc.ok ? ' ' + Sd.toLowerCase() + ' ' + solAmt(x.ioc.sol) : ', not filled'})`); if (x.ioc.ok) tr.push({ sol: x.ioc.sol, px: x.ioc.px, ven: x.ioc.ven || 'Jupiter', t: (L.find((y) => y.signature === sig) || {}).blockTime || 0 }); }
-    for (const pt of (r.parts || []).filter((q) => q.o.sig === g.id)) { if (pt.k === 'fill') { mf = pt.n || P.sol; tr.push({ sol: mf, px: P.px, ven: 'Manifest' }); } else { cx = pt; cxc = pt.c; } } }
+    for (const pt of (r.parts || []).filter((q) => q.o.sig === g.id)) { if (pt.k === 'fill' || pt.k === 'pfill') { const n = pt.k === 'fill' ? pt.n || P.sol : pt.n; mf = (mf || 0) + n; tr.push({ sol: n, px: pt.o.px, ven: 'Manifest' }); if (pt.k === 'fill') done = true; } else { cx = pt; cxc = pt.c; } } }
   const pf = (g.pf || []).map((f) => (f.sym ? { ...f, sol: f.sh || f.sol, px: f.spx || f.px } : f)), B = (n) => mfOB(P, n);
   if (mf == null) for (const f of pf) tr.push({ sol: f.sol, px: +f.px, ven: 'Manifest', pf: 1 });
   const tot = tr.reduce((a, b) => a + b.sol, 0), vens = [...new Set(tr.map((t) => t.ven))], onM = tr.filter((t) => t.ven === 'Manifest').reduce((a, b) => a + b.sol, 0);
   const avg = tot ? tr.reduce((a, b) => a + b.sol * b.px, 0) / tot : 0, same = tr.every((t) => Math.abs(t.px - avg) < 1e-6);
-  const left = mf != null || cx ? 0 : Math.max(0, P.sol - onM);
+  const left = done || cx ? 0 : Math.max(0, P.sol - Math.max(onM, pf.reduce((a, f) => a + f.sol, 0)));
   const tail = left > 1e-9 && tot ? ` · ${B(left)} still open at ${pxW(P.px)}` : cx && tot ? ' · rest cancelled' : '';   /* v2.45x: the one trade wording */
   const head = (tot ? `${Sd} ${B(tot)} at ${pxW(avg)} ${P.c || 'USDC'}${same ? '' : ' (average)'} · ${vens.join(' + ')}`
     : cx ? `Order cancelled · ${sd} ${B(P.sol)} at ${pxW(P.px)} ${P.c || 'USDC'} · Manifest` : `Placed ${sd} order · ${B(P.sol)} at ${pxW(P.px)} ${P.c || 'USDC'} · Manifest`) + tail;
@@ -6840,7 +7002,7 @@ function solGroupHtml(g, L, addr, STR) {   /* v2.42t (Jeff: "why so many updates
   if (mf != null) { const seen = pf.reduce((a, f) => a + f.sol, 0), rest = mf - seen; if (rest > Math.max(1e-6, mf * 0.001)) FL.push({ sol: rest, px: P.px, ven: 'Manifest', t: ls }); }
   FL.sort((a, b) => a.t - b.t);
   const fillRows = FL.length > 1 ? FL.map((f, i) => rw(`Fill ${i + 1}`, esc(`${B(f.sol)} @ ${f.ven === 'Manifest' ? f.px.toFixed(2) : f.px.toFixed(4)}${f.ven !== 'Manifest' ? ' · ' + f.ven : ''} · ${tm(f.t)}`))).join('') : '';
-  const body = rw('Order', esc(`Limit ${sd} ${B(P.sol)} @ ${+P.px.toFixed(4)}`))
+  const body = rw('Order', esc(`Limit ${sd} ${B(P.sol)} @ ${g.px0 ? +g.px0.toFixed(4) + ' → ' + +P.px.toFixed(4) : +P.px.toFixed(4)}`)) + (g.et ? rw('Price changed', esc(tm(g.et))) : '')
     + (route.length ? rw('Route', esc([...route, 'Manifest'].join(' → '))) : '')
     + (tot ? rw('Filled', esc(`${B(tot)}${parts > 1 ? ' in ' + parts + ' parts' : ''} · ${m2(tr.reduce((a, b) => a + b.sol * b.px, 0))} ${P.c || 'USDC'}`)) : '') + fillRows
     + (left > 1e-9 && !tot ? rw('Status', 'resting on Manifest') : left > 1e-9 ? rw('Still resting', esc(B(left))) : '')
@@ -11466,6 +11628,7 @@ function navPush(e) { const top = NAV[NAV.length - 1]; if (top && top.t === 'dea
 window.addEventListener('popstate', () => {
   const e = NAV.pop(); if (!e || !K) return;
   if (e.t === 'dead') { try { history.back(); } catch (er) {} return; }   // a sheet closed by its own button: skip to the next real step
+  if (e.t === 'mg') { if ($('#sheet').classList.contains('on')) closeSheet(true); mgClose(true); if (cur === 'sol') drawSol(); return; }   /* v2.54a: Back closes the cash out / in page */
   if ($('#sheet').classList.contains('on')) closeSheet(true);
   if (e.t === 'earnv') { EARN_VIEW = 'home'; if (cur === 'earn') drawEarn(); return; }   /* Back from Stellar / XRP Ledger pools → Earn home */
   if (e.t === 'scr' && e.prev && e.prev !== cur) { navHold = true; go(e.prev); navHold = false; }
@@ -11647,6 +11810,7 @@ if (window.visualViewport) { visualViewport.addEventListener('resize', vvFit); v
 function sheet(html) { if (!$('#sheet').classList.contains('on')) navPush({ t: 'sheet' }); $('#sheetIn').innerHTML = `<div style="width:40px;height:5px;border-radius:3px;background:var(--bd2);align-self:center"></div>` + html; $('#sheet').classList.add('on'); }
 function closeSheet(fromBack) { scanStop(); $$('#sheetIn video, #sheetIn audio').forEach((v) => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} });   /* v2.53l (Jeff: an NFT video kept looping after Close) */
   if (typeof NFT !== 'undefined') NFT.open = null;   /* v2.53m: a video or picture still downloading must not start in the closed window */
+  if (typeof MG !== 'undefined' && MG.ask) { const a2 = MG.ask; MG.ask = null; setTimeout(() => a2(false), 0); }   /* v2.54a: closing the cash-out OK sheet any way = cancel */
   const sh = $('#sheet'); if (!sh.classList.contains('on')) return; sh.classList.remove('on');  if ($('#wkSec') || $('#phW') || $('#sheetIn [data-act=secShow], #sheetIn [data-act=xrSecShow], #sheetIn [data-act=phShow]')) $('#sheetIn').innerHTML = ''; /* never leave a shown key or phrase in the page */ if (!fromBack) { const top = NAV[NAV.length - 1]; if (top && top.t === 'sheet') top.t = 'dead'; } }
 let pending = null;
 let pendingBusy = null, pendingTap = false;   // tap = one press sends (trades); otherwise press and hold   // what the hold button says while it waits for the ledger
@@ -12080,7 +12244,7 @@ function tPend(label, scr = 'trade', addr = tradeAddr, keepForm = false) {
   else if (scr === 'xswap') { if ($('#xsAmt')) $('#xsAmt').value = ''; XSW.q = null; ++XSW.seq; if ($('#xsInfo')) { xsInfo(''); xsPaintOut(); } }
   else if (scr === 'trade') { if ($('#tAmt')) $('#tAmt').value = ''; ['#tStop', '#tPx'].forEach((k) => { if ($(k)) $(k).value = ''; }); if (limMode() === 'custom' && $('#tLim')) $('#tLim').value = ''; T.stopTyped = T.pxTyped = false; if ($('#tDays')) $('#tDays').value = '1';   // stops default to 1 day
     T.mode = 'mkt'; T.side = 'buy';   // back to the normal order entry (Market · Buy), so it doesn't look like the order is still being entered
-    if (cur === 'trade') drawTrade(); } else if (scr === 'xtrade') { if (!keepForm) xtFormReset(); } else if (scr === 'send' && $('#sAmt')) $('#sAmt').value = '';
+    if (cur === 'trade') drawTrade(); } else if (scr === 'xtrade') { if (!keepForm) xtFormReset(); } else if (scr === 'strade') { if (!keepForm) stFormReset(); } else if (scr === 'xtrv') { if (!keepForm) rvFormReset(); } else if (scr === 'stk') { if (!keepForm) { STKT.mode = 'mkt'; STKT.side = 'buy'; } }   /* stocks: the next Buy opens the Market ticket */ else if (scr === 'send' && $('#sAmt')) $('#sAmt').value = '';
   tPendPaint(); const el = $(scr === 'send' ? '#sPend' : scr === 'swap' ? '#wPend' : scr === 'xswap' ? '#xsPend' : scr === 'xtrade' ? '#xtPend' : scr === 'xtrv' ? '#rvPend' : scr === 'earn' ? '#ePend' : scr === 'earnx' ? '#eXPend' : '#tPend'); if (el && el.firstElementChild && (cur === scr || (scr === 'earnx' && cur === 'earn') || (scr === 'xtrv' && cur === 'xtrade'))) el.firstElementChild.scrollIntoView({ block: 'center', behavior: 'smooth' });
   return p;
 }
@@ -13258,7 +13422,7 @@ document.addEventListener('click', async (e) => {
   const act = t.dataset.act; if (!act) return;
   const A = {
     setup: doSetup, exportVault, lock,
-    solAddSheet: () => solAddSheet(), solAddOk: () => solAdd(), solRcv: () => solRcvSheet(), jlAbout: () => jlAbout(), earnSol: () => earnSol(), earnSolW: () => earnSolOpen(t.dataset.addr), updGo: () => { const u = new URL(location.href); u.searchParams.set('u', Date.now()); location.replace(u.toString()); }, solBookCheck: () => solBookCheck(), solBookOnce: () => solBookOnce(), solScan: () => scanInline($('#soScan'), (r) => { $('#soTo').value = r.addr; SOCHK = null; $('#soChk').innerHTML = ''; $('#soChkBtn').textContent = 'Check and save address'; toast('Address scanned: ' + short(r.addr)); }, parseSolQR, 'a Solana address'), solBuy: phGate(() => solSel && onrBuySheet('solana', solSel)), solSendSheet: () => solSendSheet(), solSendGo: () => solSendGo(),
+    solAddSheet: () => solAddSheet(), solAddOk: () => solAdd(), solRcv: () => solRcvSheet(), mgSheet: () => mgSheet(), mgGo: () => mgGo(t.dataset.v), mgView: () => mgGo('off-ramp', t.dataset.id), mgClose: () => { mgClose(); if (cur === 'sol') drawSol(); }, mgSignOk: () => mgAnswer(true), mgSignNo: () => mgAnswer(false), jlAbout: () => jlAbout(), earnSol: () => earnSol(), earnSolW: () => earnSolOpen(t.dataset.addr), updGo: () => { const u = new URL(location.href); u.searchParams.set('u', Date.now()); location.replace(u.toString()); }, solBookCheck: () => solBookCheck(), solBookOnce: () => solBookOnce(), solScan: () => scanInline($('#soScan'), (r) => { $('#soTo').value = r.addr; SOCHK = null; $('#soChk').innerHTML = ''; $('#soChkBtn').textContent = 'Check and save address'; toast('Address scanned: ' + short(r.addr)); }, parseSolQR, 'a Solana address'), solBuy: phGate(() => solSel && onrBuySheet('solana', solSel)), solSendSheet: () => solSendSheet(), solSendGo: () => solSendGo(),
     solMax: () => { const d = SOLA[solSel], c = $('#soCoin').value; if (!d) return; $('#soAmt').value = c === 'SOL' ? String(Math.max(0, Math.floor((d.sol - SOL_KEEP) * 1e6) / 1e6)) : String((d.toks.find((x) => x.mint === c) || {}).amt || 0); },
     solBackup: () => solBackup(), solRemove: () => solRemove(), solVanPay: () => solVanPay(), solVanDrop: () => { SOLVANHIT = null; closeSheet(); toast('Discarded.'); },
     solSecCopy: () => { const o = solOwn(solSel); if (o && navigator.clipboard) navigator.clipboard.writeText(solSecret(o)).then(() => toast('Secret key copied. Paste it only into your password manager.')).catch(() => toast("Couldn't copy.")); },
