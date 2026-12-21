@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.53q</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54a</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -449,7 +449,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 <section class="scr" id="s-sol">
   <div class="top"><div class="l"><button class="ico back" id="soBack" data-go="bots" aria-label="Back">‹</button><div><h2 id="soName"></h2><div class="mono mu" style="font-size:13px" id="soAddr"></div></div></div><span id="soLive" style="font-size:13px"></span></div>
   <div class="card" style="gap:4px"><span class="mu" style="font-size:14px">Total value (USD est.)</span><span class="mono" style="font-size:31px;font-weight:600;color:var(--blu)" id="soTot">–</span></div>
-  <div id="soActs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+  <div id="soActs" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px"></div>
   <div id="soFund"></div>
   <div class="top" style="align-items:baseline"><span class="lbl">Balances</span><button class="b-out sm" data-act="solAssets" style="width:auto;min-height:30px;padding:0 12px">Assets ›</button></div>
   <div class="card rows" id="soBal" style="padding:4px 14px"></div>
@@ -741,7 +741,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.53q</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54a</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +775,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.53q · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.54a · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -16836,7 +16836,8 @@ async function drawSol() {
   const w = solList().find((x) => x.addr === solSel); if (!w) return go('bots'); $('#soBack').dataset.go = SOLBACK;
   $('#soName').textContent = w.name; $('#soAddr').textContent = short(w.addr) + (solNet() === 'devnet' ? ' · Devnet' : '');
   $('#soFull').textContent = w.addr;
-  $('#soActs').innerHTML = `<button class="b-light" data-act="solBuy" style="font-size:13.5px;padding:0 4px">Buy</button><button class="b-out" data-act="solSwap" style="font-size:13.5px;padding:0 4px">Swap</button><button class="b-out" data-act="solTrade" style="font-size:13.5px;padding:0 4px">Trade</button><button class="b-out" data-act="solSendSheet" style="font-size:13.5px;padding:0 4px">Send</button><button class="b-out" data-act="solRcv" style="font-size:13.5px;padding:0 4px">Receive</button>`;
+  $('#soActs').innerHTML = `<button class="b-light" data-act="solBuy" style="font-size:13.5px;padding:0 4px">Buy</button><button class="b-out" data-act="solSwap" style="font-size:13.5px;padding:0 4px">Swap</button><button class="b-out" data-act="solTrade" style="font-size:13.5px;padding:0 4px">Trade</button><button class="b-out" data-act="solSendSheet" style="font-size:13.5px;padding:0 4px">Send</button><button class="b-out" data-act="solRcv" style="font-size:13.5px;padding:0 4px">Receive</button>${mgOnHere() ? '<button class="b-out" data-act="mgSheet" style="font-size:13.5px;padding:0 4px">Cash</button>' : ''}`;
+  if (!MG.at || Date.now() - MG.at > 600000) mgInfo().then(() => { if (cur === 'sol' && solSel === w.addr && mgOnHere() && !$('#soActs [data-act="mgSheet"]')) $('#soActs').insertAdjacentHTML('beforeend', '<button class="b-out" data-act="mgSheet" style="font-size:13.5px;padding:0 4px">Cash</button>'); }).catch(() => {});
   const paint = SOLPAINT = () => { const d = SOLA[w.addr]; if (solSel !== w.addr) return;
     $('#soTot').textContent = d ? '$' + fx(solAllUsd(w.addr)) : '…';
     if (!d) return;
@@ -16861,7 +16862,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.53q';
+const APP_VER = 'v2.54a';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -17141,6 +17142,148 @@ async function solSendGo() {
       tPendSet(p, r.state === 'pending' ? 'Not confirmed yet' : 'Not sent', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'check the wallet in a minute before trying again' : r.state === 'expired' ? 'it expired before Solana took it; nothing moved' : solTxErr(r.err), true);
       solResult(r, 'Send');
     } catch (e) { tPendSet(p, 'Not sent', 'red', e.message || String(e), true); toast(e.message || String(e), 6000); } }, false, 'b-acc', 'Sending…', true);
+}
+
+/* ---------- v2.54a Cash out / cash in (Jeff: "lets finish Money gram"). USDC on Solana through MoneyGram Ramps, non-custodial: the partner's
+   page runs in a frame (no outside code in this page, the same rule as the IPFS reader); when the user cashes out, the frame asks for a USDC
+   transfer and THIS wallet builds, shows and signs it. The secret key and the location rules (sanctions, no VPN) live on the Liquidfi server.
+   Partner terms §3: the partner's name is not used on our own buttons or text until they approve it in writing; their page shows it. */
+const MG_USDC = { mainnet: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', devnet: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU' };
+const MG_HOSTS = { sandbox: 'playground.xramps.moneygram.com', production: 'xramps.moneygram.com' };
+const MG_END = ['completed', 'paid_out', 'failed', 'quote_expired', 'refunded', 'refund_failed'];
+const MG_ST = { created: 'Started', validated: 'Started', pending_kyc: 'Checking ID', pending_commit: 'Waiting', committed: 'Waiting for your cash', awaiting_funds: 'Waiting for your USDC', funds_received: 'USDC received', completed: 'Ready', paid_out: 'Picked up', failed: 'Failed', quote_expired: 'Expired', refund_requested: 'Refund asked', refund_mgi_pending: 'Refund on the way', refund_mgi_success: 'Refund on the way', refunded: 'Refunded', refund_failed: 'Refund failed' };
+const MG = { info: null, at: 0, ov: null, poll: {} };
+function mgRecs() { try { const L = JSON.parse(localStorage.getItem('ksw_mg') || '[]'); return Array.isArray(L) ? L : []; } catch (e) { return []; } }
+function mgSave(L) { try { localStorage.setItem('ksw_mg', JSON.stringify(L.slice(0, 30))); } catch (e) {} }
+function mgPut(r) { const L = mgRecs(), i = L.findIndex((x) => x.id === r.id); if (i >= 0) L[i] = { ...L[i], ...r }; else L.unshift(r); mgSave(L); return L; }
+async function mgInfo(fresh) {
+  if (!S.stopUrl) return null;
+  if (!fresh && MG.info && Date.now() - MG.at < 600000) return MG.info;
+  try { MG.info = await stopApi('/mg/info', {}); MG.at = Date.now(); } catch (e) { MG.info = null; MG.at = Date.now(); }
+  return MG.info;
+}
+const mgOnHere = () => !!(MG.info && MG.info.on && MG.info.net === solNet());
+/* exact decimal string → base units (no floating point) */
+function mgUnits(s, d) { const m = /^(\d{1,12})(?:\.(\d{1,18}))?$/.exec(String(s || '').trim()); if (!m) return null; const f = (m[2] || '').padEnd(d, '0'); if (f.length > d && /[1-9]/.test(f.slice(d))) return null; return BigInt(m[1]) * 10n ** BigInt(d) + BigInt(f.slice(0, d) || '0'); }
+function mgSheet() {
+  const o = solOwn(solSel); if (!o) return toast('Choose one of your Solana wallets.');
+  if (!mgOnHere()) return toast(MG.info && MG.info.on ? `Cash out / in runs on Solana ${MG.info.net === 'devnet' ? 'Devnet (test mode): switch Settings → Network to Testnet' : 'Mainnet: switch Settings → Network to Mainnet'}.` : 'Cash out / in is not available yet.');
+  const d = SOLA[o.addr], mint = MG_USDC[solNet()], u = d && d.toks.find((t) => t.mint === mint), test = MG.info.env !== 'production';
+  const L = mgRecs().filter((r) => r.addr === o.addr);
+  sheet(`<div><h2>Cash out / cash in</h2><div class="mu" style="font-size:14.5px">USDC on Solana${test ? ' · <b class="amb">test mode (Devnet)</b>' : ''} · from ${esc(o.name)}</div></div>
+    <button class="b-grn big" data-act="mgGo" data-v="off-ramp">Cash out · USDC → cash</button>
+    <div class="mu" style="font-size:13.5px;margin-top:-6px">Send USDC from this wallet and pick up cash at a store. You have ${u ? m2(u.amt) : '0.00'} USDC.</div>
+    <button class="b-out big" data-act="mgGo" data-v="on-ramp">Cash in · cash → USDC</button>
+    <div class="mu" style="font-size:13.5px;margin-top:-6px">Pay cash at a store; USDC comes to this wallet.</div>
+    <div class="mu" style="font-size:13px">The partner checks your ID and shows its fee and the exact amounts before you confirm. A cash out sends USDC only after you approve it here. Not available in sanctioned regions or over a VPN.</div>
+    ${L.length ? `<span class="lbl">Recent</span><div class="card rows" id="mgList" style="padding:4px 14px">${L.slice(0, 8).map(mgRow).join('')}</div>` : ''}`);
+  L.filter((r) => !MG_END.includes(r.st)).slice(0, 5).forEach((r) => mgPoll(r, 1));
+}
+const mgStTxt = (r) => (r.type === 'cash-in' && r.st === 'completed' ? 'Done' : MG_ST[r.st] || r.st || 'Started');
+function mgRow(r) {
+  const st = mgStTxt(r), bad = /fail|expired/i.test(r.st || ''), ok = ['completed', 'paid_out', 'refunded'].includes(r.st);
+  return `<div class="r" data-mgr="${esc(r.id)}" style="gap:10px"><span style="display:flex;flex-direction:column;min-width:0"><span>${r.type === 'cash-in' ? 'Cash in' : 'Cash out'}${r.amt ? ' · ' + esc(String(r.amt)) + ' USDC' : ''}</span><span class="mu" style="font-size:12.5px">${r.ref ? 'Ref ' + esc(r.ref) + ' · ' : ''}${esc(new Date(r.at).toLocaleString())}</span></span>
+    <span style="display:flex;align-items:center;gap:8px;white-space:nowrap"><b class="${bad ? 'red' : ok ? 'grn' : 'amb'}" style="font-size:13.5px">${esc(st)}</b><button class="b-out sm" data-act="mgView" data-id="${esc(r.id)}">View</button></span></div>`;
+}
+function mgPaintList() { const el = $('#mgList'); if (!el) return; const o = solOwn(solSel); el.innerHTML = mgRecs().filter((r) => o && r.addr === o.addr).slice(0, 8).map(mgRow).join(''); }
+async function mgGo(mode, view) {
+  const o = solOwn(solSel); if (!o || !mgOnHere()) return;
+  const env = MG.info.env, ts = Date.now();
+  let j; try { j = await stopApi('/mg/session', { address: o.addr, mode, ts, sig: stopSig(solKp(o), `liquidfi-stops:mg:${env}:${o.addr}:${mode}:${ts}`) }); }
+  catch (e) { return toast(e.message || String(e), 7000); }
+  let u; try { u = new URL(j.url); } catch (e) { return toast('The cash partner sent a bad page address.'); }
+  if (u.protocol !== 'https:' || u.hostname !== MG_HOSTS[j.env] || j.env !== env || j.net !== solNet()) return toast('The cash partner sent an unexpected page. Nothing was opened.');
+  closeSheet(); mgFrame(o, mode, j, u.origin, view);
+}
+function mgFrame(o, mode, j, origin, view) {
+  mgClose();
+  const ov = document.createElement('div'); ov.id = 'mgOv';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;max-width:480px;margin:0 auto';
+  ov.innerHTML = `<div class="r" style="padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--bd)"><b>${mode === 'on-ramp' ? 'Cash in' : 'Cash out'}${j.env !== 'production' ? ' · test mode' : ''}</b><button class="b-out sm" data-act="mgClose">Close</button></div>`;
+  const f = document.createElement('iframe'); f.src = j.url; f.title = 'Cash out / cash in'; f.allow = 'camera; clipboard-write'; f.style.cssText = 'flex:1;border:0;width:100%;background:#fff';
+  ov.appendChild(f); document.body.appendChild(ov); navPush({ t: 'mg' });
+  const st = MG.ov = { o, mode, j, origin, f, ov, view, tx: null, busy: 0 };
+  st.on = (e) => mgMsg(st, e); window.addEventListener('message', st.on);
+}
+function mgClose(fromBack) { const st = MG.ov; if (!st) return; MG.ov = null;
+  if (!fromBack) { const top = NAV.slice().reverse().find((x) => x.t === 'mg'); if (top) top.t = 'dead'; } window.removeEventListener('message', st.on); try { st.f.src = 'about:blank'; } catch (e) {} st.ov.remove(); if (MG.ask) { const a = MG.ask; MG.ask = null; a(false); } }
+function mgPost(st, type, payload) { try { st.f.contentWindow.postMessage({ type, payload }, st.origin); } catch (e) {} }
+async function mgMsg(st, e) {
+  if (MG.ov !== st || e.origin !== st.origin || e.source !== st.f.contentWindow) return;   /* only the partner's frame, nothing else */
+  const m = e.data || {}, p = m.payload || {}, net = solNet(), mint = MG_USDC[net];
+  if (m.type === 'RAMPS_READY') {
+    const cfg = { sessionToken: st.j.token, wallet: { address: st.o.addr, chain: 'solana', asset: 'USDC', walletType: 'non-custodial' } };
+    if (st.view) Object.assign(cfg, { mode: 'view', transactionId: st.view }); else cfg.transaction = { type: st.mode, asset: 'USDC' };
+    return mgPost(st, 'RAMPS_CONFIG', cfg);
+  }
+  if (m.type === 'RAMPS_CHECK_BALANCE') {
+    const d = await solLoad(st.o.addr, true).catch(() => SOLA[st.o.addr]), t = d && d.toks.find((x) => x.mint === mint), bal = t ? t.amt : 0;
+    return mgPost(st, 'RAMPS_BALANCE_RESULT', { balance: bal, sufficient: bal + 1e-9 >= (+p.amount || 0), asset: 'USDC', walletAddress: st.o.addr });
+  }
+  if (m.type === 'RAMPS_TRANSACTION_CREATED') {
+    st.tx = p; if (p.id) mgPut({ id: String(p.id), addr: st.o.addr, type: p.type || (st.mode === 'on-ramp' ? 'cash-in' : 'cash-out'), amt: p.amount, st: p.status || 'created', at: Date.now(), env: st.j.env, fee: p.fees && p.fees.total != null ? `${p.fees.total} ${p.fees.currency || ''}`.trim() : null });
+    return;
+  }
+  if (m.type === 'RAMPS_SIGN_TRANSACTION') {
+    if (st.busy) return; st.busy = 1;
+    try { const h = await mgSign(st, p); mgPost(st, 'RAMPS_SIGN_SUCCESS', { txHash: h, walletAddress: st.o.addr }); }
+    catch (er) { mgPost(st, 'RAMPS_SIGN_ERROR', { error: er.message || String(er) }); if (!/cancel/i.test(er.message || '')) toast(er.message || String(er), 7000); }
+    finally { st.busy = 0; }
+    return;
+  }
+  if (m.type === 'RAMPS_TRANSACTION_COMPLETE') {
+    if (p.id) { const r = mgPut({ id: String(p.id), addr: st.o.addr, type: p.type || (st.mode === 'on-ramp' ? 'cash-in' : 'cash-out'), amt: p.amount, st: p.status || 'created', ref: p.referenceNumber || null, at: Date.now(), env: st.j.env }).find((x) => x.id === String(p.id)); mgPoll(r); }
+    return;
+  }
+  if (m.type === 'RAMPS_TRANSACTION_FAILED') { if (p.transactionId) mgPut({ id: String(p.transactionId), addr: st.o.addr, st: 'failed', why: String(p.reason || '').slice(0, 200) }); return toast('Not done: ' + String(p.reason || 'the transfer failed').slice(0, 200), 8000); }
+  if (m.type === 'RAMPS_OPEN_URL') { try { const u = new URL(p.url); if (u.protocol === 'https:') window.open(u.href, '_blank', 'noopener'); } catch (er) {} return; }
+  if (m.type === 'RAMPS_CLOSE') { mgClose(); if (cur === 'sol') drawSol(); }
+}
+/* the partner asks for a USDC transfer; this wallet checks every field, shows it, and signs only on the user's OK */
+async function mgSign(st, t) {
+  const o = st.o, net = solNet(), mint = MG_USDC[net];
+  if (t.chain !== 'solana' || (t.asset && t.asset !== 'USDC')) throw new Error('Only USDC on Solana can be sent here.');
+  if (t.tokenAddress && t.tokenAddress !== mint) throw new Error('That is not USDC on this network. Nothing was sent.');
+  if (t.tokenDecimals != null && +t.tokenDecimals !== 6) throw new Error('Unexpected token details. Nothing was sent.');
+  const rn = t.requiredNetwork; if (rn && (rn === 'mainnet') !== (net === 'mainnet')) throw new Error(`This transfer is for Solana ${rn}; Liquidfi is on ${net === 'mainnet' ? 'Mainnet' : 'Devnet'}. Nothing was sent.`);
+  if (!solAddrOk(t.to) || t.to === o.addr) throw new Error('Bad destination. Nothing was sent.');
+  const units = mgUnits(t.amount, 6); if (!units || units <= 0n) throw new Error('Bad amount. Nothing was sent.');
+  const amt = Number(units) / 1e6, d = await solLoad(o.addr, true), u = d && d.toks.find((x) => x.mint === mint);
+  if (!u || BigInt(u.raw != null ? u.raw : Math.round(u.amt * 1e6)) < units) throw new Error(`Not enough USDC: this needs ${t.amount}, you have ${u ? +u.amt.toFixed(6) : 0}.`);
+  if (d.sol < 0.00002) throw new Error('This wallet needs a little SOL for the network fee.');
+  const src = u.ata || await solAta(o.addr, mint), ixs = [ixTokPay(src, mint, t.to, o.addr, units, 6, false)];
+  if (t.memo) { const mm = String(t.memo); if (mm.length > 200) throw new Error('Bad memo. Nothing was sent.'); ixs.push(ixSolMemo(o.addr, mm)); }
+  const ok = await new Promise((res) => {
+    MG.ask = res;
+    sheet(`<div><h2>Send ${esc(m2(amt))} USDC for cash out?</h2><div class="mu" style="font-size:14.5px">Solana${net === 'devnet' ? ' Devnet (test)' : ''} · from ${esc(o.name)}</div></div>
+      <div class="card rows" style="padding:4px 14px"><div class="r"><span>Send</span><b class="mono">${esc(t.amount)} USDC</b></div><div class="r"><span>To</span><span class="mono" style="font-size:13px">${esc(t.to.slice(0, 6))}…${esc(t.to.slice(-6))}</span></div>${t.memo ? `<div class="r"><span>Memo</span><span class="mono" style="font-size:13px">${esc(String(t.memo).slice(0, 60))}</span></div>` : ''}<div class="r"><span>Network fee</span><span>about 0.00001 SOL</span></div>${st.tx && st.tx.fees && st.tx.fees.total != null ? `<div class="r"><span>Cash partner fee</span><span>${esc(String(st.tx.fees.total))} ${esc(st.tx.fees.currency || '')}</span></div>` : ''}</div>
+      <div class="mu" style="font-size:13px">The cash partner's account for this cash out. After it lands, they give you a reference number for pickup.</div>
+      <button class="b-grn big" data-act="mgSignOk">Send USDC</button><button class="b-out" data-act="mgSignNo">Cancel</button>`);
+  });
+  if (!ok) throw new Error('Cancelled. Nothing was sent.');
+  await solSim(o, ixs);
+  const pd = tPend(`Cash out ${m2(amt)} USDC`, 'solsend', o.addr);
+  const r = await solSendIxs(o, ixs, null);
+  if (r.state === 'ok') { tpTx(pd, 'sol', r.sig); tPendSet(pd, '✓ Sent', 'grn', 'the cash partner has it; your reference number comes next', true); delete SOLA[o.addr]; if (st.tx && st.tx.id) mgPut({ id: String(st.tx.id), addr: o.addr, sig: r.sig }); return r.sig; }
+  tPendSet(pd, r.state === 'pending' ? 'Not confirmed yet' : 'Not sent', r.state === 'pending' ? 'amb' : 'red', r.state === 'pending' ? 'check the wallet in a minute' : r.state === 'expired' ? 'it expired; nothing moved' : solTxErr(r.err), true);
+  if (r.state === 'pending' && r.sig) return r.sig;
+  throw new Error(r.state === 'expired' ? 'The transfer expired before Solana took it. Nothing moved.' : 'The transfer did not go through: ' + solTxErr(r.err));
+}
+function mgAnswer(ok) { const a = MG.ask; MG.ask = null; if (a) { pending = null; closeSheet(); a(ok); } }
+async function mgPoll(r, once) {
+  if (!r || !r.id || MG.poll[r.id] || MG_END.includes(r.st)) return; MG.poll[r.id] = 1;
+  const o = solOwn(r.addr); let n = 0;
+  try {
+    while (o && n++ < (once ? 1 : 60)) {
+      const env = r.env || (MG.info && MG.info.env) || 'sandbox', ts = Date.now();
+      let j; try { j = await stopApi('/mg/status', { address: o.addr, id: r.id, ts, sig: stopSig(solKp(o), `liquidfi-stops:mg-st:${env}:${o.addr}:${r.id}:${ts}`) }); } catch (e) { break; }
+      const s = j.status || (j.tx || {}).status;
+      if (s && s !== r.st) { r = mgPut({ id: r.id, st: s, ref: (j.tx || {}).referenceNumber || r.ref || null }).find((x) => x.id === r.id); mgPaintList();
+        if (['completed', 'paid_out', 'refunded', 'refund_failed', 'failed'].includes(s)) toast(`${r.type === 'cash-in' ? 'Cash in' : 'Cash out'}: ${mgStTxt(r)}${r.type === 'cash-in' && s === 'completed' ? ', USDC is in your wallet' : ''}${r.ref && s === 'completed' && r.type !== 'cash-in' ? ' for pickup · ref ' + r.ref : ''}`, 8000); }
+      if (MG_END.includes(s)) break;
+      if (!once) await sleep(15000);
+    }
+  } finally { delete MG.poll[r.id]; }
 }
 
 /* v2.40q (Jeff: "why not just send SOL fees instead of USDC?"): Liquidfi's fee is paid in SOL, worth SOL_FEE.bps of what you
@@ -24078,6 +24221,7 @@ function navPush(e) { const top = NAV[NAV.length - 1]; if (top && top.t === 'dea
 window.addEventListener('popstate', () => {
   const e = NAV.pop(); if (!e || !K) return;
   if (e.t === 'dead') { try { history.back(); } catch (er) {} return; }   // a sheet closed by its own button: skip to the next real step
+  if (e.t === 'mg') { if ($('#sheet').classList.contains('on')) closeSheet(true); mgClose(true); if (cur === 'sol') drawSol(); return; }   /* v2.54a: Back closes the cash out / in page */
   if ($('#sheet').classList.contains('on')) closeSheet(true);
   if (e.t === 'earnv') { EARN_VIEW = 'home'; if (cur === 'earn') drawEarn(); return; }   /* Back from Stellar / XRP Ledger pools → Earn home */
   if (e.t === 'scr' && e.prev && e.prev !== cur) { navHold = true; go(e.prev); navHold = false; }
@@ -24259,6 +24403,7 @@ if (window.visualViewport) { visualViewport.addEventListener('resize', vvFit); v
 function sheet(html) { if (!$('#sheet').classList.contains('on')) navPush({ t: 'sheet' }); $('#sheetIn').innerHTML = `<div style="width:40px;height:5px;border-radius:3px;background:var(--bd2);align-self:center"></div>` + html; $('#sheet').classList.add('on'); }
 function closeSheet(fromBack) { scanStop(); $$('#sheetIn video, #sheetIn audio').forEach((v) => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} });   /* v2.53l (Jeff: an NFT video kept looping after Close) */
   if (typeof NFT !== 'undefined') NFT.open = null;   /* v2.53m: a video or picture still downloading must not start in the closed window */
+  if (typeof MG !== 'undefined' && MG.ask) { const a2 = MG.ask; MG.ask = null; setTimeout(() => a2(false), 0); }   /* v2.54a: closing the cash-out OK sheet any way = cancel */
   const sh = $('#sheet'); if (!sh.classList.contains('on')) return; sh.classList.remove('on');  if ($('#wkSec') || $('#phW') || $('#sheetIn [data-act=secShow], #sheetIn [data-act=xrSecShow], #sheetIn [data-act=phShow]')) $('#sheetIn').innerHTML = ''; /* never leave a shown key or phrase in the page */ if (!fromBack) { const top = NAV[NAV.length - 1]; if (top && top.t === 'sheet') top.t = 'dead'; } }
 let pending = null;
 let pendingBusy = null, pendingTap = false;   // tap = one press sends (trades); otherwise press and hold   // what the hold button says while it waits for the ledger
@@ -25870,7 +26015,7 @@ document.addEventListener('click', async (e) => {
   const act = t.dataset.act; if (!act) return;
   const A = {
     setup: doSetup, exportVault, lock,
-    solAddSheet: () => solAddSheet(), solAddOk: () => solAdd(), solRcv: () => solRcvSheet(), jlAbout: () => jlAbout(), earnSol: () => earnSol(), earnSolW: () => earnSolOpen(t.dataset.addr), updGo: () => { const u = new URL(location.href); u.searchParams.set('u', Date.now()); location.replace(u.toString()); }, solBookCheck: () => solBookCheck(), solBookOnce: () => solBookOnce(), solScan: () => scanInline($('#soScan'), (r) => { $('#soTo').value = r.addr; SOCHK = null; $('#soChk').innerHTML = ''; $('#soChkBtn').textContent = 'Check and save address'; toast('Address scanned: ' + short(r.addr)); }, parseSolQR, 'a Solana address'), solBuy: phGate(() => solSel && onrBuySheet('solana', solSel)), solSendSheet: () => solSendSheet(), solSendGo: () => solSendGo(),
+    solAddSheet: () => solAddSheet(), solAddOk: () => solAdd(), solRcv: () => solRcvSheet(), mgSheet: () => mgSheet(), mgGo: () => mgGo(t.dataset.v), mgView: () => mgGo('off-ramp', t.dataset.id), mgClose: () => { mgClose(); if (cur === 'sol') drawSol(); }, mgSignOk: () => mgAnswer(true), mgSignNo: () => mgAnswer(false), jlAbout: () => jlAbout(), earnSol: () => earnSol(), earnSolW: () => earnSolOpen(t.dataset.addr), updGo: () => { const u = new URL(location.href); u.searchParams.set('u', Date.now()); location.replace(u.toString()); }, solBookCheck: () => solBookCheck(), solBookOnce: () => solBookOnce(), solScan: () => scanInline($('#soScan'), (r) => { $('#soTo').value = r.addr; SOCHK = null; $('#soChk').innerHTML = ''; $('#soChkBtn').textContent = 'Check and save address'; toast('Address scanned: ' + short(r.addr)); }, parseSolQR, 'a Solana address'), solBuy: phGate(() => solSel && onrBuySheet('solana', solSel)), solSendSheet: () => solSendSheet(), solSendGo: () => solSendGo(),
     solMax: () => { const d = SOLA[solSel], c = $('#soCoin').value; if (!d) return; $('#soAmt').value = c === 'SOL' ? String(Math.max(0, Math.floor((d.sol - SOL_KEEP) * 1e6) / 1e6)) : String((d.toks.find((x) => x.mint === c) || {}).amt || 0); },
     solBackup: () => solBackup(), solRemove: () => solRemove(), solVanPay: () => solVanPay(), solVanDrop: () => { SOLVANHIT = null; closeSheet(); toast('Discarded.'); },
     solSecCopy: () => { const o = solOwn(solSel); if (o && navigator.clipboard) navigator.clipboard.writeText(solSecret(o)).then(() => toast('Secret key copied. Paste it only into your password manager.')).catch(() => toast("Couldn't copy.")); },
