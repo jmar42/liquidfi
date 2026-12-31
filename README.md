@@ -1,6 +1,6 @@
 # Liquidfi
 
-Liquidfi is a self-custody phone web wallet for Stellar, the XRP Ledger and Solana, in one self-contained HTML file. It runs in the browser. Your keys are made on your phone and never leave it.
+Liquidfi is a self-custody phone web wallet for Solana, Stellar and the XRP Ledger, in one self-contained HTML file. It runs in the browser. Your keys are made on your phone and never leave it.
 
 Some optional features, like stop orders and notifications, use Liquidfi's server.
 
@@ -22,13 +22,13 @@ Some optional features, like stop orders and notifications, use Liquidfi's serve
   - QR codes and saved, checked addresses;
   - memos, with an optional private memo that only you and the receiver can read;
   - XRP Ledger tokens as well as XRP.
-- **Earn:** Stellar AMM pools, and lending on Solana through Jupiter Lend.
+- **Earn:** lending on Solana through Jupiter Lend, and Stellar AMM pools.
 - **Activity:** buys and sells across all your wallets, with each fill, the venue and the fees.
 - **Notifications:** for stop orders, for order fills on the wallets you choose, and when money arrives. Tapping one opens its details.
 - **Cancel all:** cancel every open order on your Stellar wallets in one tap. Trading wallets can also close their open trades at market.
 - **Wallets:**
   - Create a wallet from a 24-word recovery phrase (BIP39; Stellar SEP-5, the same as LOBSTR, Freighter and Stellar Laboratory), or import a secret key or phrase.
-  - One phrase backs up your Stellar, XRP Ledger and Solana wallets.
+  - One phrase backs up your Solana, Stellar and XRP Ledger wallets.
   - The phrase and each key can be shown or copied after you re-enter your PIN.
 - **Buy with a card:** checkout runs on a separate page (buy.liquidfi.com) with the payment provider. Card and identity details go to the provider, not to Liquidfi.
 

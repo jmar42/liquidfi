@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54c</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54e</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -322,7 +322,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   </div>
   <ul class="feats">
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your keys stay on this phone.</b> They are encrypted with your PIN. No account, no sign-up.</span></li>
-    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Cancel All in one tap.</b> Cancel the open orders on every wallet on this phone at once. Buy crypto with a card, swap and trade on Stellar, the XRP Ledger and Solana.</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Cancel All in one tap.</b> Cancel the open orders on every wallet on this phone at once. Buy crypto with a card, swap and trade on Solana, Stellar and the XRP Ledger.</span></li>
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 14h9"/></svg><span><b>Stellar and XRP Ledger.</b> Trade, swap and send on the real networks, with stop orders that work while your phone sleeps.</span></li>
   </ul>
 </section>
@@ -350,13 +350,14 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <button class="b-out sm" data-act="homeBackup" id="hBk">Back up: show key and recovery phrase</button>
   <button class="b-out sm" data-act="homeRemove" id="hRm" style="color:var(--redt)">Remove this wallet from the phone</button>
   <button class="b-out sm hide-unf" data-act="clOpen" style="color:var(--redt)">Close wallet: move everything out and delete it</button>
+  <button class="b-out sm" data-act="feeDomSt" id="hDom" style="display:none">Set home domain: liquidfi.com</button>
   <div class="mu mono" style="font-size:12.5px;overflow-wrap:anywhere;word-break:break-all" id="hAddr"></div>
 </section>
 
 <!-- BOTS / KILL -->
 <section class="scr" id="s-bots">
   <div class="tothero" id="bTot" data-go="port" style="cursor:pointer"><div class="r"><span class="mu" style="font-size:14px">Total balance</span><span id="bNet"></span></div><div style="display:flex;align-items:center;gap:10px"><span class="mono" id="bTotV">–</span><span class="mu" style="font-size:27px;line-height:1" aria-hidden="true">›</span></div><div id="bPnl" class="tpnl"></div><span class="mu" id="bTotSub" style="font-size:13.5px"></span><div id="pPer" hidden></div><div id="bActs" class="hacts"><button class="hact pri" data-act="accTrade"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4 3 8M7 4l4 4"/><path d="M17 20V4M17 20l-4-4M17 20l4-4"/></svg></i>Trade</button><button class="hact" data-act="accSwap"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></i>Swap</button><button class="hact" data-act="accSend"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></i>Send</button><button class="hact" data-act="accRcv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></i>Receive</button><button class="hact" data-act="accBuy"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i>Buy</button></div></div>
-  <button class="ebann" data-go="earn"><span><b>Earn on your coins</b><span>Pools on Stellar and the XRP Ledger · lending on Solana</span></span><span class="epill">Earn ›</span></button>
+  <button class="ebann" data-go="earn"><span><b>Earn on your coins</b><span>Lending on Solana · pools on Stellar and the XRP Ledger</span></span><span class="epill">Earn ›</span></button>
   <div class="r" style="align-items:center"><div class="seg hseg" id="bView"><button data-hv="coins">Coins</button><button data-hv="wal">Wallets</button></div></div>
   <div class="card csum" id="bCoins" style="display:none;padding:2px 14px"></div>
   <div class="list" id="bPers" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -741,7 +742,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54c</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54e</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +776,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.54c · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.54e · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -14073,7 +14074,7 @@ async function addSymOk(txt) {
   const w = parseSym(txt == null ? $('#symIn').value : txt); if (!w) return toast('Type a symbol, like BTC or XLM/EURC.');
   if (watch().some((x) => symKey(x) === symKey(w))) return toast(symKey(w) + ' is already on the list.');
   const btn = $('[data-act=addSymOk]'); if (btn) btn.textContent = 'Checking…';
-  if (!(await symExists(w))) { if (btn) btn.textContent = 'Add'; return toast(symNet || !symListed ? `Couldn't find ${symKey(w)} on Stellar, the XRP Ledger, Solana, Coinbase, Kraken or Binance.` : "Can't reach the markets right now. Check your connection."); }
+  if (!(await symExists(w))) { if (btn) btn.textContent = 'Add'; return toast(symNet || !symListed ? `Couldn't find ${symKey(w)} on Solana, Stellar, the XRP Ledger, Coinbase, Kraken or Binance.` : "Can't reach the markets right now. Check your connection."); }
   watch().push(w); saveS(); closeSheet(); toast(symKey(w) + ' added.'); vTick = 1; if (cur === 'mkt') { paintMkt(); pollMkts(); }
 }
 function rmSym() { const i = watch().findIndex((x) => L2.sym && symKey(x) === symKey(L2.sym)); if (i < 0) return; const k = symKey(watch()[i]); watch().splice(i, 1); saveS(); toast(k + ' removed.'); go('mkt'); }
@@ -14390,7 +14391,7 @@ function paintPort() {
   $('#oMore').innerHTML = nftSection()   /* v2.53a: pictures (Stellar and Solana NFTs) */
     + (D.other.length ? `<details class="obal" style="margin-top:8px"><summary class="mu">Other tokens · ${D.other.length} <span style="font-size:13px">(no market or under 1¢)</span></summary><div class="card" style="padding:4px 14px;gap:0;margin-top:8px">${D.other.map((g) => row(g, true)).join('')}</div></details>` : '');
   const nw = portAccts().length;
-  $('#oFoot').textContent = `${nw} wallet${nw === 1 ? '' : 's'}${(S.pMode || 'all') === 'all' && watched().length ? ', watched ones included' : ''} · Stellar, XRP Ledger and Solana · values in USD${D.pending ? ' · updating…' : ''}`;
+  $('#oFoot').textContent = `${nw} wallet${nw === 1 ? '' : 's'}${(S.pMode || 'all') === 'all' && watched().length ? ', watched ones included' : ''} · Solana, Stellar and XRP Ledger · values in USD${D.pending ? ' · updating…' : ''}`;
 }
 async function drawPort() {
   paintPort();
@@ -14962,7 +14963,7 @@ async function drawXrp(quiet) {
   const addr = xrSel, w = xrList().find((x) => x.addr === addr); if (!w) return go('bots');
   const own = !!xrOwn(addr);
   $('#xrName').textContent = w.name; $('#xrAddr').textContent = short(addr) + ' · XRP Ledger' + (S.net === 'public' ? '' : ' Testnet'); $('#xrFull').textContent = addr;
-  $('#xrBk').innerHTML = own ? '<div style="display:flex;flex-direction:column;gap:8px"><button class="b-out sm" data-act="xrBackup">Back up: show key and recovery phrase</button><button class="b-out sm" data-act="xrRemoveMe" style="color:var(--redt)">Remove this wallet from the phone</button></div>' : '';
+  $('#xrBk').innerHTML = own ? '<div style="display:flex;flex-direction:column;gap:8px"><button class="b-out sm" data-act="xrBackup">Back up: show key and recovery phrase</button><button class="b-out sm" data-act="xrRemoveMe" style="color:var(--redt)">Remove this wallet from the phone</button>' + (feeDomIs('xr', addr) ? '<button class="b-out sm" data-act="feeDomXr">Set domain: liquidfi.com</button>' : '') + '</div>' : '';
   $('#xrActs').className = own ? '' : 'g3'; $('#xrActs').style.cssText = own ? 'display:grid;grid-template-columns:repeat(5,1fr);gap:6px' : '';
   $('#xrAsBtn').style.display = own ? '' : 'none';
   $('#xrActs').innerHTML = own ? '<button class="b-light" data-act="xrBuy" style="font-size:13.5px;padding:0 4px">Buy</button><button class="b-out" data-act="xsOpen" style="font-size:13.5px;padding:0 4px">Swap</button><button class="b-out" data-act="xrTradeGo" style="font-size:13.5px;padding:0 4px">Trade</button><button class="b-out" data-act="xrSend" style="font-size:13.5px;padding:0 4px">Send</button><button class="b-out" data-act="xrRcv" style="font-size:13.5px;padding:0 4px">Receive</button>' : '<button class="b-out" data-act="xrWatchTrade">Trade</button><button class="b-out" data-act="xrRcv">Receive</button><button class="b-out" data-act="xrRmWatch">Remove</button>';
@@ -16862,7 +16863,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.54c';
+const APP_VER = 'v2.54e';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -20205,7 +20206,7 @@ async function xsTokQuote(fw, amt, seq) {   /* RLUSD ⇄ USDC: the same quote as
 async function drawXSwap() {
   netBadge($('#xsNet'));
   const L = xsWallets(), xw = L.filter((w) => w.chain === 'xrp'), st = L.filter((w) => w.chain === 'stellar'), nets = new Set(L.map((w) => w.chain));
-  const off = !xsOn() ? (S.net !== 'public' ? 'Swaps across networks work on the main network only.' : 'Swaps across networks are coming soon.') : nets.size < 2 ? 'You need wallets on two networks here (XRP, Stellar or Solana) to swap between them.' : '';
+  const off = !xsOn() ? (S.net !== 'public' ? 'Swaps across networks work on the main network only.' : 'Swaps across networks are coming soon.') : nets.size < 2 ? 'You need wallets on two networks here (Solana, Stellar or XRP) to swap between them.' : '';
   $('#xsOff').innerHTML = off ? `<div class="note amb">${esc(off)}</div>` : '';
   $('#xsGo').disabled = !!off || XSW.busy;
   if (!XSW.from || !xsW(XSW.from)) XSW.from = ((XS.from.XLM ? (xw.find((w) => w.addr === xrSel) || st.find((w) => w.addr === homeAddr)) : xw.find((w) => w.addr === xrSel)) || L.find((w) => XS.from[w.ck]) || L[0] || {}).id || null;   // XLM → … is off: open on a coin that can go out
@@ -23044,9 +23045,11 @@ async function drawHome() {
   const nm = (allAccts().find((x) => x.addr === homeAddr) || { name: 'Personal' }).name;
   $('#hAcct').textContent = nm + ' ▾';
   $('#hAddr').textContent = homeAddr;
+  $('#hDom').style.display = feeDomIs('st', homeAddr) ? '' : 'none';   /* v2.54e: only on Liquidfi's own fee wallet */
   $('#hBal').innerHTML = '<div><span class="mu">Loading…</span></div>'; $('#s-home').classList.remove('unf'); $('#hFund').innerHTML = ''; $('#hRm').style.display = '';
   try {
     const a = await refreshAcct(homeAddr);
+    if (a && (a.home_domain || '') === FEE_DOM && $('#hDom')) $('#hDom').style.display = 'none';   /* already linked */
     $('#hBal').innerHTML = balRows(a);
     $('#hTot').textContent = a ? '$' + fx(usdVal(a)) : '$0.00';
     if ($('#hPnl')) { if ($('#hPnl').dataset.addr !== homeAddr) $('#hPnl').innerHTML = ''; if (a) wPnlPaint(homeAddr); else $('#hPnl').style.display = 'none'; }
@@ -24664,7 +24667,7 @@ function ssPaint() {
     return `<button class="ssrow" data-act="ssPick" data-i="${i}">${cic(x.ico)}<span class="enm"><b>${esc(x.name)}${x.sym ? ` <small class="mu" style="font-weight:500">${esc(x.sym)}</small>` : ''}</b><span class="mu">${esc(x.sub)}</span></span><span class="mu">${on ? '✓ on list' : '›'}</span></button>`; };
   if (!q.trim()) { el.innerHTML = (R.recent.length ? `<span class="lbl">Recent</span>${R.recent.map(row).join('')}` : '') + `<span class="lbl">${R.recent.length ? 'More' : 'Popular'}</span>${R.pop.map(row).join('')}`; return; }
   el.innerHTML = R.hits.length ? R.hits.map(row).join('')
-    : `<div class="mu" style="padding:10px 0">Nothing matches “${esc(q.trim())}”. Liquidfi lists the main coins on Stellar, the XRP Ledger and Solana, the top coins, and verified stock tokens. Not on the list? Paste the coin's address here (a Solana mint, an XRP Ledger issuer r…, or a Stellar CODE:G…).</div>`;
+    : `<div class="mu" style="padding:10px 0">Nothing matches “${esc(q.trim())}”. Liquidfi lists the main coins on Solana, Stellar and the XRP Ledger, the top coins, and verified stock tokens. Not on the list? Paste the coin's address here (a Solana mint, a Stellar CODE:G…, or an XRP Ledger issuer r…).</div>`;
 }
 
 function ssPick(i, x0) {
@@ -25635,6 +25638,37 @@ async function sendTx(kp, from, ops, memo, what, mtxt) {
   catch (e) { tPendSet(p, 'Failed', 'red', niceErr(e) + ' Nothing was sent.', true); }
 }
 
+/* v2.54e (Jeff: "that will only be me to do and not everyone?"): link Liquidfi's two fee wallets to liquidfi.com, so explorers
+   show the name, logo and email from liquidfi.com/.well-known/stellar.toml and xrp-ledger.toml. The button shows ONLY on a
+   wallet whose address is the fee address, on Mainnet; every other wallet never sees it. One-time: it checks the ledger first. */
+const FEE_DOM = 'liquidfi.com', FEE_DOM_HEX = Array.from(new TextEncoder().encode('liquidfi.com')).map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+function feeDomIs(ch, addr) {
+  if (S.net !== 'public' || !addr) return false;
+  if (ch === 'st') return addr === SWAP_FEE.to.public && OWN().some((o) => o.addr === addr);
+  if (addr !== XR_FEE.to.public || !xrOwn(addr)) return false;
+  const d = XRA[addr]; return !(d && d.a && String(d.a.Domain || '').toUpperCase() === FEE_DOM_HEX);   /* hidden once linked */
+}
+async function feeDomSt() {
+  const addr = homeAddr; if (!feeDomIs('st', addr)) return;
+  let a = null; try { a = await acct(addr); } catch (e) { return toast("Can't reach Stellar right now. Try again."); }
+  if (!a) return toast('This wallet is not open on Stellar yet.');
+  if ((a.home_domain || '') === FEE_DOM) { $('#hDom').style.display = 'none'; return toast(`Already set: ${FEE_DOM}.`); }
+  confirmSheet(`Set home domain`, `${netWord()} · Liquidfi fee wallet`, [{ t: `Home domain: ${FEE_DOM}`, s: `explorers show Liquidfi's name and logo for this wallet, from ${FEE_DOM}/.well-known/stellar.toml` + (a.home_domain ? ` · replaces ${a.home_domain}` : ''), hl: 1 }, { t: 'Network fee about 0.00001 XLM', s: 'nothing else changes' }],
+    'Set domain', async () => { closeSheet(); await sendTx(kpFor(addr), addr, [SDK.Operation.setOptions({ homeDomain: FEE_DOM })], null, `Home domain ${FEE_DOM}`, ''); $('#hDom').style.display = 'none'; }, false, 'b-acc', 'Sending…', true);
+}
+async function feeDomXr() {
+  const addr = xrSel; if (!feeDomIs('xr', addr)) return; const o = xrOwn(addr); let a = null, drops;
+  try { a = (await xr('account_info', { account: addr, ledger_index: 'validated' })).account_data; drops = await xrFee(); } catch (e) { return toast("Can't reach the XRP Ledger right now. Try again."); }
+  if (!a) return toast('This wallet is not activated yet.');
+  const hex = Array.from(new TextEncoder().encode(FEE_DOM)).map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  if (String(a.Domain || '').toUpperCase() === hex) return toast(`Already set: ${FEE_DOM}.`);
+  confirmSheet('Set domain', 'XRP Ledger · Liquidfi fee wallet', [{ t: `Domain: ${FEE_DOM}`, s: `explorers show Liquidfi's name and logo for this wallet, from ${FEE_DOM}/.well-known/xrp-ledger.toml`, hl: 1 }, { t: `Network fee ${m2(drops / 1e6)} XRP`, s: 'nothing else changes' }],
+    'Set domain', async () => {
+      try { const r = await xrSubmit(o, { TransactionType: 'AccountSet', Domain: hex }, drops); delete XRA[addr]; xrOutcome(r, 'Domain set', `${esc(o.name)} · ${FEE_DOM}`, 'Domain not set', 'xrp'); }
+      catch (e) { showResult(false, 'Domain not set', [`<div class="card red">${esc(e && e.message ? e.message : String(e))} Nothing was signed and sent.</div>`], 'xrp'); }
+    }, false, 'b-acc', 'Sending…', true);
+}
+
 /* ---------- receive ---------- */
 function drawReceive() {
   const A = allAccts().map((b) => ({ name: b.name, addr: b.addr }));
@@ -26130,6 +26164,8 @@ document.addEventListener('click', async (e) => {
     tPairFlip: () => { const b = $('#tpB'), q = $('#tpQ'), x = b.value; b.value = q.value; q.value = x; },
     vanCancel: () => { const sol = VAN.run && VAN.run.sol; vanStop(); closeSheet(); toast(sol ? 'Stopped.' : 'Stopped. Nothing was paid.'); }, vanPay: () => vanPay(), vanDrop: () => { VANHIT = null; closeSheet(); toast('Discarded.'); },
     clOpen: () => closeWallet(), clReview: () => closeReview(),
+    feeDomSt: () => feeDomSt(),
+    feeDomXr: () => feeDomXr(),
     homeRemove: () => { const i = K.x.findIndex((o) => o.kp.publicKey() === homeAddr); if (i < 0) return; t.dataset.i = i; A.rmAcct(); },
     copyNewAddr: () => copy(t.dataset.addr), xstCancel: () => xstCancelSheet(t.dataset.xs), xstRelease: () => xstRelease(t.dataset.xs), xrTrust: () => xrTrustReview(t.dataset.xk || 'rl'), xrUntrust: () => xrUntrustReview(t.dataset.xc, t.dataset.xi), xrAssets: () => xrAssetsSheet(), xrSend: () => xrSendSheet(), bookRen: () => bookRen(t.dataset.k, t.dataset.i), bookDel: () => bookDel(t.dataset.k, t.dataset.i), xrRcv: phGate(() => xrRcvSheet()), xrFaucet, xrSendReview, xrCopy: () => copy(xrSel),
     onrBuy: phGate(() => onrBuySheet(t.dataset.chain, t.dataset.chain === 'xrp' ? (t.dataset.addr || xrSel) : (t.dataset.addr || $('#rAcct').value))), onrCheck,
