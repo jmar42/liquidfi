@@ -85,7 +85,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mu);
 .frow{display:grid;grid-template-columns:46px 1fr 64px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14.5px}.frow:last-child{border-bottom:none}.frow .tag{font-size:11.5px;padding:2px 0;text-align:center}
 .tpnl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
 .hpl{background:transparent;border:0;min-height:0;padding:4px 0 0;display:flex;gap:8px;align-items:baseline;font-size:15px;text-align:left}.hpl .mu{font-size:13.5px}
-.hacts{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hacts{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hacts:has(> :nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px}.hacts:has(> :nth-child(6)) .hact{min-width:0;font-size:12px}.hacts:has(> :nth-child(6)) .hact i{width:min(54px,100%);height:auto;aspect-ratio:1}
 .hact{background:transparent;border:0;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--mu)}
 .hact i{width:54px;height:54px;border-radius:18px;background:var(--s2);display:grid;place-items:center;color:var(--tx)}.hact i svg{width:23px;height:23px}
 .hact.pri i{background:var(--acc,#3B82F6);color:#fff}.hact:active i{transform:scale(.95)}
@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54a</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54c</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -449,7 +449,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 <section class="scr" id="s-sol">
   <div class="top"><div class="l"><button class="ico back" id="soBack" data-go="bots" aria-label="Back">‹</button><div><h2 id="soName"></h2><div class="mono mu" style="font-size:13px" id="soAddr"></div></div></div><span id="soLive" style="font-size:13px"></span></div>
   <div class="card" style="gap:4px"><span class="mu" style="font-size:14px">Total value (USD est.)</span><span class="mono" style="font-size:31px;font-weight:600;color:var(--blu)" id="soTot">–</span></div>
-  <div id="soActs" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px"></div>
+  <div id="soActs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
   <div id="soFund"></div>
   <div class="top" style="align-items:baseline"><span class="lbl">Balances</span><button class="b-out sm" data-act="solAssets" style="width:auto;min-height:30px;padding:0 12px">Assets ›</button></div>
   <div class="card rows" id="soBal" style="padding:4px 14px"></div>
@@ -741,7 +741,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54a</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54c</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -775,7 +775,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.54a · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.54c · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -13449,7 +13449,7 @@ function loadS() {
 let VBASE = 'null';
 const vDisk = () => { try { const j = JSON.parse(localStorage.getItem(SKEY) || 'null'); return j ? { v: JSON.stringify(j.vault || null), at: j.keysAt, j } : null; } catch (e) { return null; } };
 async function vAdopt(d) {   // another copy changed the wallets: use its vault here too
-  S.vault = JSON.parse(d.v); S.keysAt = d.at; if (d.j && d.j.bk) S.bk = d.j.bk; VBASE = d.v;
+  S.vault = JSON.parse(d.v); S.keysAt = d.at; S.keysFp = d.j ? d.j.keysFp : undefined; if (d.j && d.j.bk) S.bk = d.j.bk; VBASE = d.v;
   if (!K || !PIN || !S.vault) return;
   try { K = unpackVault(await unseal(PIN, S.vault)); if (typeof drawBots === 'function') drawBots(true); } catch (e) { lock(); }   // PIN changed in the other copy: unlock again
 }
@@ -16862,7 +16862,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.54a';
+const APP_VER = 'v2.54c';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -22803,7 +22803,7 @@ async function doSetup() {
   if (p1 !== p2) return toast('The two PINs do not match.');
   const f = $('#suFile').files[0];
   if (f) {
-    try { const j = JSON.parse(await f.text()); const v = await unseal(p1, j.vault); S.vault = j.vault; if (j.nets) S.nets = j.nets; saveS(); K = unpackVault(v); PIN = p1; S.pinLen = p1.length; saveS(); bumpIdle(); startMarket(); S.bk = Date.now(); S.keysAt = S.bk; saveS(); toast('Backup restored.'); return go('pnl'); }
+    try { const j = JSON.parse(await f.text()); const v = await unseal(p1, j.vault); S.vault = j.vault; if (j.nets) S.nets = j.nets; saveS(); K = unpackVault(v); PIN = p1; S.pinLen = p1.length; saveS(); bumpIdle(); startMarket(); S.bk = Date.now(); S.keysAt = S.bk; S.keysFp = await keysFp(); saveS(); toast('Backup restored.'); return go('pnl'); }
     catch (e) { return toast('Could not open that backup with this PIN.'); }
   }
   let imp = null, ph = null; const sec = normSecret($('#suImp').value);
@@ -22824,7 +22824,8 @@ async function doSetup() {
 function exportVault() {
   const blob = new Blob([JSON.stringify({ app: 'kill-switch-wallet', v: 1, vault: S.vault, nets: S.nets }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'liquidfi-backup-encrypted.json'; a.click();
-  S.bk = Date.now(); saveS();
+  const vv = S.vault; S.bk = Date.now(); saveS();
+  if (PIN && vv) unseal(PIN, vv).then((v) => keysFp(unpackVault(v))).then((fp) => { if (fp && S.vault === vv) { S.keysFp = fp; saveS(); } }).catch(() => {});   /* the keys in the file just saved */
   toast('Saved. It is encrypted with your PIN; keep it somewhere safe.');
 }
 const bkOk = () => !!S.bk && !(S.keysAt > S.bk);   // a backup exists and no keys were added since
@@ -22996,10 +22997,18 @@ const loadX = (x) => (x || []).map((o) => ({ name: o.name, type: o.type, kind: o
 // older vaults kept the Personal key apart (v.pe); it now sits in the account list like any other wallet
 function unpackVault(v) { const x = loadX(v.x); if (v.pe) x.unshift({ name: 'Personal', type: 'personal', kp: SDK.Keypair.fromSecret(v.pe) }); return { em: SDK.Keypair.fromSecret(v.em), pe: null, x, ph: v.ph || null, phN: v.phN || 0, xrN: v.xrN || 0, xr: (v.xr || []).map((o) => { try { return { name: o.name, hd: o.hd, seed: o.seed || null, w: o.seed ? xrFromSeed(o.seed) : new xrpl.Wallet(o.pub, o.priv), ...(o.vp ? { vp: 1, vt: o.vt || 0 } : {}), ...(o.vc ? { vc: o.vc } : {}) }; } catch (e) { return { name: o.name, raw: o, w: null }; } }), solN: v.solN || 0, sol: (v.sol || []).map((o) => ({ name: o.name, addr: o.addr, hd: o.hd, seed: o.seed, ...(o.vp ? { vp: 1, vt: o.vt || 0 } : {}), ...(o.vc ? { vc: o.vc } : {}) })) }; }   // an entry that can't be rebuilt is kept as-is (never dropped)
 const firstWallet = () => (persAccts()[0] || OWN()[0] || {}).addr;
+/* v2.54c (Jeff: couldn't switch Testnet → Mainnet without backing up again): "keys added since the backup" only counts when the keys
+   themselves change (a new wallet, an import, a removal), not when a name or a flag is saved. Only a SHA-256 of the keys is kept. */
+async function keysFp(k = K) {
+  if (!k) return null;
+  const parts = [k.em ? k.em.secret() : '', k.ph || '', ...(k.x || []).map((o) => 'x' + o.kp.secret()).sort(), ...(k.xr || []).map((o) => 'r' + (o.w ? o.w.privateKey : JSON.stringify(o.raw || o))).sort(), ...(k.sol || []).map((o) => 's' + o.seed).sort()];
+  try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('|'))); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return null; }
+}
 async function resealVault() {   // seal first, keep the old vault if the save fails (so the PIN on disk never drifts)
   const nv = await seal(PIN, { em: K.em.secret(), pe: null, ph: K.ph || null, phN: K.phN || 0, x: K.x.map((o) => ({ name: o.name, type: o.type, kind: o.kind, hd: o.hd, sec: o.kp.secret(), ...(o.vp ? { vp: 1, vt: o.vt || 0 } : {}), ...(o.vc ? { vc: o.vc } : {}) })), xrN: K.xrN || 0, xr: (K.xr || []).map((o) => (o.w ? { name: o.name, hd: o.hd, seed: o.seed || null, pub: o.w.publicKey, priv: o.w.privateKey, ...(o.vp ? { vp: 1, vt: o.vt || 0 } : {}), ...(o.vc ? { vc: o.vc } : {}) } : o.raw)), solN: K.solN || 0, sol: (K.sol || []).map((o) => ({ name: o.name, addr: o.addr, hd: o.hd, seed: o.seed, ...(o.vp ? { vp: 1, vt: o.vt || 0 } : {}), ...(o.vc ? { vc: o.vc } : {}) })) });
-  const old = S.vault, oldAt = S.keysAt; S.vault = nv; S.keysAt = Date.now();
-  if (!saveS()) { if (S.vault === nv) { S.vault = old; S.keysAt = oldAt; } return false; }   // (if another copy's wallets were just adopted, keep those)
+  const fp = await keysFp(), old = S.vault, oldAt = S.keysAt, oldFp = S.keysFp; S.vault = nv;
+  if (!fp || fp !== S.keysFp || !S.keysAt) { S.keysAt = Date.now(); S.keysFp = fp; }   /* the same keys: the backup still covers them */
+  if (!saveS()) { if (S.vault === nv) { S.vault = old; S.keysAt = oldAt; S.keysFp = oldFp; } return false; }   // (if another copy's wallets were just adopted, keep those)
   return true;
 }
 const OWN = () => K.x.map((o) => ({ name: o.name, tag: o.type === 'personal' ? 'wallet' : (o.kind === 'dir' ? 'trader' : 'market maker') + ' · own key', addr: o.kp.publicKey(), type: o.type, kind: o.kind || 'mm', kp: o.kp, own: true }));
@@ -25680,12 +25689,12 @@ function cic(code) { const ik = cicStk(String(code || '')); if (ik) return `<spa
   const c = String(code || '').replace(/[^\w$]/g, ''), net = c === 'XLM' ? 'st' : c === 'XRP' ? 'xr' : c === 'SOL' ? 'so' : c === 'USDC' ? 'usdc' : c === 'EURC' ? 'eurc' : c === 'PYUSD' ? 'pyusd' : '';
   return net ? `<span class="wic cic ${net}" aria-hidden="true"></span>` : `<span class="wic cic" aria-hidden="true" style="background:${CIC_C[c] || '#3A4352'};color:#fff;font-size:11px">${c === 'cbBTC' ? '₿' : esc(c.slice(0, 1) || '?')}</span>`; }
 /* v2.47d: wallet pages use the same icon tiles as Home (Trade first and blue) */
-const TILE_SV = { Trade: '<path d="M7 4v16M7 4 3 8M7 4l4 4"/><path d="M17 20V4M17 20l-4-4M17 20l4-4"/>', Swap: '<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>', Send: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', Receive: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', Buy: '<path d="M12 5v14M5 12h14"/>' };
+const TILE_SV = { Cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>', Trade: '<path d="M7 4v16M7 4 3 8M7 4l4 4"/><path d="M17 20V4M17 20l-4-4M17 20l4-4"/>', Swap: '<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>', Send: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', Receive: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', Buy: '<path d="M12 5v14M5 12h14"/>' };
 function tileify(c) {
   if (!c) return; c.classList.add('hacts'); const B = [...c.querySelectorAll(':scope > button')];
   for (const b of B) { if (b.classList.contains('hact')) continue; const t = b.textContent.trim(); if (!TILE_SV[t]) continue;
     b.className = 'hact' + (t === 'Trade' ? ' pri' : ''); b.removeAttribute('style'); b.innerHTML = `<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${TILE_SV[t]}</svg></i>${t}`; }
-  const order = ['Trade', 'Swap', 'Send', 'Receive', 'Buy'], H = B.filter((b) => b.classList.contains('hact')), S2 = H.slice().sort((x, y) => order.indexOf(x.textContent.trim()) - order.indexOf(y.textContent.trim()));
+  const order = ['Trade', 'Swap', 'Send', 'Receive', 'Buy', 'Cash'], H = B.filter((b) => b.classList.contains('hact')), S2 = H.slice().sort((x, y) => order.indexOf(x.textContent.trim()) - order.indexOf(y.textContent.trim()));
   if (S2.some((b, i) => b !== H[i])) S2.forEach((b) => c.appendChild(b));   /* only when out of order (each move is a change the watcher sees) */
 }
 for (const id of ['#hActs', '#xrActs', '#soActs']) { const c = document.querySelector(id); if (c) { tileify(c); new MutationObserver(() => tileify(c)).observe(c, { childList: true }); } }
