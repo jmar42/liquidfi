@@ -303,7 +303,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="pin" id="pinDots"></div>
   <div class="pad" id="pad"></div>
   <button class="b-out sm" data-act="resetAsk" style="border:none;color:var(--mu);font-size:14px;min-height:36px">Forgot PIN? Erase and start over</button>
-  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54e</p>
+  <p class="mu" style="font-size:13px;text-align:center;margin-top:auto;line-height:1.6">Keys are encrypted on this device and never leave it<br>v2.54f</p>
 </section>
 
 <section class="scr" id="s-setup">
@@ -742,7 +742,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
 
 <!-- SETTINGS -->
 <section class="scr" id="s-set">
-  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54e</span></div>
+  <div class="top"><div class="l"><button class="ico back" data-act="setBack" aria-label="Back">‹</button><h1>Settings</h1></div><span class="mu mono" style="font-size:14px">v2.54f</span></div>
   <div class="card" id="setNetCard" style="display:none"><span class="lbl">Network</span><div class="seg" id="setNet"><button data-v="testnet">Testnet</button><button data-v="public">Mainnet</button></div></div>
   <div class="card"><span class="lbl">Server<span id="setHzNet"></span></span><div class="seg" id="setHz"><button data-v="sdf">Stellar</button><button data-v="lobstr">LOBSTR</button><button data-v="custom">Custom</button></div><div id="setHzC" style="display:none;flex-direction:column;gap:8px"><label>Horizon address (https)<input id="setHzUrl" placeholder="https://horizon.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><button class="b-out sm" data-act="hzCheck" id="hzSave">Save</button></div><div class="mu" id="setHzSt" style="font-size:13px;line-height:1.5"></div></div>
   <div class="card" id="setMyXr"><span class="lbl">XRP Ledger server<span id="setXsNet"></span></span><div class="mu" style="font-size:13px">For privacy: run your own XRP Ledger server and the app reads balances, books and sends through it instead of the public servers (they see your IP address and wallet addresses).</div><label>Your server (https)<input id="setXsUrl" placeholder="https://xrpl.example.com" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setXsOnly" style="width:auto"> Only my server (no public backup)</label><div class="g2"><button class="b-out sm" data-act="myCheck" data-k="xr">Save</button><button class="b-out sm" data-act="myOff" data-k="xr">Use public servers</button></div><div class="mu" id="setXsSt" style="font-size:13px;line-height:1.5"></div></div>
@@ -776,7 +776,7 @@ nav button.on{color:var(--tx)}nav button.on svg{color:var(--blu)}
   <div class="card" id="setSec"><span class="lbl">Unlock</span><div class="top"><span>Fingerprint / Face ID</span><input type="checkbox" id="setBio" style="width:28px;min-height:28px"></div><div class="mu" id="setBioSt" style="font-size:13px"></div><div class="top" style="margin-top:8px"><span>PIN · <span id="setPinLen"></span> digits</span><button class="b-out sm" data-act="pinChange" style="width:auto;padding:0 16px">Change PIN</button></div></div>
   <div class="card"><button class="b-out sm" data-act="lock">Lock now</button></div>
   <div class="card"><span class="lbl">Start over</span><div class="mu" style="font-size:14px">Erase Liquidfi from this phone: PIN, keys, bot list and settings. Funds stay on Stellar.</div><button class="b-out sm" data-act="resetAsk" style="color:var(--redt)">Erase this phone…</button></div>
-  <div class="mu" style="font-size:13px">Liquidfi v2.54e · auto-locks after 2 min idle</div>
+  <div class="mu" style="font-size:13px">Liquidfi v2.54f · auto-locks after 2 min idle</div>
 </section>
 
 </div>
@@ -4270,7 +4270,7 @@ async function drawSol() {
 /* v2.40s (Jeff's phone kept showing an old copy after uploads): when you come back to the app (and every 10 minutes while it's
    open), it asks GitHub for the page with no cache. If the version there is newer than this one, a bar offers "Tap to update".
    Nothing is reloaded on its own, so an open sheet or a half-typed send is never lost. */
-const APP_VER = 'v2.54e';
+const APP_VER = 'v2.54f';
 let UPD_AT = 0;
 async function updCheck(force) {
   if (!force && Date.now() - UPD_AT < 60000) return; UPD_AT = Date.now();
@@ -4552,6 +4552,7 @@ async function solSendGo() {
     } catch (e) { tPendSet(p, 'Not sent', 'red', e.message || String(e), true); toast(e.message || String(e), 6000); } }, false, 'b-acc', 'Sending…', true);
 }
 
+// v2.54f: MoneyGram approved the wording "Cash out / Cash in with MoneyGram" in writing (ticket SR-C63CF1B6, Dec 22 2026); only that exact phrase uses their name.
 /* ---------- v2.54a Cash out / cash in (Jeff: "lets finish Money gram"). USDC on Solana through MoneyGram Ramps, non-custodial: the partner's
    page runs in a frame (no outside code in this page, the same rule as the IPFS reader); when the user cashes out, the frame asks for a USDC
    transfer and THIS wallet builds, shows and signs it. The secret key and the location rules (sanctions, no VPN) live on the Liquidfi server.
@@ -4578,7 +4579,7 @@ function mgSheet() {
   if (!mgOnHere()) return toast(MG.info && MG.info.on ? `Cash out / in runs on Solana ${MG.info.net === 'devnet' ? 'Devnet (test mode): switch Settings → Network to Testnet' : 'Mainnet: switch Settings → Network to Mainnet'}.` : 'Cash out / in is not available yet.');
   const d = SOLA[o.addr], mint = MG_USDC[solNet()], u = d && d.toks.find((t) => t.mint === mint), test = MG.info.env !== 'production';
   const L = mgRecs().filter((r) => r.addr === o.addr);
-  sheet(`<div><h2>Cash out / cash in</h2><div class="mu" style="font-size:14.5px">USDC on Solana${test ? ' · <b class="amb">test mode (Devnet)</b>' : ''} · from ${esc(o.name)}</div></div>
+  sheet(`<div><h2>Cash out / Cash in with MoneyGram</h2><div class="mu" style="font-size:14.5px">USDC on Solana${test ? ' · <b class="amb">test mode (Devnet)</b>' : ''} · from ${esc(o.name)}</div></div>
     <button class="b-grn big" data-act="mgGo" data-v="off-ramp">Cash out · USDC → cash</button>
     <div class="mu" style="font-size:13.5px;margin-top:-6px">Send USDC from this wallet and pick up cash at a store. You have ${u ? m2(u.amt) : '0.00'} USDC.</div>
     <button class="b-out big" data-act="mgGo" data-v="on-ramp">Cash in · cash → USDC</button>
@@ -4608,7 +4609,7 @@ function mgFrame(o, mode, j, origin, view) {
   const ov = document.createElement('div'); ov.id = 'mgOv';
   ov.style.cssText = 'position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;max-width:480px;margin:0 auto';
   ov.innerHTML = `<div class="r" style="padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--bd)"><b>${mode === 'on-ramp' ? 'Cash in' : 'Cash out'}${j.env !== 'production' ? ' · test mode' : ''}</b><button class="b-out sm" data-act="mgClose">Close</button></div>`;
-  const f = document.createElement('iframe'); f.src = j.url; f.title = 'Cash out / cash in'; f.allow = 'camera; clipboard-write'; f.style.cssText = 'flex:1;border:0;width:100%;background:#fff';
+  const f = document.createElement('iframe'); f.src = j.url; f.title = 'Cash out / Cash in with MoneyGram'; f.allow = 'camera; clipboard-write'; f.style.cssText = 'flex:1;border:0;width:100%;background:#fff';
   ov.appendChild(f); document.body.appendChild(ov); navPush({ t: 'mg' });
   const st = MG.ov = { o, mode, j, origin, f, ov, view, tx: null, busy: 0 };
   st.on = (e) => mgMsg(st, e); window.addEventListener('message', st.on);
